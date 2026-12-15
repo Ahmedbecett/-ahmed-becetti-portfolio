@@ -51,4 +51,60 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ahmed-becetti.vercel.app/fr/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmed-becetti.vercel.app/privacy/"/>
   </url>
+  <!-- DISCOVERY START -->
+  <url><loc>https://ahmed-becetti.vercel.app/discover/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/becetti-security/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/nexora-ai/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/aurix-ai/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/holocall/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/gameverse/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/becetti-tools/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/playnix/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/aurawave-pro/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/lifeos/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/wifidrop/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/discover/photo-vault-pro/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/becetti-security/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/nexora-ai/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/aurix-ai/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/holocall/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/gameverse/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/becetti-tools/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/playnix/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/aurawave-pro/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/lifeos/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/wifidrop/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/discover/photo-vault-pro/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/becetti-security/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/nexora-ai/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/aurix-ai/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/holocall/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/gameverse/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/becetti-tools/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/playnix/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/aurawave-pro/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/lifeos/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/wifidrop/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/discover/photo-vault-pro/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/insights/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/insights/choosing-ai-workspace/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/insights/windows-endpoint-security-checklist/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/insights/browser-gaming-platform-checklist/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/insights/software-acquisition-due-diligence/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/insights/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/insights/choosing-ai-workspace/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/insights/windows-endpoint-security-checklist/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/insights/browser-gaming-platform-checklist/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/insights/software-acquisition-due-diligence/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/insights/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/insights/choosing-ai-workspace/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/insights/windows-endpoint-security-checklist/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/insights/browser-gaming-platform-checklist/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/insights/software-acquisition-due-diligence/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/inquire/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/inquire/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/inquire/</loc></url>
+  <!-- DISCOVERY END -->
 </urlset>

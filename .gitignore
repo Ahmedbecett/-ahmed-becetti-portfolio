@@ -3,3 +3,13 @@ node_modules/
 .media-source/
 .deploy-b64/
 scripts/.build-images-real.mjs
+# Generated at build time from the existing project catalog
+/public/discover/
+/public/ar/discover/
+/public/fr/discover/
+/public/insights/
+/public/ar/insights/
+/public/fr/insights/
+/public/inquire/
+/public/ar/inquire/
+/public/fr/inquire/

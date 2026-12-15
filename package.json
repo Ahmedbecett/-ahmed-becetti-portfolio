@@ -8,7 +8,13 @@
     "pack": "node scripts/pack-site.mjs",
     "build": "node scripts/build-images.mjs",
     "test:site": "node scripts/test-site.mjs",
-    "prepare:deploy": "node scripts/prepare-deploy-payload.mjs"
+    "prepare:deploy": "node scripts/prepare-deploy-payload.mjs",
+    "test:discovery": "node scripts/test-discovery.mjs",
+    "test:analytics": "node scripts/test-analytics.mjs",
+    "test:insights": "node scripts/test-insights.mjs",
+    "test:indexnow": "node scripts/test-indexnow.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "test:inquiry": "node scripts/test-inquiry.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
