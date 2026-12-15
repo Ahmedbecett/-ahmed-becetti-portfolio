@@ -131,8 +131,8 @@ for (const lang of langs) {
     for (const video of videos) {
       assert(article.includes(htmlEscape(video.title[lang])), `${project.slug} is missing a localized video title`);
       assert(!/\bautoplay\b/i.test(article), `${project.slug} should not autoplay media`);
-      if (video.provider === 'drive') assert.match(article, /preload="none"/);
-      if (video.provider === 'drive' && video.poster) assert(article.includes(`poster="${htmlEscape(video.poster)}"`));
+      if (video.provider === 'drive' || video.provider === 'local') assert.match(article, /preload="none"/);
+      if ((video.provider === 'drive' || video.provider === 'local') && video.poster) assert(article.includes(`poster="${htmlEscape(video.poster)}"`));
     }
     const app = apps.find((entry) => entry.name === project.name);
     assert(app, `${rel} is missing schema for ${project.name}`);
@@ -163,6 +163,13 @@ for (const lang of langs) {
   console.log(`✓ ${rel}: SEO, language controls, JSON-LD, ${catalog.projects.length} project profiles and internal links`);
 }
 
+for (const project of catalog.projects) for (const video of project.videos || []) {
+  if (video.provider === 'local') {
+    assert(video.src.startsWith(`/assets/projects/${project.slug}/`), `video assigned to wrong project: ${video.src}`);
+    const bytes = await readFile(path.join(root, 'public', video.src));
+    assert(bytes.length > 1000 && bytes.toString('ascii', 4, 8) === 'ftyp', `invalid MP4: ${video.src}`);
+  }
+}
 for (const url of projectLinkUrls) assert.match(url, /^https:\/\//);
 const sitemap = await readFile(path.join(root, 'public/sitemap.xml'), 'utf8');
 for (const lang of langs) assert(sitemap.includes(`${site.origin}${langPaths[lang]}`), `sitemap is missing ${lang}`);

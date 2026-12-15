@@ -198,10 +198,9 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
 .project--gameverse { --accent: #34d399; --rgb: 52, 211, 153; }
 .project-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .project-icon { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 16px; color: var(--accent); background: rgba(var(--rgb), 0.12); border: 1px solid rgba(var(--rgb), 0.35); }
-.project-cover { width: 100%; aspect-ratio: 16 / 9; margin: 0 0 16px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(var(--rgb), .28); border-radius: 16px; background: radial-gradient(circle at 18% 10%, rgba(var(--rgb), .20), transparent 58%), linear-gradient(140deg, #111827, #070a12 72%); }
-.project-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.project-cover--contain img { object-fit: contain; padding: 10px; }
-
+.project-cover { width: 100%; margin: 0 0 16px; padding: 12px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--rgb), .28); border-radius: 16px; background: radial-gradient(circle at 18% 10%, rgba(var(--rgb), .20), transparent 58%), linear-gradient(140deg, #111827, #070a12 72%); }
+.project-cover a { display: flex; justify-content: center; align-items: center; max-width: 100%; }
+.project-cover img { display: block; width: auto; height: auto; max-width: 100%; max-height: 440px; object-fit: contain; }
 .project-icon .i { width: 28px; height: 28px; }
 .project-cat { display: block; color: var(--accent); font-size: 13px; font-weight: 650; letter-spacing: .02em; }
 .project h3 { margin: 2px 0 0; font-size: 25px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 800; }
@@ -255,7 +254,7 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
 .project-gallery { margin: 18px 0; }
 .project-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .project-gallery figure { margin: 0; }
-.project-gallery img { width: 100%; border: 1px solid var(--border); border-radius: 12px; }
+.project-gallery img { width: 100%; height: auto; object-fit: contain; border: 1px solid var(--border); border-radius: 12px; }
 .project-gallery figcaption { margin-top: 6px; color: var(--faint); font-size: 12px; }
 .project-video-gallery { margin: 18px 0; }
 .project-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
