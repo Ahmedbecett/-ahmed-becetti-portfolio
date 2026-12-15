@@ -13,6 +13,8 @@ const TEXT = {
     role: 'Independent Software Developer &amp; Technology Entrepreneur',
     title: 'Ahmed Becetti | Independent Software Developer &amp; Technology Entrepreneur',
     description: 'The official portfolio of Ahmed Becetti, an independent software developer and technology entrepreneur in Algeria. Explore software for Windows, Android and the web, project details and verified public destinations.',
+    teamNote: 'Steven supports Ahmed with programming work.',
+    featuredKicker: 'Selected work', featuredTitle: 'Projects in focus', featuredIntro: 'Explore three projects across security, AI and interactive gaming.', featuredLink: 'Explore the project', caseTitle: 'Project overview',
     aboutKicker: 'Profile',
     aboutTitle: 'About Ahmed Becetti',
     aboutOne: 'Ahmed Becetti is an independent software developer and technology entrepreneur based in Algeria. His work spans Windows, Android and web software, with projects across cybersecurity, AI, communication, utilities and interactive media.',
@@ -50,6 +52,8 @@ const TEXT = {
     role: 'مطوّر برمجيات مستقل ورائد أعمال تقني',
     title: 'Ahmed Becetti | مطوّر برمجيات مستقل ورائد أعمال تقني',
     description: 'الموقع الرسمي لـ Ahmed Becetti، مطوّر برمجيات مستقل ورائد أعمال تقني في الجزائر. اكتشف مشاريعه وتطبيقاته لأنظمة Windows وAndroid والويب وروابطها العامة الموثّقة.',
+    teamNote: 'يساعد Steven أحمد في أعمال البرمجة.',
+    featuredKicker: 'أعمال مختارة', featuredTitle: 'مشاريع مختارة', featuredIntro: 'تعرّف على ثلاثة مشاريع في الأمن والذكاء الاصطناعي والألعاب التفاعلية.', featuredLink: 'استكشف المشروع', caseTitle: 'نظرة على المشروع',
     aboutKicker: 'الملف الشخصي',
     aboutTitle: 'نبذة عن Ahmed Becetti',
     aboutOne: 'Ahmed Becetti مطوّر برمجيات مستقل ورائد أعمال تقني من الجزائر. تشمل أعماله برامج لأنظمة Windows وAndroid والويب، ومشاريع في الأمن السيبراني والذكاء الاصطناعي والاتصال والأدوات المساعدة والوسائط التفاعلية.',
@@ -87,6 +91,8 @@ const TEXT = {
     role: 'Développeur logiciel indépendant &amp; entrepreneur technologique',
     title: 'Ahmed Becetti | Développeur indépendant &amp; entrepreneur technologique',
     description: 'Le portfolio officiel d’Ahmed Becetti, développeur logiciel indépendant et entrepreneur technologique en Algérie. Découvrez ses projets Windows, Android et Web, leurs détails et leurs destinations publiques vérifiées.',
+    teamNote: 'Steven accompagne Ahmed dans les travaux de programmation.',
+    featuredKicker: 'Sélection', featuredTitle: 'Projets à découvrir', featuredIntro: 'Trois projets en sécurité, intelligence artificielle et jeux interactifs.', featuredLink: 'Découvrir le projet', caseTitle: 'Présentation du projet',
     aboutKicker: 'Profil',
     aboutTitle: 'À propos d’Ahmed Becetti',
     aboutOne: 'Ahmed Becetti est développeur logiciel indépendant et entrepreneur technologique en Algérie. Ses projets couvrent Windows, Android et le Web, notamment la cybersécurité, l’IA, la communication, les utilitaires et les médias interactifs.',
@@ -206,6 +212,7 @@ function renderProject(project, lang, text) {
   <details class="project-details">
     <summary><span>${escapeHtml(text.moreDetails)}</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+      ${['becetti-security', 'nexora-ai', 'gameverse'].includes(project.slug) ? `<h4 class="case-title">${escapeHtml(text.caseTitle)}</h4>` : ''}
       <div class="project-purpose"><span class="detail-label">${escapeHtml(text.purpose)}</span><p>${escapeHtml(project.purpose[lang])}</p></div>
       <div class="project-capabilities"><h4>${escapeHtml(text.capabilities)}</h4><ul class="feature-list">${featureList}</ul></div>
       ${renderScreenshotGallery(project, lang, text)}
@@ -219,6 +226,15 @@ function renderProject(project, lang, text) {
   </details>
   ${linkMarkup ? `<div class="project-actions">${linkMarkup}</div>` : ''}
 </article>`;
+}
+
+function renderFeatured(projects, lang, text) {
+  const chosen = ['becetti-security', 'nexora-ai', 'gameverse'].map((slug) => {
+    const project = projects.find((item) => item.slug === slug);
+    if (!project) throw new Error(`Missing featured project: ${slug}`);
+    return `<article class="featured-card"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt[lang])}" loading="lazy" decoding="async"><div><span class="featured-category">${escapeHtml(project.category[lang])}</span><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(project.purpose[lang])}</p><p class="featured-tech">${escapeHtml(project.technologies.slice(0, 3).join(' · '))}</p><a href="#${escapeHtml(project.slug)}">${escapeHtml(text.featuredLink)} <span aria-hidden="true">↗</span></a></div></article>`;
+  }).join('');
+  return `<section class="section featured-section" id="featured" aria-labelledby="featured-title"><div class="section-head"><span class="kicker">${escapeHtml(text.featuredKicker)}</span><h2 id="featured-title">${escapeHtml(text.featuredTitle)}</h2><p>${escapeHtml(text.featuredIntro)}</p></div><div class="featured-grid">${chosen}</div></section>`;
 }
 
 function renderProjects(projects, lang, text) {
@@ -448,6 +464,7 @@ function updatePage(html, lang, site, projects) {
         <h2 id="about-title">${escapeHtml(text.aboutTitle)}</h2>
         <p>${escapeHtml(text.aboutOne)}</p>
         <p>${escapeHtml(text.aboutTwo)}</p>
+        <p>${escapeHtml(text.teamNote)}</p>
         <dl class="facts">
           <div class="fact"><dt>${escapeHtml(text.location)}</dt><dd>${escapeHtml(text.locationValue)}</dd></div>
           <div class="fact"><dt>${escapeHtml(text.profession)}</dt><dd>${escapeHtml(text.professionValue)}</dd></div>
@@ -463,9 +480,18 @@ function updatePage(html, lang, site, projects) {
   const skillsStart = html.indexOf('<section id="skills"', sectionStart);
   const contactStart = html.indexOf('<section id="contact"', skillsStart);
   if (sectionStart < 0 || skillsStart < 0 || contactStart < 0) throw new Error(`Could not locate portfolio section boundaries for ${lang}`);
-  html = html.slice(0, sectionStart) + renderProjects(projects, lang, text) + '\n\n  ' + renderSkills(lang, text) + '\n\n  ' + html.slice(contactStart);
+  const featuredStart = html.indexOf('<section class="section featured-section"');
+  if (featuredStart >= 0 && featuredStart < sectionStart) {
+    const end = html.indexOf('</section>', featuredStart);
+    if (end < 0) throw new Error(`Could not locate featured section end for ${lang}`);
+    html = html.slice(0, featuredStart) + html.slice(end + '</section>'.length);
+  }
+  const projectOffset = html.indexOf('<section id="projects"');
+  const adjustedSkills = html.indexOf('<section id="skills"', projectOffset);
+  const adjustedContact = html.indexOf('<section id="contact"', adjustedSkills);
+  html = html.slice(0, projectOffset) + renderFeatured(projects, lang, text) + '\n\n  ' + renderProjects(projects, lang, text) + '\n\n  ' + renderSkills(lang, text) + '\n\n  ' + html.slice(adjustedContact);
   html = updateSeo(html, lang, site, text, projects);
-  return html;
+  return html.replace(/[ \t]+$/gm, '');
 }
 
 function validateProjects(projects) {

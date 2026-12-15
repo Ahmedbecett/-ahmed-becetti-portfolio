@@ -118,7 +118,7 @@ if(window.location.pathname!==url)window.location.replace(url);
         "url": "https://ahmed-becetti.vercel.app/images/ahmed-becetti.jpg"
       },
       "dateCreated": "2026-12-14",
-      "dateModified": "2026-12-14"
+      "dateModified": "2026-12-15"
     },
     {
       "@type": "Person",
@@ -502,6 +502,7 @@ if(window.location.pathname!==url)window.location.replace(url);
 <header class="site-header">
   <nav class="nav" aria-label="Navigation principale">
     <a class="brand" href="/fr/" aria-label="Ahmed Becetti — accueil"><img src="/favicon.svg" width="34" height="34" alt=""><span>Ahmed Becetti</span></a>
+    <details class="side-menu"><summary aria-label="Ouvrir le menu de navigation" title="Ouvrir le menu de navigation"><span></span><span></span><span></span></summary><div class="side-panel"><strong>Navigation</strong><ul><li><a href="#main">Accueil</a></li><li><a href="#about">À propos</a></li><li><a href="#featured">Sélection</a></li><li><a href="#projects">Tous les projets</a></li><li><a href="#skills">Compétences</a></li><li><a href="#contact">Contact</a></li><li><a href="#inquiry">Envoyer une demande</a></li><li><a href="/fr/privacy/">Politique de confidentialité</a></li></ul></div></details>
     <ul class="nav-links">
       <li><a href="#about">À propos</a></li>
       <li><a href="#projects">Projets</a></li>
@@ -520,6 +521,7 @@ if(window.location.pathname!==url)window.location.replace(url);
       <p class="role">Développeur logiciel indépendant &amp; entrepreneur technologique</p>
       <p class="lead">Développeur de logiciels indépendant et entrepreneur technologique, spécialisé en génie logiciel, cybersécurité, intelligence artificielle, applications Android et plateformes numériques interactives.</p>
       <div class="cta-row">
+        <a class="btn btn-primary" href="#inquiry">Travaillons ensemble</a>
         <a class="btn btn-primary" href="#projects">Voir les projets <svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="#contact">Me contacter</a>
       </div>
@@ -554,6 +556,7 @@ if(window.location.pathname!==url)window.location.replace(url);
         <h2 id="about-title">À propos d’Ahmed Becetti</h2>
         <p>Ahmed Becetti est développeur logiciel indépendant et entrepreneur technologique en Algérie. Ses projets couvrent Windows, Android et le Web, notamment la cybersécurité, l’IA, la communication, les utilitaires et les médias interactifs.</p>
         <p>Son portfolio actuel comprend BECETTI SECURITY, NEXORA AI, AURIX AI, HOLOCALL, GameVerse, BECETTI TOOLS, Playnix, AuraWave Pro, LifeOS, WiFiDrop et Photo Vault Pro. Chaque fiche distingue les informations fournies des destinations publiques disponibles.</p>
+        <p>Steven accompagne Ahmed dans les travaux de programmation.</p>
         <dl class="facts">
           <div class="fact"><dt>Localisation</dt><dd>Algérie</dd></div>
           <div class="fact"><dt>Profession</dt><dd>Développeur logiciel indépendant &amp; entrepreneur technologique</dd></div>
@@ -576,6 +579,12 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
     </div>
   </section>
 
+
+
+
+
+  <section class="section featured-section" id="featured" aria-labelledby="featured-title"><div class="section-head"><span class="kicker">Sélection</span><h2 id="featured-title">Projets à découvrir</h2><p>Trois projets en sécurité, intelligence artificielle et jeux interactifs.</p></div><div class="featured-grid"><article class="featured-card"><img src="/assets/projects/becetti-security/official.png" alt="Visuel officiel de l’application BECETTI SECURITY" loading="lazy" decoding="async"><div><span class="featured-category">Cybersécurité · Windows</span><h3>BECETTI SECURITY</h3><p>Réunir la protection des terminaux, la recherche de menaces, les contrôles de confidentialité et les conseils de sécurité dans une seule application Windows.</p><p class="featured-tech">C# · .NET 8 · WinUI 3</p><a href="#becetti-security">Découvrir le projet <span aria-hidden="true">↗</span></a></div></article><article class="featured-card"><img src="/assets/projects/nexora-ai/official.png" alt="Visuel promotionnel officiel de NEXORA AI" loading="lazy" decoding="async"><div><span class="featured-category">Espace IA · Windows et Android</span><h3>NEXORA AI</h3><p>Réunir des outils de création, d’apprentissage et de productivité assistés par l’IA dans un même espace, sur le Web et dans les applications.</p><p class="featured-tech">Google Gemini · MSIX</p><a href="#nexora-ai">Découvrir le projet <span aria-hidden="true">↗</span></a></div></article><article class="featured-card"><img src="/assets/projects/gameverse/official.png" alt="Logo officiel de GameVerse Studio" loading="lazy" decoding="async"><div><span class="featured-category">Plateforme de jeux · Web et Android</span><h3>GameVerse</h3><p>Réunir le jeu sur navigateur, la découverte et le téléchargement de jeux, les abonnements et une communauté de joueurs.</p><p class="featured-tech">Next.js 15 · TypeScript · PostgreSQL</p><a href="#gameverse">Découvrir le projet <span aria-hidden="true">↗</span></a></div></article></div></section>
+
   <section id="projects" class="section" aria-labelledby="projects-title">
   <div class="section-head reveal">
     <span class="kicker">Portfolio</span>
@@ -594,9 +603,10 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+      <h4 class="case-title">Présentation du projet</h4>
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Réunir la protection des terminaux, la recherche de menaces, les contrôles de confidentialité et les conseils de sécurité dans une seule application Windows.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Intégration de Microsoft Defender et analyse native YARA v4.6, avec flux de menaces en direct de VirusTotal et abuse.ch.</li><li>Coffre de quarantaine chiffré en AES-256-GCM avec contrôles d’intégrité SHA-256.</li><li>Surveillance YARA en direct et rapports associés à MITRE ATT&amp;CK (24 techniques citées dans la fiche du projet).</li><li>Conseils de sécurité assistés par l’IA et contrôles de renforcement de la confidentialité décrits dans les documents du projet.</li><li>Fiche Microsoft Store pour Windows 10/11 x64 (ID produit 9P5MJPPS8K3J).</li></ul></div>
-      
+
       <div class="project-video-gallery"><h4>Vidéos du projet</h4><div class="project-video-grid"><figure class="project-video"><div class="project-video-frame"><video controls playsinline preload="none" poster="/assets/projects/becetti-security/official.png" aria-label="Bande-annonce officielle du produit"><source src="/assets/projects/becetti-security/trailer.mp4" type="video/mp4"><a href="/assets/projects/becetti-security/trailer.mp4" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo</a></video></div><figcaption><span>Bande-annonce officielle du produit</span><a href="/assets/projects/becetti-security/trailer.mp4" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo</a></figcaption></figure><figure class="project-video"><div class="project-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/Wu9usKYipm4" title="Présentation sécurité · YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption><span>Présentation sécurité · YouTube</span><a href="https://www.youtube.com/watch?v=Wu9usKYipm4" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo</a></figcaption></figure></div></div>
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>C#</li><li>.NET 8</li><li>WinUI 3</li><li>YARA v4.6</li><li>AES-256-GCM</li><li>MITRE ATT&amp;CK</li></ul></dd></div>
@@ -619,6 +629,7 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+      <h4 class="case-title">Présentation du projet</h4>
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Réunir des outils de création, d’apprentissage et de productivité assistés par l’IA dans un même espace, sur le Web et dans les applications.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Dialogue IA et interaction vocale avec Gemini, selon le descriptif du propriétaire.</li><li>Génération d’images par IA et outils de rédaction/création.</li><li>Aide au code, traduction et résumé de texte.</li><li>Version Android 4.4.0 (APK de 13,17 Mo, selon le descriptif du propriétaire).</li><li>Version Windows MSIX 4.5.0.0 et fiche officielle sur le Microsoft Store.</li></ul></div>
       <div class="project-gallery"><h4>Médias du projet</h4><div class="project-gallery-grid"><figure><a href="/assets/projects/nexora-ai/ai-chat-original.png" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/nexora-ai/ai-chat-original.png" alt="Interface de dialogue NEXORA AI" loading="lazy" decoding="async"></a><figcaption>Écran de dialogue IA</figcaption></figure><figure><a href="/assets/projects/nexora-ai/ai-tools-original.png" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/nexora-ai/ai-tools-original.png" alt="Écran de sélection des outils NEXORA AI" loading="lazy" decoding="async"></a><figcaption>Aperçu des outils IA</figcaption></figure><figure><a href="/assets/projects/nexora-ai/image-generation-original.png" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/nexora-ai/image-generation-original.png" alt="Interface de génération d’images NEXORA AI" loading="lazy" decoding="async"></a><figcaption>Écran de génération d’images</figcaption></figure></div></div>
@@ -643,10 +654,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Créer et organiser du contenu assisté par l’IA dans une application Windows, avec des projets locaux et une sauvegarde cloud facultative.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Génération d’images par IA à partir de prompts textuels.</li><li>Aide à la rédaction et au code, avec options de copie, téléchargement et sauvegarde locale.</li><li>Questions sur les PDF textuels ; la reconnaissance OCR des documents numérisés n’est pas incluse.</li><li>Projets, dossiers, favoris et historique locaux, avec sauvegarde cloud facultative.</li><li>Les outils IA interactifs nécessitent Internet et une connexion Google ; la génération vidéo n’est pas disponible.</li></ul></div>
-      
-      
+
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Pollinations AI</li><li>Firebase Hosting</li><li>Windows MSIX</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Windows 10 (build 19045+)</li><li>Windows 11</li><li>Aperçu Web Firebase (staging)</li></ul></dd></div>
@@ -669,10 +681,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Explorer une communication interpersonnelle plus expressive grâce à des appels représentés par des avatars 3D.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Appels audio/vidéo en temps réel via WebRTC, avec présence d’un avatar décrite dans la documentation du projet</li><li>Personnalisation de l’avatar, expressions faciales, synchronisation labiale et animations corporelles décrites dans le dépôt</li><li>Messagerie texte, image, fichier et voix, ainsi que contacts et demandes d’amitié</li><li>Notifications d’appel entrant et contrôles de consentement et de confidentialité pour la création d’avatars</li></ul></div>
-      
-      
+
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Kotlin</li><li>Jetpack Compose</li><li>WebRTC</li><li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>Unity 3D</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Application Android</li></ul></dd></div>
@@ -693,6 +706,7 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+      <h4 class="case-title">Présentation du projet</h4>
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Réunir le jeu sur navigateur, la découverte et le téléchargement de jeux, les abonnements et une communauté de joueurs.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>52 jeux répertoriés : 26 créations HTML5, 23 jeux open source à télécharger et 3 classiques Web.</li><li>Jeu instantané dans le navigateur pour les créations originales et catalogue de téléchargements open source vérifiés.</li><li>Boutique numérique avec paiement PayPal et abonnements VIP, selon le descriptif du propriétaire.</li><li>Communauté de joueurs, portail développeur et application Android indiqués dans le descriptif du projet.</li><li>Expérience sans publicité, interface multilingue, défis quotidiens, classements et jeu du jour sur le site actif.</li></ul></div>
       <div class="project-gallery"><h4>Médias du projet</h4><div class="project-gallery-grid"><figure><a href="/assets/projects/gameverse/games.webp" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/gameverse/games.webp" alt="Catalogue des jeux HTML5 originaux" loading="lazy" decoding="async"></a><figcaption>Catalogue des jeux HTML5 originaux</figcaption></figure><figure><a href="/assets/projects/gameverse/downloads.webp" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/gameverse/downloads.webp" alt="Catalogue de téléchargements open source" loading="lazy" decoding="async"></a><figcaption>Catalogue de téléchargements open source</figcaption></figure><figure><a href="/assets/projects/gameverse/dune-duel-original.png" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/gameverse/dune-duel-original.png" alt="Jeu Dune Duel dans GameVerse" loading="lazy" decoding="async"></a><figcaption>Partie de Dune Duel</figcaption></figure><figure><a href="/assets/projects/gameverse/warehouse-original.png" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/gameverse/warehouse-original.png" alt="Jeu de réflexion Warehouse dans GameVerse" loading="lazy" decoding="async"></a><figcaption>Jeu Warehouse</figcaption></figure></div></div>
@@ -719,10 +733,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Réunir des utilitaires pratiques dans une application Android, avec traitement local pour les outils documentés.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Calculatrice scientifique, convertisseurs d’unités et de pourcentages, et conversion de devises avec taux de référence mis en cache</li><li>Création et lecture de QR codes par caméra ; génération de mots de passe et contrôle local de leur robustesse</li><li>Création de PDF à partir d’images, fusion de PDF, extraction OCR de texte en alphabet latin et compression d’images</li><li>Outils de texte, notes locales et calculs d’âge et de dates</li><li>Notes, favoris et historique sont stockés localement ; la plupart des outils fonctionnent hors ligne, mais les taux de change en direct nécessitent une connexion</li></ul></div>
       <div class="project-gallery"><h4>Médias du projet</h4><div class="project-gallery-grid"><figure><a href="/assets/projects/becetti-tools/calculator.webp" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/becetti-tools/calculator.webp" alt="Écran de calculatrice scientifique de BECETTI TOOLS" loading="lazy" decoding="async"></a><figcaption>Calculatrice scientifique</figcaption></figure><figure><a href="/assets/projects/becetti-tools/qr-generator.webp" target="_blank" rel="noopener noreferrer"><img src="/assets/projects/becetti-tools/qr-generator.webp" alt="Écran du générateur de QR codes de BECETTI TOOLS" loading="lazy" decoding="async"></a><figcaption>Générateur de QR codes</figcaption></figure></div></div>
-      
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>MVVM</li><li>Room</li><li>ML Kit</li><li>PDFBox-Android</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Android 7.0+ (API 24)</li><li>Amazon Fire OS 7 et 8</li></ul></dd></div>
@@ -746,10 +761,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Permettre de découvrir et de lancer des jeux HTML5 dans l’expérience Mini App de Telegram.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Catalogue de jeux avec recherche, catégories, évaluations, favoris et historique de jeu</li><li>Jeux HTML5 lancés instantanément dans un lecteur intégré ; le dépôt répertorie 20 jeux originaux inclus</li><li>Bot Telegram avec navigation dans le catalogue et liens profonds</li><li>Tableau d’administration et portail développeur avec processus de validation</li><li>SDK de jeu documenté pour les classements, succès et sauvegardes cloud</li></ul></div>
-      
-      
+
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL</li><li>SQLite</li><li>Telegram Bot API</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Telegram Mini Apps</li><li>Navigateur Web</li></ul></dd></div>
@@ -770,10 +786,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Lire et organiser la musique locale, avec découverte de morceaux et réglages audio dans une application Android.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Reconnaissance et recherche de chansons à partir de paroles, d’un fredonnement ou d’indices descriptifs</li><li>Égaliseur à cinq bandes avec préréglages, renforcement des basses, effet surround 3D et visualiseur de spectre en direct</li><li>Bibliothèque audio locale classée par morceaux, artistes, albums, genres et listes de lecture</li><li>Paroles synchronisées avec défilement automatique et lecteur plein écran</li><li>Minuteur de veille, vitesse de lecture variable et mini-lecteur fixe</li><li>Interface disponible en anglais, arabe et français</li></ul></div>
-      
-      
+
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Kotlin 2.2.10</li><li>Jetpack Compose</li><li>Material 3</li><li>Gemini API</li><li>Room</li><li>Android MediaPlayer</li><li>AudioFX</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Android</li></ul></dd></div>
@@ -796,10 +813,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Aider à organiser les tâches quotidiennes, les études, le travail, les voyages et la planification financière dans une seule application.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Assistant en langage naturel pour créer des plans structurés : itinéraires, budgets, listes de contrôle et traductions</li><li>Espaces dédiés aux voyages, aux études, au travail/carrière, aux finances personnelles, aux tâches et aux listes d’envies</li><li>Tableau de bord des tâches, rappels, dépenses et progression des objectifs</li><li>Données de planification stockées localement avec solution de repli hors ligne décrite dans le dépôt</li></ul></div>
-      
-      
+
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>Room</li><li>Retrofit</li><li>OkHttp</li><li>Gemini API</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Android 7.0+ (API 24)</li></ul></dd></div>
@@ -820,10 +838,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Transférer des fichiers entre appareils proches via un réseau local, sans dépendre du stockage cloud.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Envoi et réception de fichiers entre appareils Android et téléphones ou ordinateurs dotés d’un navigateur sur le même réseau local</li><li>Interface Web locale avec appairage par QR code, adresse locale ou code PIN, selon le dépôt</li><li>Mode point d’accès pour transférer sans routeur Wi-Fi</li><li>Gestionnaire de fichiers reçus par catégorie, historique local des transferts et outils de nettoyage du stockage</li></ul></div>
-      
-      
+
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>Embedded HTTP/UDP server</li><li>OkHttp</li><li>QR code generator</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Android 7.0+ (API 24)</li><li>Navigateur sur les appareils proches</li></ul></dd></div>
@@ -844,10 +863,11 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
   <details class="project-details">
     <summary><span>Découvrir les détails du projet</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
     <div class="project-detail-body">
+
       <div class="project-purpose"><span class="detail-label">Objectif</span><p>Conserver certaines photos et vidéos dans un coffre protégé par les options de verrouillage documentées.</p></div>
       <div class="project-capabilities"><h4>Capacités documentées</h4><ul class="feature-list"><li>Coffre-fort pour photos et vidéos</li><li>Verrouillage par empreinte, visage ou schéma</li><li>Coffre leurre</li></ul></div>
-      
-      
+
+
       <dl class="project-specs">
         <div><dt>Technologies</dt><dd><ul class="spec-tags"><li>Kotlin</li></ul></dd></div>
         <div><dt>Plateformes prises en charge</dt><dd><ul class="spec-tags"><li>Android</li></ul></dd></div>
@@ -903,12 +923,14 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
       </nav>
     </div>
   </section>
+  <section id="inquiry" class="section inquiry-section" aria-labelledby="inquiry-title"><div class="inquiry-card"><div><span class="kicker">Envoyer une demande</span><h2 id="inquiry-title">Échangeons</h2><p>Présentez brièvement votre projet, votre idée de collaboration ou votre question.</p><p class="inquiry-note">Votre application de messagerie ouvrira un brouillon ; rien ne sera envoyé sans votre action. Vous pouvez aussi utiliser l’icône e-mail ci-dessus.</p></div><form class="inquiry-form" action="mailto:ahmedbecetti41@gmail.com" method="post" enctype="text/plain"><label>Votre nom<input name="name" autocomplete="name" maxlength="120" required></label><label>Objet<input name="subject" maxlength="150" required></label><label>Votre message<textarea name="message" rows="5" maxlength="3000" required></textarea></label><button class="btn btn-primary" type="submit">Préparer un e-mail</button></form></div></section>
 </main>
 
 <footer class="site-footer">
   <div class="footer-inner">
     <p>© 2026 Ahmed Becetti. Tous droits réservés.</p>
     <nav class="footer-links" aria-label="Liens de pied de page">
+      <a href="/fr/privacy/">Politique de confidentialité</a>
       <a href="/" hreflang="en" lang="en">Version anglaise</a>
       <a href="/ar/" hreflang="ar" lang="ar">النسخة العربية</a>
       <a href="#main">Retour en haut ↑</a>
@@ -926,6 +948,23 @@ Windows · Android · Web · PostgreSQL · Gemini</span>
     entries.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('is-visible'); io.unobserve(x.target); } });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
   els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
+  var menu = document.querySelector('.side-menu');
+  if (menu) {
+    menu.addEventListener('click', function (event) { if (event.target.closest('.side-panel a')) menu.open = false; });
+    document.addEventListener('click', function (event) { if (!menu.contains(event.target)) menu.open = false; });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+  var form = document.querySelector('.inquiry-form');
+  if (form) form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var data = new FormData(form);
+    var body = String(data.get('name') || '') + '\n\n' + String(data.get('message') || '');
+    window.location.href = 'mailto:ahmedbecetti41@gmail.com?subject=' + encodeURIComponent(String(data.get('subject') || '')) + '&body=' + encodeURIComponent(body);
+  });
 })();
 </script>
 </body>

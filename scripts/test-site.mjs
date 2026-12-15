@@ -98,6 +98,37 @@ for (const lang of langs) {
   assert(html.includes(`<span class="portrait-name" lang="en" dir="ltr">Steven</span><span class="portrait-role">${assistantLabels[lang]}</span>`), `${rel} needs Steven's name and localized role`);
   assert.match(html, /class="portrait-pair"[\s\S]*?ahmed-becetti\.jpg[\s\S]*?programming-assistant\.png/, `${rel} needs the two portraits together`);
   assert.match(html, /class="hero-name"[^>]*>Ahmedbecetti<\/span>/, `${rel} should display the requested name`);
+  assert.match(html, /<details class="side-menu"><summary[^>]*aria-label="[^"]+"/, `${rel} requires an accessible menu toggle`);
+  const side = html.match(/<details class="side-menu">[\s\S]*?<\/details>/)?.[0];
+  assert(side && (side.match(/<summary[^>]*><span><\/span><span><\/span><span><\/span>/) || []).length === 1, `${rel} needs a three-line menu`);
+  assert(side.includes('href="#inquiry"'), `${rel} menu should link to inquiries`);
+  assert(side.includes(`href="${langPaths[lang]}privacy/"`), `${rel} menu needs the privacy page`);
+  assert.equal((html.match(/class="featured-card"/g) || []).length, 3, `${rel} requires exactly three selected projects`);
+  for (const slug of ['becetti-security', 'nexora-ai', 'gameverse']) assert(html.includes(`href="#${slug}"`), `${rel} selected work must link to ${slug}`);
+  assert.match(html, /<form class="inquiry-form" action="mailto:ahmedbecetti41@gmail.com"/, `${rel} inquiry form must open the email client`);
+  assert.match(html, /encodeURIComponent\(String\(data.get\('subject'\)/, `${rel} inquiry must safely encode its subject`);
+  assert.match(html, /event.key === 'Escape'/, `${rel} menu must close on Escape`);
+  const behavior = html.match(/<script>\s*(\(function \(\) \{\s*var menu = document.querySelector\('\.side-menu'\);[\s\S]*?)<\/script>/)?.[1];
+  assert(behavior, `${rel} needs menu and inquiry behavior`);
+  const handlers = {}; const menuHandlers = {}; let focused = false;
+  const menu = { open: true, addEventListener: (name, cb) => menuHandlers[name] = cb, contains: () => false, querySelector: () => ({ focus: () => { focused = true; } }) };
+  const form = { addEventListener: (name, cb) => handlers['form:' + name] = cb };
+  const document = { querySelector: (selector) => selector === '.side-menu' ? menu : selector === '.inquiry-form' ? form : null, addEventListener: (name, cb) => handlers[name] = cb };
+  const window = { location: { href: '' } };
+  class FormDataStub { get(key) { return { name: 'Test User', subject: 'A & B', message: 'Hello\nWorld' }[key]; } }
+  vm.runInNewContext(behavior, { document, window, FormData: FormDataStub, encodeURIComponent });
+  handlers.keydown({ key: 'Escape' });
+  assert(!menu.open && focused, `${rel} Escape should close the menu and return focus`);
+  menu.open = true; menuHandlers.click({ target: { closest: () => true } });
+  assert(!menu.open, `${rel} choosing a menu link should close the menu`);
+  let prevented = false; handlers['form:submit']({ preventDefault: () => { prevented = true; } });
+  assert(prevented && window.location.href.includes('subject=A%20%26%20B') && window.location.href.includes('body=Test%20User%0A%0AHello%0AWorld'), `${rel} inquiry should prepare an encoded email draft`);
+
+  const privacy = await readFile(path.join(root, 'public', langPaths[lang].slice(1), 'privacy/index.html'), 'utf8');
+  assert.match(privacy, new RegExp(`<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`));
+  assert(privacy.includes(`href="${site.origin}${langPaths[lang]}privacy/"`), `${rel} privacy canonical URL is missing`);
+  assert(privacy.includes('mailto:ahmedbecetti41@gmail.com'), `${rel} privacy page needs a contact`);
+
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'fonts should be self-hosted');
   assert.match(html, /aria-current="page"/, 'active language should be marked accessibly');
   const contactBlock = html.match(/<div class="contact-grid">[\s\S]*?<\/div>/)?.[0];
@@ -179,7 +210,10 @@ for (const project of catalog.projects) for (const video of project.videos || []
 }
 for (const url of projectLinkUrls) assert.match(url, /^https:\/\//);
 const sitemap = await readFile(path.join(root, 'public/sitemap.xml'), 'utf8');
-for (const lang of langs) assert(sitemap.includes(`${site.origin}${langPaths[lang]}`), `sitemap is missing ${lang}`);
+for (const lang of langs) {
+  assert(sitemap.includes(`${site.origin}${langPaths[lang]}`), `sitemap is missing ${lang}`);
+  assert(sitemap.includes(`${site.origin}${langPaths[lang]}privacy/`), `sitemap is missing ${lang} privacy page`);
+}
 const manifestText = await readFile(path.join(root, 'public/site.webmanifest'), 'utf8');
 assert(!manifestText.includes(removedArabicAlias), 'site manifest still contains the removed Arabic alias');
 const manifest = JSON.parse(manifestText);
