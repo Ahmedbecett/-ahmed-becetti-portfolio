@@ -141,7 +141,10 @@ function projectLink(project, lang, text) {
   const kind = { website: 'website', mirror: 'mirror', store: 'store', download: 'download', source: 'source', release: 'release', listing: 'listing' };
   return (project.links || []).map((link) => {
     if (!kind[link.kind] || !/^https:\/\//i.test(link.url)) throw new Error(`Invalid project link for ${project.slug}`);
-    const label = text.labels[link.kind];
+    // Project stores are not necessarily Microsoft Store listings.
+    const label = link.kind === 'store' && new URL(link.url).hostname !== 'apps.microsoft.com'
+      ? { en: 'Store', ar: 'المتجر', fr: 'Boutique' }[lang]
+      : text.labels[link.kind];
     return `<a class="project-link project-link--${kind[link.kind]}" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)} — ${escapeHtml(project.name)}"><span>${escapeHtml(label)}</span><svg class="i flip" aria-hidden="true"><use href="#i-out"/></svg></a>`;
   }).join('\n');
 }
