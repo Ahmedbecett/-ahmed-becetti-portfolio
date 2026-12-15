@@ -406,7 +406,7 @@ function updateSeo(html, lang, site, text, projects) {
   html = replaceMeta(html, 'name', 'twitter:image', `${origin}/og-image.png`);
   html = replaceMeta(html, 'name', 'color-scheme', 'light dark');
 
-  html = html.replace(/<meta\s+name="theme-color"[^>]*>\s*/gi, '');
+  html = html.replace(/[ \t]*<meta\s+name="theme-color"[^>]*>\s*/gi, '');
   html = html.replace('</head>', '  <meta name="theme-color" content="#060912" media="(prefers-color-scheme: dark)">\n  <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">\n</head>');
   html = html.replace(/<meta\s+property="og:locale:alternate"[^>]*>\s*/gi, '');
   const altLocales = LANGS.filter((code) => code !== lang).map((code) => `  <meta property="og:locale:alternate" content="${LOCALE[code]}">`).join('\n');

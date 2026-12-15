@@ -11,16 +11,15 @@ cd ~/ahmed-becetti
 npm run pack
 npm run build
 npm run test:site
-npm run prepare:deploy
 ```
 
-`npm run pack` creates integrity-checked manifest parts under `packed/files*.txt`. Each manifest entry is `path|sha256|base64(gzip(file))`, or `path|sha256|br:<base64(Brotli(file))>` when gzip would exceed the part-size limit. Entries are separated by semicolons. `npm run build` decompresses and verifies every entry, renders the three localized pages from `data/projects.json`, copies self-hosted fonts from the pinned Fontsource packages, and generates the social/PWA images; the local AB monogram is committed as the profile image. `npm run test:site` checks output HTML, localized metadata, all 11 project cards, their local media, internal links, JSON-LD, fonts and responsive/theme CSS.
+`npm run pack` creates integrity-checked manifest parts under `packed/files*.txt`. Each manifest entry is `path|sha256|base64(gzip(file))`, or `path|sha256|br:<base64(Brotli(file))>` when gzip would exceed the part-size limit. Entries are separated by semicolons. `npm run build` decompresses and verifies every entry, renders the three localized pages from `data/projects.json`, copies self-hosted fonts from the pinned Fontsource packages, and generates the social/PWA images; the owner-confirmed local portrait is committed as the profile image. `npm run test:site` checks output HTML, localized metadata, all 11 project cards, their local media, internal links, JSON-LD, fonts and responsive/theme CSS.
 
 The build currently expects 13 manifest entries. The build log should include 13 `OK unpacked` lines, three `✓ rendered` lines, nine copied local font files, and the generated image-file logs before the command exits successfully.
 
 ## Inline Vercel connector payload
 
-For Git deployments, push the complete source tree (including `public/images/ahmed-becetti.jpg`) and exclude `.media-source/`, `.deploy-b64/`, and `node_modules/`. For optional direct inline deployments, Run `npm run prepare:deploy` to regenerate `.deploy-b64/files.json` and `.deploy-b64/payload-index.json`. The JSON contains one entry per deployed file, with all three required fields: `file`, `data` and `encoding: "base64"`. The helper also writes one-line base64 files under `.deploy-b64/` and fails if any individual field reaches the inline safety limit.
+For Git deployments, push the complete source tree (including `public/images/ahmed-becetti.jpg`) and exclude `.media-source/`, `.deploy-b64/`, and `node_modules/`. The optional inline helper rejects files that exceed its field size limit, including the current portrait; use a complete Git deployment instead. If a future portrait fits, `npm run prepare:deploy` regenerates `.deploy-b64/files.json` and `.deploy-b64/payload-index.json`. The JSON contains one entry per deployed file, with all three required fields: `file`, `data` and `encoding: "base64"`. The helper also writes one-line base64 files under `.deploy-b64/` and fails if any individual field reaches the inline safety limit.
 
 Upload these source files:
 
@@ -31,7 +30,7 @@ Upload these source files:
 - `scripts/build-images.mjs.gz` — compressed canonical builder
 - every current `packed/files*.txt` part
 
-The `scripts/build-images.mjs.gz` file is decompressed by the bootstrap during the Vercel build. The project catalog, renderer, CSS, localized HTML, SEO resources and verification-key file are inside the integrity-checked manifest parts. Upload the local AB monogram at `public/images/ahmed-becetti.jpg` as well as all project media; the build recreates the Open Graph and PWA images.
+The `scripts/build-images.mjs.gz` file is decompressed by the bootstrap during the Vercel build. The project catalog, renderer, CSS, localized HTML, SEO resources and verification-key file are inside the integrity-checked manifest parts. Upload the owner-confirmed local portrait at `public/images/ahmed-becetti.jpg` as well as all project media; the build recreates the Open Graph and PWA images.
 
 For the Vercel connector, pass fields directly at the top level (not inside an `input` object), use `project: "ahmed-becetti"`, `team_id: "team_YCGVFOkWo0Kktd4rv4UYfwVa"` and `target: "production"`. Do not use `project_id` or `target: "preview"`. Keep an explicit `file` property on every `files[]` item.
 
