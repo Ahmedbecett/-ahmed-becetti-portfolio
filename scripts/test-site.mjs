@@ -28,6 +28,7 @@ assert.match(css, /\.project-cover img\s*\{[^}]*object-fit:\s*contain/, 'project
 assert.match(css, /\.project-icon img\s*\{[^}]*object-fit:\s*contain/, 'project icons must not crop images');
 assert.match(css, /\.portrait-frame img\s*\{[^}]*height:\s*auto;[^}]*object-fit:\s*contain/, 'portrait images must not be cropped');
 assert.match(css, /\.portrait-pair\s*\{[^}]*grid-template-columns:\s*repeat\(2,/, 'portraits must remain side by side');
+assert.match(css, /\.float-chip\s*\{[^}]*animation:\s*float/, 'the portrait badges should float');
 assert.match(css, /\.hero-name\s*\{[^}]*animation:\s*name-glow/, 'the name should glow');
 assert.match(css, /max-width:\s*680px/, 'mobile breakpoint must be present');
 assert.match(css, /\.projects-grid[\s\S]*?grid-template-columns:\s*1fr/, 'project cards must collapse to one column on mobile');
@@ -94,7 +95,7 @@ for (const lang of langs) {
   assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="[^"]+"/, `${rel} should use the owner-confirmed local photo`);
   const assistantLabels = { en: 'Programming assistant', ar: 'مساعدي في البرمجة', fr: 'Assistant en programmation' };
   assert.match(html, /<img src="\/images\/programming-assistant\.png"[^>]*alt="[^"]+"/, `${rel} needs the assistant image`);
-  assert(html.includes(`<figcaption>${assistantLabels[lang]}</figcaption>`), `${rel} needs the localized assistant label`);
+  assert(html.includes(`<span class="portrait-name" lang="en" dir="ltr">Steven</span><span class="portrait-role">${assistantLabels[lang]}</span>`), `${rel} needs Steven's name and localized role`);
   assert.match(html, /class="portrait-pair"[\s\S]*?ahmed-becetti\.jpg[\s\S]*?programming-assistant\.png/, `${rel} needs the two portraits together`);
   assert.match(html, /class="hero-name"[^>]*>Ahmedbecetti<\/span>/, `${rel} should display the requested name`);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'fonts should be self-hosted');

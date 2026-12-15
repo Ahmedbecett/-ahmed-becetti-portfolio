@@ -89,7 +89,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Hero */
 .hero {
   position: relative; max-width: var(--maxw); margin: 0 auto; padding: 76px 24px 64px;
-  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 36px; align-items: center;
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -134,14 +134,20 @@ html[lang="ar"] .about-text p { font-size: 18px; }
 .icon-btn:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-2px); }
 .icon-btn .i { width: 20px; height: 20px; }
 
-.portrait { justify-self: center; width: min(100%, 500px); }
+.portrait { justify-self: center; width: min(100%, 620px); }
 .portrait-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .portrait-person { min-width: 0; margin: 0; text-align: center; }
 .portrait-frame { padding: 4px; border-radius: 24px; background: var(--grad); box-shadow: 0 30px 70px -34px rgba(34, 211, 238, 0.5); }
 .portrait-frame img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 0; background: #0b1020; }
 .portrait-person figcaption { padding: 10px 2px 0; font-size: 14px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.portrait-name, .portrait-role { display: block; }
+.portrait-name { font-size: 16px; color: var(--text); }
+.portrait-role { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 .portrait-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.float-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted); font-size: 12px; font-weight: 600; }
+.float-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted); font-size: 12px; font-weight: 600; animation: float 6s ease-in-out infinite; }
+.chip-2 { animation-delay: -2s; }
+.chip-3 { animation-delay: -4s; }
+@keyframes float { 50% { transform: translateY(-8px); } }
 .float-chip .i { width: 15px; height: 15px; }
 .chip-1 .i { color: var(--cyan); }
 .chip-2 .i { color: var(--violet); }
@@ -359,7 +365,7 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
 /* Responsive */
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; gap: 64px; padding-top: 52px; }
-  .portrait { width: min(100%, 500px); }
+  .portrait { width: min(100%, 620px); }
   .about-grid { grid-template-columns: 1fr; }
   .more-grid { grid-template-columns: repeat(2, 1fr); }
 }
