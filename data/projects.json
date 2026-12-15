@@ -76,47 +76,7 @@
       },
       "version": null,
       "icon": "/assets/projects/becetti-security/icon.webp",
-      "screenshots": [
-        {
-          "src": "/assets/projects/becetti-security/dashboard-overview.webp",
-          "caption": {
-            "en": "Security dashboard overview",
-            "ar": "نظرة عامة على لوحة الأمن",
-            "fr": "Vue d’ensemble du tableau de bord de sécurité"
-          },
-          "alt": {
-            "en": "BECETTI SECURITY dashboard interface",
-            "ar": "واجهة لوحة BECETTI SECURITY",
-            "fr": "Interface du tableau de bord BECETTI SECURITY"
-          }
-        },
-        {
-          "src": "/assets/projects/becetti-security/security-workspace.webp",
-          "caption": {
-            "en": "Security workspace interface",
-            "ar": "واجهة مساحة الأمن",
-            "fr": "Interface de l’espace de sécurité"
-          },
-          "alt": {
-            "en": "BECETTI SECURITY application workspace",
-            "ar": "واجهة مساحة عمل BECETTI SECURITY",
-            "fr": "Espace de travail de l’application BECETTI SECURITY"
-          }
-        },
-        {
-          "src": "/assets/projects/becetti-security/monitoring-panel.webp",
-          "caption": {
-            "en": "Monitoring panels",
-            "ar": "لوحات المراقبة",
-            "fr": "Panneaux de surveillance"
-          },
-          "alt": {
-            "en": "Security monitoring panels in the application",
-            "ar": "لوحات مراقبة الأمن في التطبيق",
-            "fr": "Panneaux de surveillance de sécurité dans l’application"
-          }
-        }
-      ],
+      "screenshots": [],
       "links": [
         {
           "kind": "store",
@@ -129,9 +89,9 @@
       ],
       "videos": [
         {
-          "provider": "drive",
-          "src": "https://drive.google.com/uc?export=download&id=1v1y4B5U3Qgx9l7x8XUT02fQEcds0rWSL",
-          "poster": "/assets/projects/becetti-security/dashboard-overview.webp",
+          "provider": "local",
+          "src": "/assets/projects/becetti-security/trailer.mp4",
+          "poster": "/assets/projects/becetti-security/official.png",
           "title": {
             "en": "Official product trailer",
             "ar": "المقطع الدعائي الرسمي للمنتج",
@@ -150,7 +110,7 @@
         }
       ],
       "cover": {
-        "src": "/assets/projects/becetti-security/icon.webp",
+        "src": "/assets/projects/becetti-security/official.png",
         "fit": "contain",
         "alt": {
           "en": "Official BECETTI SECURITY app artwork",
@@ -235,7 +195,7 @@
       "icon": "/assets/projects/nexora-ai/key-art.webp",
       "screenshots": [
         {
-          "src": "/assets/projects/nexora-ai/ai-chat.webp",
+          "src": "/assets/projects/nexora-ai/ai-chat-original.png",
           "caption": {
             "en": "AI chat screen",
             "ar": "واجهة المحادثة بالذكاء الاصطناعي",
@@ -248,7 +208,7 @@
           }
         },
         {
-          "src": "/assets/projects/nexora-ai/ai-tools.webp",
+          "src": "/assets/projects/nexora-ai/ai-tools-original.png",
           "caption": {
             "en": "AI tools overview",
             "ar": "نظرة عامة على أدوات الذكاء الاصطناعي",
@@ -261,7 +221,7 @@
           }
         },
         {
-          "src": "/assets/projects/nexora-ai/image-generation.webp",
+          "src": "/assets/projects/nexora-ai/image-generation-original.png",
           "caption": {
             "en": "Image generation screen",
             "ar": "شاشة توليد الصور",
@@ -282,9 +242,9 @@
       ],
       "videos": [
         {
-          "provider": "drive",
-          "src": "https://drive.google.com/uc?export=download&id=1IzVqtpTLa_V9-3l8RXbdb3R3jOPdbK_h",
-          "poster": "/assets/projects/nexora-ai/product-overview.webp",
+          "provider": "local",
+          "src": "/assets/projects/nexora-ai/promo-en.mp4",
+          "poster": "/assets/projects/nexora-ai/official.png",
           "title": {
             "en": "NEXORA AI promotional video · English",
             "ar": "فيديو NEXORA AI الترويجي · الإنجليزية",
@@ -292,9 +252,9 @@
           }
         },
         {
-          "provider": "drive",
-          "src": "https://drive.google.com/uc?export=download&id=12IL7p_2M5k10WTGC4BD4RPd5ScPGEYlU",
-          "poster": "/assets/projects/nexora-ai/product-overview.webp",
+          "provider": "local",
+          "src": "/assets/projects/nexora-ai/promo-ar.mp4",
+          "poster": "/assets/projects/nexora-ai/official.png",
           "title": {
             "en": "NEXORA AI promotional video · Arabic",
             "ar": "فيديو NEXORA AI الترويجي · العربية",
@@ -303,12 +263,12 @@
         }
       ],
       "cover": {
-        "src": "/assets/projects/nexora-ai/product-overview.webp",
+        "src": "/assets/projects/nexora-ai/official.png",
         "fit": "contain",
         "alt": {
-          "en": "NEXORA AI product overview in English",
-          "ar": "نظرة عامة على NEXORA AI باللغة الإنجليزية",
-          "fr": "Présentation de NEXORA AI en anglais"
+          "en": "NEXORA AI official promotional artwork",
+          "ar": "الصورة الترويجية الرسمية لـ NEXORA AI",
+          "fr": "Visuel promotionnel officiel de NEXORA AI"
         }
       }
     },
@@ -403,7 +363,7 @@
         }
       ],
       "cover": {
-        "src": "/assets/projects/aurix-ai/cover.webp",
+        "src": "/assets/projects/aurix-ai/official.png",
         "fit": "contain",
         "alt": {
           "en": "Official AURIX AI app artwork",
@@ -603,6 +563,32 @@
             "ar": "كتالوج تنزيل الألعاب مفتوحة المصدر",
             "fr": "Catalogue de téléchargements open source"
           }
+        },
+        {
+          "src": "/assets/projects/gameverse/dune-duel-original.png",
+          "caption": {
+            "en": "Dune Duel gameplay",
+            "ar": "لعبة Dune Duel",
+            "fr": "Partie de Dune Duel"
+          },
+          "alt": {
+            "en": "Dune Duel gameplay in GameVerse",
+            "ar": "لعبة Dune Duel في GameVerse",
+            "fr": "Jeu Dune Duel dans GameVerse"
+          }
+        },
+        {
+          "src": "/assets/projects/gameverse/warehouse-original.png",
+          "caption": {
+            "en": "Warehouse game",
+            "ar": "لعبة المستودع",
+            "fr": "Jeu Warehouse"
+          },
+          "alt": {
+            "en": "Warehouse puzzle game in GameVerse",
+            "ar": "لعبة ألغاز المستودع في GameVerse",
+            "fr": "Jeu de réflexion Warehouse dans GameVerse"
+          }
         }
       ],
       "links": [
@@ -621,9 +607,9 @@
       ],
       "videos": [
         {
-          "provider": "drive",
-          "src": "https://drive.google.com/uc?export=download&id=1oE7Brd_-19240Y1pi-NYCX433ckHlk5-",
-          "poster": "/assets/projects/gameverse/home.webp",
+          "provider": "local",
+          "src": "/assets/projects/gameverse/showcase-ar.mp4",
+          "poster": "/assets/projects/gameverse/official.png",
           "title": {
             "en": "GameVerse showcase · Arabic narration",
             "ar": "عرض GameVerse · تعليق صوتي بالعربية",
@@ -632,12 +618,12 @@
         }
       ],
       "cover": {
-        "src": "/assets/projects/gameverse/home.webp",
-        "fit": "cover",
+        "src": "/assets/projects/gameverse/official.png",
+        "fit": "contain",
         "alt": {
-          "en": "GameVerse live gaming platform homepage",
-          "ar": "الصفحة الرئيسية لمنصة GameVerse",
-          "fr": "Page d’accueil de la plateforme GameVerse"
+          "en": "Official GameVerse Studio logo",
+          "ar": "الشعار الرسمي لـ GameVerse Studio",
+          "fr": "Logo officiel de GameVerse Studio"
         }
       }
     },

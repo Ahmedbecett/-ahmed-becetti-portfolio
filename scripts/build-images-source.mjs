@@ -200,7 +200,10 @@ async function verifyProjectMedia() {
     if (project.icon) paths.add(project.icon);
     if (project.cover?.src) paths.add(project.cover.src);
     for (const image of project.screenshots || []) if (image.src) paths.add(image.src);
-    for (const video of project.videos || []) if (video.poster) paths.add(video.poster);
+    for (const video of project.videos || []) {
+      if (video.poster) paths.add(video.poster);
+      if (video.provider === 'local') paths.add(video.src);
+    }
   }
   for (const asset of paths) {
     if (!asset.startsWith('/')) throw new Error(`Project media path must be local: ${asset}`);

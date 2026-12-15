@@ -141,7 +141,7 @@ function renderProjectCover(project, lang) {
   if (!cover.src?.startsWith('/') || !cover.alt?.[lang]) throw new Error(`Incomplete or non-local project cover for ${project.slug}`);
   if (!['cover', 'contain'].includes(cover.fit || 'cover')) throw new Error(`Unsupported cover fit for ${project.slug}`);
   const fitClass = (cover.fit || 'cover') === 'contain' ? ' project-cover--contain' : '';
-  return `<figure class="project-cover${fitClass}"><img src="${escapeHtml(cover.src)}" alt="${escapeHtml(cover.alt[lang])}" loading="lazy" decoding="async"></figure>`;
+  return `<figure class="project-cover${fitClass}"><a href="${escapeHtml(cover.src)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(cover.src)}" alt="${escapeHtml(cover.alt[lang])}" loading="lazy" decoding="async"></a></figure>`;
 }
 
 function renderScreenshotGallery(project, lang, text) {
@@ -150,7 +150,7 @@ function renderScreenshotGallery(project, lang, text) {
   return `<div class="project-gallery"><h4>${escapeHtml(text.screenshots)}</h4><div class="project-gallery-grid">${screenshots.map((shot) => {
     if (!shot.src || !shot.caption?.[lang] || !shot.alt?.[lang]) throw new Error(`Incomplete project image entry for ${project.slug}`);
     if (!shot.src.startsWith('/')) throw new Error(`Project image must be a local path for ${project.slug}`);
-    return `<figure><img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.alt[lang])}" loading="lazy" decoding="async"><figcaption>${escapeHtml(shot.caption[lang])}</figcaption></figure>`;
+    return `<figure><a href="${escapeHtml(shot.src)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.alt[lang])}" loading="lazy" decoding="async"></a><figcaption>${escapeHtml(shot.caption[lang])}</figcaption></figure>`;
   }).join('')}</div></div>`;
 }
 
@@ -159,11 +159,11 @@ function renderVideoGallery(project, lang, text) {
   if (!videos.length) return '';
   const cards = videos.map((video) => {
     const title = video.title?.[lang];
-    if (!title || !/^https:\/\//i.test(video.src || '')) throw new Error(`Incomplete or insecure video entry for ${project.slug}`);
+    if (!title || !(video.provider === 'local' ? /^\/assets\/projects\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/.test(video.src || '') : /^https:\/\//i.test(video.src || ''))) throw new Error(`Incomplete or insecure video entry for ${project.slug}`);
     if (video.poster && !video.poster.startsWith('/')) throw new Error(`Video poster must be a local path for ${project.slug}`);
     let media;
     let openUrl;
-    if (video.provider === 'drive') {
+    if (video.provider === 'drive' || video.provider === 'local') {
       media = `<video controls playsinline preload="none" poster="${escapeHtml(video.poster || '')}" aria-label="${escapeHtml(title)}"><source src="${escapeHtml(video.src)}" type="video/mp4"><a href="${escapeHtml(video.src)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text.openVideo)}</a></video>`;
       openUrl = video.src;
     } else if (video.provider === 'youtube') {
@@ -489,9 +489,10 @@ function validateProjects(projects) {
     }
     for (const video of project.videos || []) {
       if (!LANGS.every((lang) => video.title?.[lang])) throw new Error(`Missing localized video title for ${project.slug}`);
+      if (video.provider === 'local' && !new RegExp(`^/assets/projects/${project.slug}/[a-z0-9-]+\\.mp4$`).test(video.src || '')) throw new Error(`Invalid local video URL for ${project.slug}`);
       if (video.provider === 'drive' && !/^https:\/\//i.test(video.src || '')) throw new Error(`Invalid Drive video URL for ${project.slug}`);
       if (video.provider === 'youtube' && (!/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]+$/.test(video.src || '') || !/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]+$/.test(video.watchUrl || ''))) throw new Error(`Invalid YouTube video for ${project.slug}`);
-      if (!['drive', 'youtube'].includes(video.provider)) throw new Error(`Unsupported video provider for ${project.slug}`);
+      if (!['drive', 'local', 'youtube'].includes(video.provider)) throw new Error(`Unsupported video provider for ${project.slug}`);
       if (video.poster && !video.poster.startsWith('/')) throw new Error(`Invalid video poster for ${project.slug}`);
     }
   }
