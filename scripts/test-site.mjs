@@ -15,6 +15,7 @@ const removedArabicAlias = String.fromCharCode(0x0623, 0x062D, 0x0645, 0x062F, 0
 
 const catalog = JSON.parse(await readFile(path.join(root, 'data/projects.json'), 'utf8'));
 const site = JSON.parse(await readFile(path.join(root, 'data/site.json'), 'utf8'));
+const acquisitions = JSON.parse(await readFile(path.join(root, 'data/acquisitions.json'), 'utf8'));
 assert(catalog.projects.length > 0, 'the project catalog must not be empty');
 assert.equal(new Set(catalog.projects.map((project) => project.slug)).size, catalog.projects.length, 'project slugs must be unique');
 const aurix = catalog.projects.find((project) => project.slug === 'aurix-ai');
@@ -101,6 +102,15 @@ for (const lang of langs) {
   assert.match(html, /<details class="side-menu"><summary[^>]*aria-label="[^"]+"/, `${rel} requires an accessible menu toggle`);
   const side = html.match(/<details class="side-menu">[\s\S]*?<\/details>/)?.[0];
   assert(side && (side.match(/<summary[^>]*><span><\/span><span><\/span><span><\/span>/) || []).length === 1, `${rel} needs a three-line menu`);
+  assert(side.includes('href="#opportunities"'), `${rel} menu should link to business opportunities`);
+  assert.equal((html.match(/id="opportunities"/g) || []).length, 1, `${rel} needs one business section`);
+  const available = catalog.projects.filter(project => acquisitions[project.slug]?.status === 'available').length;
+  const unknown = catalog.projects.filter(project => !acquisitions[project.slug] || acquisitions[project.slug].status === 'unknown').length;
+  const notForSale = catalog.projects.filter(project => acquisitions[project.slug]?.status === 'not_for_sale').length;
+  assert.equal((html.match(/sale-status--available/g) || []).length, available * 2, `${rel} should mark each confirmed opportunity in the portfolio and business section`);
+  assert.equal((html.match(/sale-status--unknown/g) || []).length, unknown, `${rel} must not invent the status of unconfirmed projects`);
+  assert.equal((html.match(/sale-status--not_for_sale/g) || []).length, notForSale, `${rel} should distinguish confirmed not-for-sale projects`);
+  assert(html.includes('https://www.sideprojectors.com/project/117512/becetti-security'), `${rel} needs the acquisition listing`);
   assert(side.includes('href="#inquiry"'), `${rel} menu should link to inquiries`);
   assert(side.includes(`href="${langPaths[lang]}privacy/"`), `${rel} menu needs the privacy page`);
   assert.equal((html.match(/class="featured-card"/g) || []).length, 3, `${rel} requires exactly three selected projects`);

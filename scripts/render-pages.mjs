@@ -17,10 +17,9 @@ const TEXT = {
     featuredKicker: 'Selected work', featuredTitle: 'Projects in focus', featuredIntro: 'Explore three projects across security, AI and interactive gaming.', featuredLink: 'Explore the project', caseTitle: 'Project overview',
     aboutKicker: 'Profile',
     aboutTitle: 'About Ahmed Becetti',
-    aboutOne: 'Ahmed Becetti is an independent software developer and technology entrepreneur based in Algeria. His work spans Windows, Android and web software, with projects across cybersecurity, AI, communication, utilities and interactive media.',
-    aboutTwo: 'His current portfolio includes BECETTI SECURITY, NEXORA AI, AURIX AI, HOLOCALL, GameVerse, BECETTI TOOLS, Playnix, AuraWave Pro, LifeOS, WiFiDrop and Photo Vault Pro. Each profile separates owner-provided claims from details not yet supplied; links appear only where a specific destination is available.',
+    aboutOne: 'Ahmed Becetti is an independent software developer, technology entrepreneur and founder of software projects based in Algeria. His work spans Windows, Android and web software, with projects across cybersecurity, AI, communication, utilities and interactive media.',
+    aboutTwo: 'The portfolio below brings his projects together in one place. Each profile distinguishes documented details from information not yet supplied and links only to specific available destinations.',
     terminalRole: 'Ahmed Becetti — Independent Software Developer & Technology Entrepreneur',
-    terminalProjects: 'becetti-security/  nexora-ai/  aurix-ai/  holocall/\ngameverse/  becetti-tools/  playnix/  aurawave-pro/\nlifeos/  wifidrop/  photo-vault-pro/',
     terminalStack: 'C# · .NET 8 · Kotlin · TypeScript · YARA\nWindows · Android · Web · PostgreSQL · Gemini',
     location: 'Location', profession: 'Profession', specialties: 'Technologies documented in the portfolio',
     locationValue: 'Algeria', professionValue: 'Independent Software Developer & Technology Entrepreneur',
@@ -37,7 +36,7 @@ const TEXT = {
     skillsTech: ['C#', '.NET', 'WinUI 3', 'Kotlin', 'Jetpack Compose', 'TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'JavaScript', 'HTML5'],
     skillsDomains: ['Windows', 'Android', 'Web applications', 'Telegram Mini Apps', 'WebRTC', 'Unity 3D', 'PostgreSQL', 'Room database', 'Cybersecurity', 'AI-oriented tools', 'Local-network utilities', 'Interactive media'],
     count: (n) => `${n} projects`,
-    moreRepositories: 'This portfolio currently profiles eleven projects. Ahmed Becetti’s GitHub profile includes additional repositories that can be added after their official project details are confirmed.',
+    moreRepositories: 'Ahmed Becetti’s GitHub profile includes additional repositories that can be added after their official project details are confirmed.',
     allRepositories: 'Browse all GitHub repositories',
     purpose: 'Purpose', capabilities: 'Documented capabilities', technologies: 'Technology stack', platforms: 'Supported platforms', status: 'Development status',
     moreDetails: 'Explore project details', closeDetails: 'Hide project details', notSpecified: 'Not specified by the project owner',
@@ -56,10 +55,9 @@ const TEXT = {
     featuredKicker: 'أعمال مختارة', featuredTitle: 'مشاريع مختارة', featuredIntro: 'تعرّف على ثلاثة مشاريع في الأمن والذكاء الاصطناعي والألعاب التفاعلية.', featuredLink: 'استكشف المشروع', caseTitle: 'نظرة على المشروع',
     aboutKicker: 'الملف الشخصي',
     aboutTitle: 'نبذة عن Ahmed Becetti',
-    aboutOne: 'Ahmed Becetti مطوّر برمجيات مستقل ورائد أعمال تقني من الجزائر. تشمل أعماله برامج لأنظمة Windows وAndroid والويب، ومشاريع في الأمن السيبراني والذكاء الاصطناعي والاتصال والأدوات المساعدة والوسائط التفاعلية.',
-    aboutTwo: 'تشمل محفظته الحالية BECETTI SECURITY وNEXORA AI وAURIX AI وHOLOCALL وGameVerse وBECETTI TOOLS وPlaynix وAuraWave Pro وLifeOS وWiFiDrop وPhoto Vault Pro. تفصل البطاقات بين المعلومات المقدمة والروابط العامة المتاحة لكل مشروع.',
+    aboutOne: 'Ahmed Becetti مطوّر برمجيات مستقل ورائد أعمال تقني ومؤسس مشاريع برمجية من الجزائر. تشمل أعماله برامج لأنظمة Windows وAndroid والويب، ومشاريع في الأمن السيبراني والذكاء الاصطناعي والاتصال والأدوات المساعدة والوسائط التفاعلية.',
+    aboutTwo: 'تجمع المحفظة أدناه مشاريعه في مكان واحد، وتفصل بطاقاتها بين التفاصيل الموثّقة والمعلومات غير المتاحة، مع روابط للوجهات العامة المحددة فقط.',
     terminalRole: 'Ahmed Becetti — مطوّر برمجيات مستقل ورائد أعمال تقني',
-    terminalProjects: 'becetti-security/  nexora-ai/  aurix-ai/  holocall/\ngameverse/  becetti-tools/  playnix/  aurawave-pro/\nlifeos/  wifidrop/  photo-vault-pro/',
     terminalStack: 'C# · .NET 8 · Kotlin · TypeScript · YARA\nWindows · Android · الويب · PostgreSQL · Gemini',
     location: 'الموقع', profession: 'المهنة', specialties: 'تقنيات موثّقة ضمن المشاريع',
     locationValue: 'الجزائر', professionValue: 'مطوّر برمجيات مستقل ورائد أعمال تقني',
@@ -76,7 +74,7 @@ const TEXT = {
     skillsTech: ['C#', '.NET', 'WinUI 3', 'Kotlin', 'Jetpack Compose', 'TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'JavaScript', 'HTML5'],
     skillsDomains: ['Windows', 'Android', 'تطبيقات الويب', 'Telegram Mini Apps', 'WebRTC', 'Unity 3D', 'PostgreSQL', 'قاعدة Room', 'الأمن السيبراني', 'أدوات الذكاء الاصطناعي', 'أدوات الشبكات المحلية', 'الوسائط التفاعلية'],
     count: (n) => `${n} مشاريع`,
-    moreRepositories: 'تضم هذه المحفظة حاليًا أحد عشر مشروعًا. يحتوي ملف Ahmed Becetti على GitHub على مستودعات إضافية لا تُضاف إلا بعد تأكيد تفاصيلها الرسمية.',
+    moreRepositories: 'يحتوي ملف Ahmed Becetti على GitHub على مستودعات إضافية لا تُضاف إلا بعد تأكيد تفاصيلها الرسمية.',
     allRepositories: 'تصفّح جميع مستودعات GitHub',
     purpose: 'الغرض', capabilities: 'القدرات الموثّقة', technologies: 'التقنيات', platforms: 'المنصات المدعومة', status: 'حالة التطوير',
     moreDetails: 'استكشف تفاصيل المشروع', closeDetails: 'إخفاء تفاصيل المشروع', notSpecified: 'لم يحددها صاحب المشروع',
@@ -95,10 +93,9 @@ const TEXT = {
     featuredKicker: 'Sélection', featuredTitle: 'Projets à découvrir', featuredIntro: 'Trois projets en sécurité, intelligence artificielle et jeux interactifs.', featuredLink: 'Découvrir le projet', caseTitle: 'Présentation du projet',
     aboutKicker: 'Profil',
     aboutTitle: 'À propos d’Ahmed Becetti',
-    aboutOne: 'Ahmed Becetti est développeur logiciel indépendant et entrepreneur technologique en Algérie. Ses projets couvrent Windows, Android et le Web, notamment la cybersécurité, l’IA, la communication, les utilitaires et les médias interactifs.',
-    aboutTwo: 'Son portfolio actuel comprend BECETTI SECURITY, NEXORA AI, AURIX AI, HOLOCALL, GameVerse, BECETTI TOOLS, Playnix, AuraWave Pro, LifeOS, WiFiDrop et Photo Vault Pro. Chaque fiche distingue les informations fournies des destinations publiques disponibles.',
+    aboutOne: 'Ahmed Becetti est développeur logiciel indépendant, entrepreneur technologique et fondateur de projets logiciels en Algérie. Ses projets couvrent Windows, Android et le Web, notamment la cybersécurité, l’IA, la communication, les utilitaires et les médias interactifs.',
+    aboutTwo: 'Le portfolio ci-dessous rassemble ses projets. Chaque fiche distingue les informations documentées des éléments non fournis et ne propose que des destinations publiques précises.',
     terminalRole: 'Ahmed Becetti — Développeur logiciel indépendant et entrepreneur technologique',
-    terminalProjects: 'becetti-security/  nexora-ai/  aurix-ai/  holocall/\ngameverse/  becetti-tools/  playnix/  aurawave-pro/\nlifeos/  wifidrop/  photo-vault-pro/',
     terminalStack: 'C# · .NET 8 · Kotlin · TypeScript · YARA\nWindows · Android · Web · PostgreSQL · Gemini',
     location: 'Localisation', profession: 'Profession', specialties: 'Technologies documentées dans le portfolio',
     locationValue: 'Algérie', professionValue: 'Développeur logiciel indépendant & entrepreneur technologique',
@@ -115,7 +112,7 @@ const TEXT = {
     skillsTech: ['C#', '.NET', 'WinUI 3', 'Kotlin', 'Jetpack Compose', 'TypeScript', 'React', 'Next.js', 'Node.js', 'NestJS', 'JavaScript', 'HTML5'],
     skillsDomains: ['Windows', 'Android', 'Applications Web', 'Telegram Mini Apps', 'WebRTC', 'Unity 3D', 'PostgreSQL', 'Base Room', 'Cybersécurité', 'Outils liés à l’IA', 'Utilitaires réseau local', 'Médias interactifs'],
     count: (n) => `${n} projets`,
-    moreRepositories: 'Ce portfolio présente actuellement onze projets. Le profil GitHub d’Ahmed Becetti contient d’autres dépôts, qui ne seront ajoutés qu’après confirmation de leurs informations officielles.',
+    moreRepositories: 'Le profil GitHub d’Ahmed Becetti contient d’autres dépôts, qui ne seront ajoutés qu’après confirmation de leurs informations officielles.',
     allRepositories: 'Voir tous les dépôts GitHub',
     purpose: 'Objectif', capabilities: 'Capacités documentées', technologies: 'Technologies', platforms: 'Plateformes prises en charge', status: 'État du développement',
     moreDetails: 'Découvrir les détails du projet', closeDetails: 'Masquer les détails du projet', notSpecified: 'Non précisé par le responsable du projet',
@@ -126,6 +123,14 @@ const TEXT = {
     schemaDescription: 'Ahmed Becetti est développeur logiciel indépendant et entrepreneur technologique en Algérie. Son portfolio documente des projets Windows, Android et Web.',
     schemaKnows: ['Développement logiciel', 'Génie logiciel', 'Cybersécurité', 'Intelligence artificielle', 'Développement Android', 'Applications Windows', 'Applications Web', 'C#', '.NET', 'Kotlin', 'TypeScript', 'WebRTC'],
   },
+};
+
+// Acquisition status is separate from the application catalog. Unlisted projects
+// remain unconfirmed rather than being represented as for sale or not for sale.
+const BUSINESS = {
+  en: { kicker: 'Business & partnerships', title: 'Business Opportunities & Acquisitions', intro: 'Explore a documented acquisition opportunity or get in touch about partnerships, technical collaboration and investment.', available: 'Available for acquisition', notForSale: 'Not for sale', unknown: 'Acquisition status not specified', development: 'Development progress', assets: 'Source code & intellectual property', listing: 'View acquisition listing', repository: 'View public repository', project: 'Explore project details', inquiry: 'Discuss an opportunity', scope: 'Other projects have no confirmed acquisition status; please inquire rather than assume they are for sale or not for sale.' },
+  ar: { kicker: 'الأعمال والشراكات', title: 'فرص الأعمال والاستحواذ', intro: 'استكشف فرصة استحواذ موثّقة أو تواصل بشأن الشراكات والتعاون التقني والاستثمار.', available: 'متاح للاستحواذ', notForSale: 'غير معروض للبيع', unknown: 'حالة الاستحواذ غير محددة', development: 'تقدم التطوير', assets: 'الشيفرة المصدرية والملكية الفكرية', listing: 'عرض صفحة الاستحواذ', repository: 'عرض المستودع العام', project: 'استكشف تفاصيل المشروع', inquiry: 'ناقش فرصة عمل', scope: 'لم تُؤكّد حالة الاستحواذ للمشاريع الأخرى؛ يرجى الاستفسار بدلًا من افتراض أنها معروضة للبيع أو غير معروضة.' },
+  fr: { kicker: 'Affaires & partenariats', title: 'Opportunités commerciales & acquisitions', intro: 'Découvrez une opportunité d’acquisition documentée ou contactez-moi pour un partenariat, une collaboration technique ou un investissement.', available: 'Disponible à l’acquisition', notForSale: 'Non disponible à la vente', unknown: 'Statut d’acquisition non précisé', development: 'Avancement du développement', assets: 'Code source et propriété intellectuelle', listing: 'Voir l’annonce', repository: 'Voir le dépôt public', project: 'Découvrir le projet', inquiry: 'Discuter d’une opportunité', scope: 'Le statut des autres projets n’est pas confirmé ; renseignez-vous plutôt que de supposer qu’ils sont ou non à vendre.' },
 };
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -184,7 +189,7 @@ function renderVideoGallery(project, lang, text) {
   return `<div class="project-video-gallery"><h4>${escapeHtml(text.videosTitle)}</h4><div class="project-video-grid">${cards}</div></div>`;
 }
 
-function renderProject(project, lang, text) {
+function renderProject(project, lang, text, acquisitions) {
   const name = escapeHtml(project.name);
   const titleId = `project-title-${project.slug}`;
   const platforms = project.platforms[lang]?.length ? project.platforms[lang] : [text.notSpecified];
@@ -199,6 +204,8 @@ function renderProject(project, lang, text) {
   const featureList = project.features[lang].map((feature) => `<li>${escapeHtml(feature)}</li>`).join('');
   const linkMarkup = projectLink(project, lang, text);
   const videoGallery = renderVideoGallery(project, lang, text);
+  const acquisitionStatus = acquisitions[project.slug]?.status || 'unknown';
+  const saleLabel = BUSINESS[lang][{ available: 'available', not_for_sale: 'notForSale', unknown: 'unknown' }[acquisitionStatus]];
   const featuredClass = project.featured ? ' project--featured' : '';
 
   return `<article id="${escapeHtml(project.slug)}" class="project project--${escapeHtml(project.accent)}${featuredClass} reveal" aria-labelledby="${titleId}">
@@ -208,6 +215,7 @@ function renderProject(project, lang, text) {
   </div>
   ${renderProjectCover(project, lang)}
   <p class="project-summary">${escapeHtml(project.description[lang])}</p>
+  <p class="sale-status sale-status--${escapeHtml(acquisitionStatus)}">${escapeHtml(saleLabel)}</p>
   ${tags}
   <details class="project-details">
     <summary><span>${escapeHtml(text.moreDetails)}</span><svg class="i detail-chevron" aria-hidden="true"><use href="#i-arrow"/></svg></summary>
@@ -237,8 +245,8 @@ function renderFeatured(projects, lang, text) {
   return `<section class="section featured-section" id="featured" aria-labelledby="featured-title"><div class="section-head"><span class="kicker">${escapeHtml(text.featuredKicker)}</span><h2 id="featured-title">${escapeHtml(text.featuredTitle)}</h2><p>${escapeHtml(text.featuredIntro)}</p></div><div class="featured-grid">${chosen}</div></section>`;
 }
 
-function renderProjects(projects, lang, text) {
-  const cards = projects.map((project) => renderProject(project, lang, text)).join('\n');
+function renderProjects(projects, lang, text, acquisitions) {
+  const cards = projects.map((project) => renderProject(project, lang, text, acquisitions)).join('\n');
   const countLabel = escapeHtml(text.count(projects.length));
   return `<section id="projects" class="section" aria-labelledby="projects-title">
   <div class="section-head reveal">
@@ -256,13 +264,26 @@ function renderProjects(projects, lang, text) {
 </section>`;
 }
 
-function renderTerminal(text) {
+function renderBusiness(projects, lang, acquisitions) {
+  const t = BUSINESS[lang];
+  const available = projects.filter((project) => acquisitions[project.slug]?.status === 'available');
+  const cards = available.map((project) => {
+    const details = acquisitions[project.slug];
+    const listing = (project.links || []).find((link) => link.kind === 'listing');
+    if (!listing) throw new Error(`Missing acquisition listing for ${project.slug}`);
+    return `<article class="business-opportunity"><div class="business-art"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt[lang])}" loading="lazy" decoding="async"></div><div class="business-content"><span class="sale-status sale-status--available">${escapeHtml(t.available)}</span><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(project.purpose[lang])}</p><ul class="business-features">${project.features[lang].slice(0, 3).map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul><p class="business-tech">${escapeHtml(project.technologies.join(' · '))}</p><h4>${escapeHtml(t.development)}</h4><p>${escapeHtml(project.status[lang])}</p><h4>${escapeHtml(t.assets)}</h4><p>${escapeHtml(details.assetDetails[lang])}</p><div class="business-actions"><a href="#${escapeHtml(project.slug)}">${escapeHtml(t.project)} ↗</a><a href="${escapeHtml(listing.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.listing)} ↗</a>${details.repository ? `<a href="${escapeHtml(details.repository)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.repository)} ↗</a>` : ''}</div></div></article>`;
+  }).join('');
+  return `<section id="opportunities" class="section business-section" aria-labelledby="opportunities-title"><div class="section-head"><span class="kicker">${escapeHtml(t.kicker)}</span><h2 id="opportunities-title">${escapeHtml(t.title)}</h2><p>${escapeHtml(t.intro)}</p></div><div class="business-grid">${cards}</div><p class="business-scope">${escapeHtml(t.scope)}</p><a class="btn btn-primary" href="#inquiry">${escapeHtml(t.inquiry)} <span aria-hidden="true">↗</span></a></section>`;
+}
+
+function renderTerminal(text, projects) {
+  const projectLines = projects.map((project) => `${project.slug}/`).reduce((lines, slug, index) => { if (index % 4 === 0) lines.push([]); lines[lines.length - 1].push(slug); return lines; }, []).map((line) => line.join('  ')).join('\n');
   return `<figure class="terminal reveal">
   <div class="terminal-bar"><span class="r"></span><span class="y"></span><span class="g"></span><em>ahmed@becetti: ~</em></div>
   <pre><code><span class="t-p">ahmed@becetti</span>:<span class="t-d">~</span>$ <span class="t-c">whoami</span>
 <span class="t-o">${escapeHtml(text.terminalRole)}</span>
 <span class="t-p">ahmed@becetti</span>:<span class="t-d">~</span>$ <span class="t-c">ls projects/</span>
-<span class="t-h">${escapeHtml(text.terminalProjects)}</span>
+<span class="t-h">${escapeHtml(projectLines)}</span>
 <span class="t-p">ahmed@becetti</span>:<span class="t-d">~</span>$ <span class="t-c">cat stack.txt</span>
 <span class="t-o">${escapeHtml(text.terminalStack)}</span>
 <span class="t-p">ahmed@becetti</span>:<span class="t-d">~</span>$ <span class="cursor"></span></code></pre>
@@ -448,7 +469,7 @@ function updateSeo(html, lang, site, text, projects) {
   return html;
 }
 
-function updatePage(html, lang, site, projects) {
+function updatePage(html, lang, site, projects, acquisitions) {
   const text = TEXT[lang];
   html = html.replace(/<html\s+lang="[^"]+"\s+dir="[^"]+">/i, `<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`);
   html = html.replace(/<p class="role">[\s\S]*?<\/p>/i, `<p class="role">${text.role}</p>`);
@@ -475,7 +496,9 @@ function updatePage(html, lang, site, projects) {
   }
   const terminalStart = html.indexOf('<figure class="terminal');
   const terminalEnd = terminalStart >= 0 ? html.indexOf('</figure>', terminalStart) : -1;
-  if (terminalStart >= 0 && terminalEnd > terminalStart) html = html.slice(0, terminalStart) + renderTerminal(text) + html.slice(terminalEnd + '</figure>'.length);
+  if (terminalStart >= 0 && terminalEnd > terminalStart) html = html.slice(0, terminalStart) + renderTerminal(text, projects) + html.slice(terminalEnd + '</figure>'.length);
+  html = html.replace(/<li><a href="#opportunities">[^<]*<\/a><\/li>/g, '');
+  html = html.replace('<li><a href="#skills">', `<li><a href="#opportunities">${escapeHtml(BUSINESS[lang].title)}</a></li><li><a href="#skills">`);
   const sectionStart = html.indexOf('<section id="projects"');
   const skillsStart = html.indexOf('<section id="skills"', sectionStart);
   const contactStart = html.indexOf('<section id="contact"', skillsStart);
@@ -484,12 +507,12 @@ function updatePage(html, lang, site, projects) {
   if (featuredStart >= 0 && featuredStart < sectionStart) {
     const end = html.indexOf('</section>', featuredStart);
     if (end < 0) throw new Error(`Could not locate featured section end for ${lang}`);
-    html = html.slice(0, featuredStart) + html.slice(end + '</section>'.length);
+    html = html.slice(0, featuredStart).replace(/\s+$/, '\n\n  ') + html.slice(end + '</section>'.length).replace(/^\s+/, '');
   }
   const projectOffset = html.indexOf('<section id="projects"');
   const adjustedSkills = html.indexOf('<section id="skills"', projectOffset);
   const adjustedContact = html.indexOf('<section id="contact"', adjustedSkills);
-  html = html.slice(0, projectOffset) + renderFeatured(projects, lang, text) + '\n\n  ' + renderProjects(projects, lang, text) + '\n\n  ' + renderSkills(lang, text) + '\n\n  ' + html.slice(adjustedContact);
+  html = html.slice(0, projectOffset) + renderFeatured(projects, lang, text) + '\n\n  ' + renderProjects(projects, lang, text, acquisitions) + '\n\n  ' + renderBusiness(projects, lang, acquisitions) + '\n\n  ' + renderSkills(lang, text) + '\n\n  ' + html.slice(adjustedContact);
   html = updateSeo(html, lang, site, text, projects);
   return html.replace(/[ \t]+$/gm, '');
 }
@@ -528,12 +551,18 @@ function validateProjects(projects) {
 export async function generatePortfolioPages(root) {
   const site = JSON.parse(await readFile(path.join(root, 'data/site.json'), 'utf8'));
   const { projects } = JSON.parse(await readFile(path.join(root, 'data/projects.json'), 'utf8'));
+  const acquisitions = JSON.parse(await readFile(path.join(root, 'data/acquisitions.json'), 'utf8'));
+  for (const [slug, info] of Object.entries(acquisitions)) {
+    if (!projects.some((project) => project.slug === slug) || !['available', 'not_for_sale', 'unknown'].includes(info.status)) throw new Error(`Invalid acquisition status for ${slug}`);
+    if (info.status === 'available' && !LANGS.every((lang) => info.assetDetails?.[lang])) throw new Error(`Missing acquisition details for ${slug}`);
+    if (info.repository && !/^https:\/\//i.test(info.repository)) throw new Error(`Invalid acquisition repository for ${slug}`);
+  }
   if (!/^https:\/\//i.test(site.origin) || !/^\d{4}-\d{2}-\d{2}$/.test(site.updated)) throw new Error('Invalid site.json origin or updated date');
   validateProjects(projects);
   for (const lang of LANGS) {
     const file = path.join(root, FILES[lang]);
     const html = await readFile(file, 'utf8');
-    await writeFile(file, updatePage(html, lang, site, projects), 'utf8');
+    await writeFile(file, updatePage(html, lang, site, projects, acquisitions), 'utf8');
     console.log(`  ✓ rendered ${FILES[lang]} (${projects.length} project profiles)`);
   }
 }
