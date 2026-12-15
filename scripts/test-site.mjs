@@ -85,6 +85,8 @@ for (const lang of langs) {
   assert.deepEqual(redirects('/', ['de-DE', 'ar-DZ'], null), ['/ar/'], 'first supported browser language should be selected');
   assert.deepEqual(redirects('/', ['de-DE'], null), ['/fr/'], 'unsupported languages should use the French fallback');
   assert.deepEqual(redirects('/ar/', ['en-US'], null), [], 'explicit localized URLs must remain stable');
+  assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must not load an unconfirmed profile photo`);
+  assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="Ahmed Becetti — AB"/, `${rel} should use the local monogram`);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'fonts should be self-hosted');
   assert.match(html, /aria-current="page"/, 'active language should be marked accessibly');
   const socialBlock = html.match(/<nav class="social-links"[\s\S]*?<\/nav>/)?.[0];

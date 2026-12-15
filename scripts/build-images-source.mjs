@@ -1,7 +1,7 @@
 // Build step (runs on Vercel during deployment).
 // 1) Unpacks packed/files*.txt (gzip/Brotli+sha256 manifests) into the workspace — fatal on any error.
 // 2) Renders the trilingual static pages and copies self-hosted fonts.
-// 3) Generates the social-share image, the app icons and the profile photo.
+// 3) Generates the social-share image and app icons; the AB monogram is committed locally.
 // Image problems only warn; unpack or pipeline problems fail the build loudly.
 import { readFile, writeFile, mkdir, readdir, access } from 'node:fs/promises';
 import { gunzipSync, brotliDecompressSync } from 'node:zlib';
@@ -19,7 +19,6 @@ process.on('uncaughtException', fail);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mod = (p) => path.join(root, 'node_modules', p);
 const out = (p) => path.join(root, 'public', p);
-const AVATAR_URL = 'https://avatars.githubusercontent.com/u/135633359?v=4&s=480';
 const GRADIENT = 'linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%)';
 
 const el = (type, props = {}, ...kids) => {
@@ -48,19 +47,6 @@ async function copyLocalFonts() {
   ];
   for (const [source, destination] of fonts) {
     await save(destination, await readFile(mod(source)));
-  }
-}
-
-async function fetchAvatar() {
-  try {
-    const r = await fetch(AVATAR_URL, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const buf = Buffer.from(await r.arrayBuffer());
-    await save('images/ahmed-becetti.jpg', buf);
-    return `data:${r.headers.get('content-type') || 'image/jpeg'};base64,${buf.toString('base64')}`;
-  } catch (e) {
-    console.warn(`  ! profile photo download failed: ${e.message}`);
-    return null;
   }
 }
 
@@ -242,7 +228,8 @@ async function main() {
     ...(await Promise.all([500, 600, 700, 800].map(async (w) => ({ name: 'Inter', data: await inter(w), weight: w, style: 'normal' })))),
   ];
 
-  const photo = await fetchAvatar();
+  // Use a monogram until the owner confirms a personal photograph.
+  const photo = null;
   const jobs = [
     ['og-image.png', () => ogImage(photo), 1200, 630],
     ['apple-touch-icon.png', () => appIcon(180), 180, 180],
