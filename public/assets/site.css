@@ -307,9 +307,9 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
     rgba(255, 255, 255, 0.03);
 }
 .contact-card .section-head { margin-bottom: 30px; }
-.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.contact-grid { display: flex; flex-wrap: wrap; gap: 12px; }
 .contact-item {
-  min-width: 0; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 18px;
+  display: grid; place-items: center; width: 56px; height: 56px; padding: 4px; border-radius: 18px;
   border: 1px solid var(--border); background: rgba(6, 9, 18, 0.55); text-decoration: none;
   transition: transform .2s, border-color .2s;
 }
@@ -383,7 +383,6 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
   .project { padding: 22px; }
   .fact { grid-template-columns: 1fr; gap: 2px; }
   .contact-card { padding: 28px 18px; border-radius: 22px; }
-  .contact-item { padding: 15px 16px; gap: 14px; }
   .ci-value { font-size: 14.5px; }
   .float-chip { font-size: 12px; padding: 7px 11px; }
   .chip-1 { left: -10px; }
