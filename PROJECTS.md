@@ -16,3 +16,7 @@ The renderer creates an image-led card for every project, keeps project screensh
 ## Build flow
 
 `npm run pack` regenerates integrity-checked `packed/files*.txt` manifests from localized pages, static assets and the project data/renderer. Optimized project-media files are uploaded separately as individual inline files, not embedded in the manifest. `npm run build` unpacks and verifies those inputs and local media, renders all three localized pages, copies local fonts, and generates the social/share and install icons. Always run `pack` before `build` after editing content: the build starts by unpacking the manifests.
+
+## Business and acquisition status
+
+`data/acquisitions.json` is separate from the application catalog and any application database. A project not in this file is shown as **acquisition status not specified**, not assumed to be for sale or not for sale. To update it, use a confirmed project slug and set `status` to `available`, `not_for_sale`, or `unknown`. For `available`, provide accurate `assetDetails` in all three languages and a verified public `listing` link in the project catalog. An optional HTTPS `repository` may be included when its connection to the project has been confirmed. Describe ownership, included assets and transfer terms only as confirmed; discuss final terms with the owner. Run the pack, build and test commands above after changes.

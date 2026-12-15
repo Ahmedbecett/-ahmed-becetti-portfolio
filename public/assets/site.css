@@ -473,3 +473,32 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
 @media (max-width: 760px) { .nav-links { display: none; } .side-menu { order: initial; } .featured-grid, .inquiry-card { grid-template-columns: 1fr; } .inquiry-card { padding: 22px; } }
 
 .case-title { margin: 0 0 12px; color: var(--text); font-size: 16px; }
+
+/* Acquisition opportunity */
+.business-opportunity { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(24px, 4vw, 52px); align-items: start; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--border-strong); border-radius: 24px; background: linear-gradient(135deg, rgba(34, 211, 238, .06), transparent 50%), var(--surface); }
+.business-art { display: grid; place-items: center; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface-2); }
+.business-art img { width: 100%; max-height: 380px; object-fit: contain; }
+.business-content { min-width: 0; }
+.business-content h3 { margin: 14px 0 8px; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; overflow-wrap: anywhere; }
+.business-content h4 { margin: 22px 0 6px; font-size: 15px; }
+.business-content p, .business-features, .business-scope { color: var(--muted); }
+.business-content p { margin: 8px 0; }
+.business-features { list-style: disc; padding-inline-start: 20px; }
+.business-features li + li { margin-top: 6px; }
+.business-tech { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.sale-status { display: inline-block; margin: 4px 0 12px; padding: 5px 10px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.sale-status--available { border-color: rgba(52, 211, 153, .45); color: var(--text); background: rgba(52, 211, 153, .12); }
+.sale-status--not_for_sale { border-color: var(--border-strong); }
+.business-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+.business-actions a { color: var(--cyan); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.business-actions a:hover { text-decoration: underline; }
+.business-scope { max-width: 75ch; margin: 20px 0; }
+@media (max-width: 760px) { .business-opportunity { grid-template-columns: 1fr; } .business-art img { max-height: 280px; } }
+@media (prefers-color-scheme: light) {
+  .business-actions a { color: #006174; }
+}
+/* Keep the compact menu on tablets so the sticky header stays on one row. */
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .lang-group { margin-inline-start: auto; }
+}

@@ -2,7 +2,7 @@
 
 ## Search Console verification
 
-The page renderer supports Google Search Console's HTML-tag verification method. It intentionally does not contain a guessed or placeholder verification token.
+The Google-provided HTML verification file is already published at the site root. Add the root URL-prefix property below and click Verify using the HTML-file method. Alternatively, the renderer supports Google's HTML-tag method; it contains no guessed verification token.
 
 1. Add `https://ahmed-becetti.vercel.app/` as a URL-prefix property in Google Search Console (or use the final custom domain if one is configured).
 2. Choose **HTML tag** verification and copy the value of the `content` attribute from Google's supplied tag.
@@ -13,7 +13,7 @@ Domain-property DNS verification is also supported and does not require a page t
 
 ## Submit the sitemap
 
-After the site is publicly reachable, add `https://ahmed-becetti.vercel.app/sitemap.xml` under **Indexing → Sitemaps**. The sitemap contains only the three genuine localized portfolio pages; project profiles are useful, translated sections on those pages rather than thin generated URLs.
+After the site is publicly reachable, add `https://ahmed-becetti.vercel.app/sitemap.xml` under **Indexing → Sitemaps**. The sitemap includes the three localized portfolio pages and three localized privacy pages. Project profiles remain translated sections on those pages rather than thin generated URLs.
 
 `robots.txt` already references the sitemap. Canonicals, English/Arabic/French `hreflang`, Open Graph metadata, a `Person` profile and `SoftwareApplication` records are rendered in the static HTML. IndexNow is a separate protocol and does not replace Search Console verification or sitemap submission.
 
