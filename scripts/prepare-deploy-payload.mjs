@@ -29,6 +29,7 @@ const files = [
   ['vercel.json', 'vercel.b64'],
   // The owner-confirmed portrait is a required build input, never omit it.
   ['public/images/ahmed-becetti.jpg', 'profile.b64'],
+  ['public/images/programming-assistant.png', 'programming-assistant.b64'],
   ['scripts/build-images.mjs', 'loader.b64'],
   ['scripts/build-images.mjs.gz', 'build-images-gzip.b64'],
 ];
