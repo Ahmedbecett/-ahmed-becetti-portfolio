@@ -1,0 +1,5 @@
+node_modules/
+.vercel/
+.media-source/
+.deploy-b64/
+scripts/.build-images-real.mjs

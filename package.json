@@ -1,0 +1,19 @@
+{
+  "name": "ahmed-becetti",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ahmed Becetti’s static trilingual developer portfolio",
+  "scripts": {
+    "pack": "node scripts/pack-site.mjs",
+    "build": "node scripts/build-images.mjs",
+    "test:site": "node scripts/test-site.mjs",
+    "prepare:deploy": "node scripts/prepare-deploy-payload.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@fontsource/inter": "5.3.2",
+    "@resvg/resvg-wasm": "2.4.1",
+    "satori": "0.33.5"
+  }
+}

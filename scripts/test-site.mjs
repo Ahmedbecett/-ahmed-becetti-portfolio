@@ -1,0 +1,173 @@
+// Lightweight production-output checks. Run after `npm run build`.
+import assert from 'node:assert/strict';
+import { readFile, access } from 'node:fs/promises';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const langs = ['en', 'ar', 'fr'];
+const pages = { en: 'public/index.html', ar: 'public/ar/index.html', fr: 'public/fr/index.html' };
+const langPaths = { en: '/', ar: '/ar/', fr: '/fr/' };
+const exists = async (file) => access(file).then(() => true, () => false);
+const htmlEscape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const removedArabicAlias = String.fromCharCode(0x0623, 0x062D, 0x0645, 0x062F, 0x20, 0x0628, 0x0633, 0x062A, 0x064A);
+
+const catalog = JSON.parse(await readFile(path.join(root, 'data/projects.json'), 'utf8'));
+const site = JSON.parse(await readFile(path.join(root, 'data/site.json'), 'utf8'));
+assert(catalog.projects.length > 0, 'the project catalog must not be empty');
+assert.equal(new Set(catalog.projects.map((project) => project.slug)).size, catalog.projects.length, 'project slugs must be unique');
+const aurix = catalog.projects.find((project) => project.slug === 'aurix-ai');
+assert(aurix, 'the AURIX AI project profile must be retained');
+assert.equal((aurix.videos || []).length, 0, 'AURIX AI must not imply a supplied video demo');
+
+const css = await readFile(path.join(root, 'public/assets/site.css'), 'utf8');
+assert.match(css, /prefers-color-scheme:\s*light/, 'light mode must follow the OS preference');
+assert.match(css, /prefers-reduced-motion:\s*reduce/, 'reduced-motion preference must be respected');
+assert.match(css, /max-width:\s*680px/, 'mobile breakpoint must be present');
+assert.match(css, /\.projects-grid[\s\S]*?grid-template-columns:\s*1fr/, 'project cards must collapse to one column on mobile');
+assert.doesNotMatch(css, /@import\s+url\(['"]?https?:/i, 'CSS must not import external stylesheets');
+
+const expectedFonts = [
+  'inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2',
+  'inter-latin-700-normal.woff2', 'inter-latin-800-normal.woff2',
+  'ibm-plex-sans-arabic-arabic-400-normal.woff2', 'ibm-plex-sans-arabic-arabic-500-normal.woff2',
+  'ibm-plex-sans-arabic-arabic-600-normal.woff2', 'ibm-plex-sans-arabic-arabic-700-normal.woff2',
+];
+for (const font of expectedFonts) assert(await exists(path.join(root, 'public/assets/fonts', font)), `missing self-hosted font ${font}`);
+
+const projectLinkUrls = new Set(catalog.projects.flatMap((project) => (project.links || []).map((link) => link.url)));
+const socialUrls = ['https://github.com/Ahmedbecett', 'https://www.linkedin.com/in/ahmed-becetti-90a64b311?utm_source=share_via&utm_content=profile&utm_medium=member_android', 'https://x.com/skanpo45199', 'https://www.instagram.com/skanpo0?hvrq=Y2g4dDMzNmlsYnBn', 'https://wa.me/213784302071'];
+const structuredSocialUrls = ['https://github.com/Ahmedbecett', 'https://www.linkedin.com/in/ahmed-becetti-90a64b311', 'https://x.com/skanpo45199', 'https://www.instagram.com/skanpo0'];
+for (const project of catalog.projects) {
+  assert.match(project.slug, /^[a-z0-9-]+$/);
+  for (const lang of langs) {
+    assert(project.description[lang]?.trim(), `${project.slug} is missing ${lang} description`);
+    assert(project.purpose[lang]?.trim(), `${project.slug} is missing ${lang} purpose`);
+    assert(project.features[lang]?.length, `${project.slug} is missing ${lang} documented capabilities`);
+    assert(project.status[lang]?.trim(), `${project.slug} is missing ${lang} status text`);
+  }
+  for (const link of project.links || []) assert.match(link.url, /^https:\/\//, `non-HTTPS project link: ${project.slug}`);
+  assert(project.icon?.startsWith('/'), `${project.slug} needs a local app/project image`);
+  assert(project.cover?.src?.startsWith('/'), `${project.slug} needs a local visible project cover`);
+  for (const lang of langs) assert(project.cover.alt?.[lang], `${project.slug} cover needs ${lang} alt text`);
+}
+
+for (const lang of langs) {
+  const rel = pages[lang];
+  const html = await readFile(path.join(root, rel), 'utf8');
+  assert(!html.includes(removedArabicAlias), `${rel} still contains the removed Arabic alias`);
+  assert.doesNotMatch(html, /alternateName\s*:/, `${rel} must not advertise the removed alias in structured data`);
+  assert.match(html, new RegExp(`<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">`));
+  assert.match(html, /<title>[^<]+<\/title>/);
+  assert.match(html, /<meta name="description" content="[^"]+">/);
+  assert.match(html, /<meta name="author" content="Ahmed Becetti">/);
+  assert.match(html, /<meta name="robots" content="index, follow/);
+  assert.match(html, /<meta name="color-scheme" content="light dark">/);
+  assert.match(html, new RegExp(`<link rel="canonical" href="${site.origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${langPaths[lang] === '/' ? '/' : langPaths[lang]}">`));
+  assert.match(html, /<meta property="og:title"/);
+  assert.match(html, /<meta property="og:description"/);
+  assert.match(html, /<meta property="og:image"/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  for (const alternate of ['en', 'ar', 'fr', 'x-default']) assert.match(html, new RegExp(`hreflang="${alternate}"`));
+  assert.match(html, /id="ab-language-redirect"/);
+  assert.match(html, /localStorage\.getItem\('ab_lang'\)/);
+  assert.equal((html.match(/data-font-preload/g) || []).length, 1, 'each locale should preload exactly one local font');
+  const languageCode = html.match(/<script id="ab-language-redirect">([\s\S]*?)<\/script>/)?.[1];
+  assert(languageCode, `${rel} is missing the language bootstrap`);
+  const redirects = (pathname, languages, saved) => {
+    const results = [];
+    const window = { location: { pathname, replace: (url) => results.push(url) }, localStorage: { getItem: () => saved } };
+    vm.runInNewContext(languageCode, { window, navigator: { languages, language: languages?.[0] || 'en' } });
+    return results;
+  };
+  assert.deepEqual(redirects('/', ['en-US'], 'ar'), ['/ar/'], 'saved language must win');
+  assert.deepEqual(redirects('/', ['de-DE', 'ar-DZ'], null), ['/ar/'], 'first supported browser language should be selected');
+  assert.deepEqual(redirects('/', ['de-DE'], null), ['/fr/'], 'unsupported languages should use the French fallback');
+  assert.deepEqual(redirects('/ar/', ['en-US'], null), [], 'explicit localized URLs must remain stable');
+  assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'fonts should be self-hosted');
+  assert.match(html, /aria-current="page"/, 'active language should be marked accessibly');
+  const socialBlock = html.match(/<nav class="social-links"[\s\S]*?<\/nav>/)?.[0];
+  assert(socialBlock, `${rel} is missing the social icon group`);
+  assert.equal((socialBlock.match(/class="social-link /g) || []).length, 5, `${rel} should show five social/contact icons`);
+  for (const url of socialUrls) assert(socialBlock.includes(`href="${htmlEscape(url)}"`), `${rel} is missing social link ${url}`);
+  assert.equal(socialBlock.replace(/<[^>]+>/g, '').trim(), '', `${rel} should not display raw social URLs or handles`);
+  assert.match(html, /class="wa-fab" href="https:\/\/wa\.me\/213784302071/);
+
+  const schemaText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  assert(schemaText, `${rel} is missing JSON-LD`);
+  const schema = JSON.parse(schemaText);
+  const graph = schema['@graph'];
+  const person = graph.find((entry) => entry['@type'] === 'Person');
+  const apps = graph.filter((entry) => entry['@type'] === 'SoftwareApplication');
+  assert(person, `${rel} is missing Person schema`);
+  assert.match(person.jobTitle, /Software Developer|مطوّر|Développeur/);
+  for (const url of structuredSocialUrls) assert(person.sameAs.includes(url), `${rel} Person schema is missing ${url}`);
+  assert.equal(apps.length, catalog.projects.length, `${rel} should include one SoftwareApplication node per profiled project`);
+  for (const project of catalog.projects) {
+    const article = html.match(new RegExp(`<article id="${project.slug}"[\\s\\S]*?<\\/article>`))?.[0];
+    assert(article, `${rel} is missing the ${project.slug} detail section`);
+    assert(article.includes(`<h3 id="project-title-${project.slug}">${htmlEscape(project.name)}</h3>`), `${project.slug} is missing its localized card heading`);
+    assert.match(article, /<details class="project-details">[\s\S]*?<summary>/, `${project.slug} needs a native details section`);
+    assert.match(article, /<ul class="feature-list">[\s\S]*?<\/ul>/, `${project.slug} needs documented capabilities`);
+    assert(article.includes(`src="${htmlEscape(project.cover.src)}"`), `${project.slug} is missing its visible project cover`);
+    if (project.icon !== project.cover.src) assert(article.includes(`src="${htmlEscape(project.icon)}"`), `${project.slug} is missing its app icon`);
+    for (const image of project.screenshots || []) assert(article.includes(`src="${htmlEscape(image.src)}"`), `${project.slug} is missing supplied project media`);
+    const videos = project.videos || [];
+    const videoPlayers = (article.match(/<video\b/g) || []).length + (article.match(/<iframe\b/g) || []).length;
+    assert.equal(videoPlayers, videos.length, `${project.slug} video players should match supplied videos`);
+    for (const video of videos) {
+      assert(article.includes(htmlEscape(video.title[lang])), `${project.slug} is missing a localized video title`);
+      assert(!/\bautoplay\b/i.test(article), `${project.slug} should not autoplay media`);
+      if (video.provider === 'drive') assert.match(article, /preload="none"/);
+      if (video.provider === 'drive' && video.poster) assert(article.includes(`poster="${htmlEscape(video.poster)}"`));
+    }
+    const app = apps.find((entry) => entry.name === project.name);
+    assert(app, `${rel} is missing schema for ${project.name}`);
+    assert.equal(app.creator['@id'], `${site.origin}/#person`);
+    assert.equal(app.url, `${site.origin}${langPaths[lang]}#${project.slug}`);
+    assert(Array.isArray(app.featureList) && app.featureList.length > 0);
+  }
+
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  const duplicateIds = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]).filter((id, index, all) => all.indexOf(id) !== index);
+  assert.deepEqual(duplicateIds, [], `${rel} contains duplicate ids`);
+  for (const match of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) {
+    const url = match[1];
+    if (url.startsWith('#')) assert(ids.has(url.slice(1)), `${rel} has broken in-page reference ${url}`);
+    else if (url.startsWith('/')) {
+      let local = url.split(/[?#]/)[0];
+      if (local === '/') local = '/index.html';
+      else if (local.endsWith('/')) local += 'index.html';
+      assert(await exists(path.join(root, 'public', local.replace(/^\//, ''))), `${rel} references missing local asset ${url}`);
+    } else if (/^https?:/i.test(url)) {
+      assert.match(url, /^https:\/\//i, `${rel} uses insecure external URL ${url}`);
+    } else if (!/^(mailto:|tel:)/i.test(url)) {
+      assert.fail(`${rel} contains an unsupported URL ${url}`);
+    }
+  }
+  assert.equal((html.match(/class="project-details"/g) || []).length, catalog.projects.length, `${rel} should have all project details expandable`);
+  assert.equal((html.match(/class="project-icon"/g) || []).length, catalog.projects.length, `${rel} should have a mark for every project`);
+  console.log(`✓ ${rel}: SEO, language controls, JSON-LD, ${catalog.projects.length} project profiles and internal links`);
+}
+
+for (const url of projectLinkUrls) assert.match(url, /^https:\/\//);
+const sitemap = await readFile(path.join(root, 'public/sitemap.xml'), 'utf8');
+for (const lang of langs) assert(sitemap.includes(`${site.origin}${langPaths[lang]}`), `sitemap is missing ${lang}`);
+const manifestText = await readFile(path.join(root, 'public/site.webmanifest'), 'utf8');
+assert(!manifestText.includes(removedArabicAlias), 'site manifest still contains the removed Arabic alias');
+const manifest = JSON.parse(manifestText);
+assert.match(manifest.name, /Independent Software Developer & Technology Entrepreneur/);
+const robots = await readFile(path.join(root, 'public/robots.txt'), 'utf8');
+assert(robots.includes(`${site.origin}/sitemap.xml`), 'robots.txt should reference the sitemap');
+if (site.googleSearchConsoleVerification) {
+  for (const rel of Object.values(pages)) {
+    const html = await readFile(path.join(root, rel), 'utf8');
+    assert(html.includes(`name="google-site-verification" content="${htmlEscape(site.googleSearchConsoleVerification)}"`));
+  }
+}
+for (const file of ['public/images/ahmed-becetti.jpg', 'public/og-image.png', 'public/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png']) {
+  assert(await exists(path.join(root, file)), `missing generated asset ${file}`);
+}
+console.log(`✓ Site checks passed for ${catalog.projects.length} projects in ${langs.length} languages.`);
+console.log(`✓ Public project links in catalog: ${projectLinkUrls.size}; external HTTP status checks are performed separately.`);
