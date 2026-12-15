@@ -26,6 +26,8 @@ assert.match(css, /prefers-color-scheme:\s*light/, 'light mode must follow the O
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'reduced-motion preference must be respected');
 assert.match(css, /\.project-cover img\s*\{[^}]*object-fit:\s*contain/, 'project covers must not crop images');
 assert.match(css, /\.project-icon img\s*\{[^}]*object-fit:\s*contain/, 'project icons must not crop images');
+assert.match(css, /\.portrait-frame img\s*\{[^}]*height:\s*auto;[^}]*object-fit:\s*contain/, 'portrait images must not be cropped');
+assert.match(css, /\.portrait-pair\s*\{[^}]*grid-template-columns:\s*repeat\(2,/, 'portraits must remain side by side');
 assert.match(css, /\.hero-name\s*\{[^}]*animation:\s*name-glow/, 'the name should glow');
 assert.match(css, /max-width:\s*680px/, 'mobile breakpoint must be present');
 assert.match(css, /\.projects-grid[\s\S]*?grid-template-columns:\s*1fr/, 'project cards must collapse to one column on mobile');
@@ -90,6 +92,10 @@ for (const lang of langs) {
   assert.deepEqual(redirects('/ar/', ['en-US'], null), [], 'explicit localized URLs must remain stable');
   assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must use the local profile photo`);
   assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="[^"]+"/, `${rel} should use the owner-confirmed local photo`);
+  const assistantLabels = { en: 'Programming assistant', ar: 'مساعدي في البرمجة', fr: 'Assistant en programmation' };
+  assert.match(html, /<img src="\/images\/programming-assistant\.png"[^>]*alt="[^"]+"/, `${rel} needs the assistant image`);
+  assert(html.includes(`<figcaption>${assistantLabels[lang]}</figcaption>`), `${rel} needs the localized assistant label`);
+  assert.match(html, /class="portrait-pair"[\s\S]*?ahmed-becetti\.jpg[\s\S]*?programming-assistant\.png/, `${rel} needs the two portraits together`);
   assert.match(html, /class="hero-name"[^>]*>Ahmedbecetti<\/span>/, `${rel} should display the requested name`);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'fonts should be self-hosted');
   assert.match(html, /aria-current="page"/, 'active language should be marked accessibly');
@@ -185,7 +191,7 @@ if (site.googleSearchConsoleVerification) {
     assert(html.includes(`name="google-site-verification" content="${htmlEscape(site.googleSearchConsoleVerification)}"`));
   }
 }
-for (const file of ['public/images/ahmed-becetti.jpg', 'public/og-image.png', 'public/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png']) {
+for (const file of ['public/images/ahmed-becetti.jpg', 'public/images/programming-assistant.png', 'public/og-image.png', 'public/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png']) {
   assert(await exists(path.join(root, file)), `missing generated asset ${file}`);
 }
 console.log(`✓ Site checks passed for ${catalog.projects.length} projects in ${langs.length} languages.`);

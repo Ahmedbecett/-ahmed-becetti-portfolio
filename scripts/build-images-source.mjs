@@ -218,6 +218,7 @@ async function verifyProjectMedia() {
 async function main() {
   await unpack();
   await verifyProjectMedia();
+  await access(out('images/programming-assistant.png')).catch(() => { throw new Error('Missing programming assistant image'); });
   const { generatePortfolioPages } = await import(new URL('./render-pages.mjs', import.meta.url));
   await generatePortfolioPages(root);
   await copyLocalFonts();
