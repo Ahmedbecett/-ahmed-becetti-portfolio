@@ -89,6 +89,12 @@ for (const lang of langs) {
   assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="Ahmed Becetti — AB"/, `${rel} should use the local monogram`);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'fonts should be self-hosted');
   assert.match(html, /aria-current="page"/, 'active language should be marked accessibly');
+  const contactBlock = html.match(/<div class="contact-grid">[\s\S]*?<\/div>/)?.[0];
+  assert(contactBlock, `${rel} is missing contact links`);
+  assert.equal((contactBlock.match(/class="contact-item"/g) || []).length, 2);
+  for (const destination of ['mailto:ahmedbecetti41@gmail.com', 'tel:+213784302071']) assert(contactBlock.includes(`href="${destination}"`));
+  assert.equal((contactBlock.match(/aria-label="[^"]+"/g) || []).length, 2, 'contact icons require accessible labels');
+  assert.equal(contactBlock.replace(/<[^>]+>/g, '').trim(), '', 'contact links should be icon-only');
   const socialBlock = html.match(/<nav class="social-links"[\s\S]*?<\/nav>/)?.[0];
   assert(socialBlock, `${rel} is missing the social icon group`);
   assert.equal((socialBlock.match(/class="social-link /g) || []).length, 5, `${rel} should show five social/contact icons`);
