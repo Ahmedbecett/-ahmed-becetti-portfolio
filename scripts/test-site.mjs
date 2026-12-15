@@ -102,6 +102,7 @@ for (const lang of langs) {
   assert.match(html, /<details class="side-menu"><summary[^>]*aria-label="[^"]+"/, `${rel} requires an accessible menu toggle`);
   const side = html.match(/<details class="side-menu">[\s\S]*?<\/details>/)?.[0];
   assert(side && (side.match(/<summary[^>]*><span><\/span><span><\/span><span><\/span>/) || []).length === 1, `${rel} needs a three-line menu`);
+  assert(!html.includes('aria-label="Microsoft Store — GameVerse"'), `${rel} must not label GameVerse's own store as Microsoft Store`);
   assert(side.includes('href="#opportunities"'), `${rel} menu should link to business opportunities`);
   assert.equal((html.match(/id="opportunities"/g) || []).length, 1, `${rel} needs one business section`);
   const available = catalog.projects.filter(project => acquisitions[project.slug]?.status === 'available').length;
