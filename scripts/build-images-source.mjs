@@ -1,7 +1,7 @@
 // Build step (runs on Vercel during deployment).
 // 1) Unpacks packed/files*.txt (gzip/Brotli+sha256 manifests) into the workspace — fatal on any error.
 // 2) Renders the trilingual static pages and copies self-hosted fonts.
-// 3) Generates the social-share image and app icons; the AB monogram is committed locally.
+// 3) Generates the social-share image and app icons; the confirmed profile image is committed locally.
 // Image problems only warn; unpack or pipeline problems fail the build loudly.
 import { readFile, writeFile, mkdir, readdir, access } from 'node:fs/promises';
 import { gunzipSync, brotliDecompressSync } from 'node:zlib';
@@ -118,7 +118,7 @@ function ogImage(photo) {
           el(
             'div',
             { style: { display: 'flex', padding: 6, borderRadius: 40, backgroundImage: GRADIENT, boxShadow: '0 30px 80px rgba(34,211,238,0.25)' } },
-            el('img', { src: photo, width: 318, height: 318, style: { borderRadius: 34, objectFit: 'cover' } }),
+            el('img', { src: photo, width: 318, height: 318, style: { borderRadius: 34, objectFit: 'contain' } }),
           ),
         )
       : null,
@@ -228,8 +228,8 @@ async function main() {
     ...(await Promise.all([500, 600, 700, 800].map(async (w) => ({ name: 'Inter', data: await inter(w), weight: w, style: 'normal' })))),
   ];
 
-  // Use a monogram until the owner confirms a personal photograph.
-  const photo = null;
+  // Use the owner-confirmed local photo, without depending on GitHub availability.
+  const photo = `data:image/jpeg;base64,${(await readFile(out('images/ahmed-becetti.jpg'))).toString('base64')}`;
   const jobs = [
     ['og-image.png', () => ogImage(photo), 1200, 630],
     ['apple-touch-icon.png', () => appIcon(180), 180, 180],

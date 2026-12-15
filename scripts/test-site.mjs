@@ -24,6 +24,9 @@ assert.equal((aurix.videos || []).length, 0, 'AURIX AI must not imply a supplied
 const css = await readFile(path.join(root, 'public/assets/site.css'), 'utf8');
 assert.match(css, /prefers-color-scheme:\s*light/, 'light mode must follow the OS preference');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'reduced-motion preference must be respected');
+assert.match(css, /\.project-cover img\s*\{[^}]*object-fit:\s*contain/, 'project covers must not crop images');
+assert.match(css, /\.project-icon img\s*\{[^}]*object-fit:\s*contain/, 'project icons must not crop images');
+assert.match(css, /\.hero-name\s*\{[^}]*animation:\s*name-glow/, 'the name should glow');
 assert.match(css, /max-width:\s*680px/, 'mobile breakpoint must be present');
 assert.match(css, /\.projects-grid[\s\S]*?grid-template-columns:\s*1fr/, 'project cards must collapse to one column on mobile');
 assert.doesNotMatch(css, /@import\s+url\(['"]?https?:/i, 'CSS must not import external stylesheets');
@@ -85,8 +88,9 @@ for (const lang of langs) {
   assert.deepEqual(redirects('/', ['de-DE', 'ar-DZ'], null), ['/ar/'], 'first supported browser language should be selected');
   assert.deepEqual(redirects('/', ['de-DE'], null), ['/fr/'], 'unsupported languages should use the French fallback');
   assert.deepEqual(redirects('/ar/', ['en-US'], null), [], 'explicit localized URLs must remain stable');
-  assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must not load an unconfirmed profile photo`);
-  assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="Ahmed Becetti — AB"/, `${rel} should use the local monogram`);
+  assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must use the local profile photo`);
+  assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="[^"]+"/, `${rel} should use the owner-confirmed local photo`);
+  assert.match(html, /class="hero-name"[^>]*>Ahmedbecetti<\/span>/, `${rel} should display the requested name`);
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'fonts should be self-hosted');
   assert.match(html, /aria-current="page"/, 'active language should be marked accessibly');
   const contactBlock = html.match(/<div class="contact-grid">[\s\S]*?<\/div>/)?.[0];

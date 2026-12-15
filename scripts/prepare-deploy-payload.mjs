@@ -27,6 +27,8 @@ const files = [
   ['package.json', 'package.b64'],
   ['package-lock.json', 'package-lock.b64'],
   ['vercel.json', 'vercel.b64'],
+  // The owner-confirmed portrait is a required build input, never omit it.
+  ['public/images/ahmed-becetti.jpg', 'profile.b64'],
   ['scripts/build-images.mjs', 'loader.b64'],
   ['scripts/build-images.mjs.gz', 'build-images-gzip.b64'],
 ];
@@ -52,7 +54,7 @@ const payload = [];
 for (const [source, helper] of files) {
   const bytes = await readFile(path.join(root, source));
   const data = bytes.toString('base64');
-  if (data.length >= 32_000) throw new Error(`${source} encodes to ${data.length} chars; exceeds the inline-file safety limit`);
+  if (data.length >= 32_000) throw new Error(`${source} encodes to ${data.length} chars; exceeds the inline-file safety limit; deploy the complete Git tree instead`);
   await writeFile(path.join(output, helper), `${data}\n`, 'utf8');
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   index.push({ source, helper: `.deploy-b64/${helper}`, bytes: bytes.length, base64Characters: data.length, sha256 });
