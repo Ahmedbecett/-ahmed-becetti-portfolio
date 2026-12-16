@@ -36,3 +36,23 @@ export function projectViews(rows) {
   }
   return [...total].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
 }
+
+// Trending is a comparison of reported page views, not a fabricated popularity score.
+export function risingReport(previous = false) {
+  const body = projectReport(7);
+  if (previous) body.dateRanges = [{startDate:'14daysAgo',endDate:'8daysAgo'}];
+  return body;
+}
+export function completeProjectRows(payload) {
+  const rows = parseRows(payload);
+  const meta = payload.metadata || {};
+  if (meta.subjectToThresholding || meta.dataLossFromOtherRow || (meta.samplingMetadatas || []).length || Number(payload.rowCount || 0) > rows.length) throw Error('Incomplete Google report');
+  return rows;
+}
+export function risingProjects(currentRows, previousRows) {
+  const previous = new Map(projectViews(previousRows));
+  return projectViews(currentRows)
+    .map(([project, current]) => ({project, current, previous:previous.get(project) || 0}))
+    .filter(row => row.current >= 3 && row.current > row.previous)
+    .sort((a,b) => (b.current-b.previous)-(a.current-a.previous) || b.current-a.current || a.project.localeCompare(b.project));
+}

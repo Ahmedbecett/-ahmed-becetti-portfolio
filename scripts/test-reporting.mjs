@@ -8,3 +8,13 @@ assert.deepEqual(projectViews(parseRows({rows:[{dimensionValues:[{value:'/discov
 assert.deepEqual(parseRows({}),[]);assert.throws(()=>parseRows({rows:'bad'}));
 assert.deepEqual(searchRange(7,new Date('2026-12-15T12:00:00Z')),{startDate:'2026-12-07',endDate:'2026-12-13'});
 console.log('✓ Real-report query construction, stream isolation, project aggregation and date windows');
+const {risingReport,completeProjectRows,risingProjects}=await import('../public/assets/reporting-core.js');
+assert.deepEqual(risingReport().dateRanges,[{startDate:'7daysAgo',endDate:'yesterday'}]);
+assert.deepEqual(risingReport(true).dateRanges,[{startDate:'14daysAgo',endDate:'8daysAgo'}]);
+const row=(slug,n)=>({dimensions:[`/discover/${slug}/`],metrics:[String(n)]});
+assert.deepEqual(risingProjects([row('gameverse',12),row('lifeos',5),row('holocall',2)],[row('gameverse',6),row('lifeos',4)]),[{project:'gameverse',current:12,previous:6},{project:'lifeos',current:5,previous:4}]);
+assert.deepEqual(risingProjects([],[]),[]);
+assert.throws(()=>completeProjectRows({rows:[],metadata:{subjectToThresholding:true}}));
+assert.throws(()=>completeProjectRows({rows:[],rowCount:1}));
+assert.throws(()=>completeProjectRows({rows:[],metadata:{samplingMetadatas:[{}]}}));
+console.log('✓ Rising projects use two real reporting windows and reject incomplete data');

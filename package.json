@@ -15,7 +15,8 @@
     "test:indexnow": "node scripts/test-indexnow.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "test:inquiry": "node scripts/test-inquiry.mjs && node scripts/test-inquiry-behavior.mjs",
-    "test:reporting": "node scripts/test-reporting.mjs"
+    "test:reporting": "node scripts/test-reporting.mjs",
+    "test:tech-updates": "node scripts/test-tech-updates.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
