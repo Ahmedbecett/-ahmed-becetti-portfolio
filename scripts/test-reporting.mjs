@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {PROPERTY,STREAM,SITE,makeReport,parseRows,projectReport,projectViews,searchRange} from '../public/assets/reporting-core.js';
+assert.equal(PROPERTY,'558231626');assert.equal(STREAM,'16558636871');assert.equal(SITE,'https://ahmed-becetti.vercel.app/');
+assert.deepEqual(makeReport(7,'country',['activeUsers']).dateRanges,[{startDate:'7daysAgo',endDate:'yesterday'}]);
+assert.equal(makeReport(1,null,['sessions']).dimensionFilter.filter.stringFilter.value,STREAM);
+assert.throws(()=>makeReport(2,null,['sessions']));assert.equal(projectReport(30).dimensionFilter.andGroup.expressions[0].filter.stringFilter.value,STREAM);
+assert.deepEqual(projectViews(parseRows({rows:[{dimensionValues:[{value:'/discover/gameverse/'}],metricValues:[{value:'5'}]},{dimensionValues:[{value:'/ar/discover/gameverse/'}],metricValues:[{value:'2'}]},{dimensionValues:[{value:'/fr/discover/lifeos/'}],metricValues:[{value:'3'}]},{dimensionValues:[{value:'/discover/'}],metricValues:[{value:'100'}]}]})),[['gameverse',7],['lifeos',3]]);
+assert.deepEqual(parseRows({}),[]);assert.throws(()=>parseRows({rows:'bad'}));
+assert.deepEqual(searchRange(7,new Date('2026-12-15T12:00:00Z')),{startDate:'2026-12-07',endDate:'2026-12-13'});
+console.log('✓ Real-report query construction, stream isolation, project aggregation and date windows');
