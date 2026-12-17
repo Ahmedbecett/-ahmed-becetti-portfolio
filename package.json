@@ -17,7 +17,8 @@
     "test:inquiry": "node scripts/test-inquiry.mjs && node scripts/test-inquiry-behavior.mjs",
     "test:reporting": "node scripts/test-reporting.mjs",
     "test:tech-updates": "node scripts/test-tech-updates.mjs",
-    "test:trending": "node scripts/test-trending.mjs"
+    "test:trending": "node scripts/test-trending.mjs",
+    "test:technology-news": "node scripts/test-technology-news.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
