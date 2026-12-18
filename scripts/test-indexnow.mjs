@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {prepareRequest,notifyIndexNow} from './indexnow.mjs';
+const base='https://example.com',key='abcdefgh1234';
+const payload=prepareRequest(base,key,['/discover/project/','/discover/project/','/ar/']);
+assert.deepEqual(payload.urlList,['https://example.com/discover/project/','https://example.com/ar/']);
+for(const bad of ['https://evil.example/','//evil.example/','/page/?email=x','/page/#test'])assert.throws(()=>prepareRequest(base,key,[bad]));
+let calls=[];let fake=async (url,opts)=>{calls.push([url,opts]);return url===payload.keyLocation?{ok:true,text:async()=>key}:{status:202}};
+assert.equal(await notifyIndexNow(payload,fake),202);assert.equal(calls.length,2);assert.equal(calls[1][1].method,'POST');
+let sent=false;await assert.rejects(()=>notifyIndexNow(payload,async(url)=>url===payload.keyLocation?{ok:true,text:async()=>'different'}:(sent=true)),/key file/);assert.equal(sent,false);
+console.log('✓ IndexNow validates paths and checks the live key before a notification (mocked)');

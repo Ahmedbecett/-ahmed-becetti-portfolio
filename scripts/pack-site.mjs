@@ -30,8 +30,8 @@ async function walk(dir, prefix = '') {
 }
 
 const publicFiles = (await walk(publicRoot, 'public'))
-  .filter((rel) => !generated.has(rel) && !rel.startsWith('public/assets/fonts/') && !rel.startsWith('public/assets/projects/'));
-const sourceFiles = ['data/site.json', 'data/projects.json', 'data/acquisitions.json', 'scripts/render-pages.mjs'];
+  .filter((rel) => !generated.has(rel) && !rel.startsWith('public/assets/fonts/') && !rel.startsWith('public/assets/projects/') && !/^public\/(?:ar\/|fr\/)?(?:discover|insights|inquire)\//.test(rel));
+const sourceFiles = ['data/site.json', 'data/projects.json', 'data/acquisitions.json', 'scripts/render-pages.mjs', 'scripts/discovery.mjs', 'scripts/analytics-render.mjs', 'scripts/insights.mjs', 'scripts/inquiry.mjs', 'data/discovery.json', 'data/insights.json'];
 const files = [...publicFiles, ...sourceFiles].sort();
 const rows = [];
 for (const rel of files) {

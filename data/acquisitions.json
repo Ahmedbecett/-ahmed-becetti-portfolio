@@ -6,5 +6,13 @@
       "ar": "تصف صفحة العرض نقل الشيفرة المصدرية والبيانات والتصميمات ذات الصلة، إلى جانب إدراج Microsoft Store والتسليم التقني. يُرجى تأكيد نطاق الملكية الفكرية وشروط النقل مباشرةً.",
       "fr": "L’annonce publique décrit le transfert du code source, des données et des créations associées, ainsi que de la fiche Microsoft Store et d’un accompagnement technique. Le périmètre final de propriété intellectuelle et les modalités sont à confirmer directement."
     }
+  },
+  "gameverse": {
+    "status": "available",
+    "assetDetails": {
+      "en": "The owner has confirmed the project is available for acquisition. Included assets, intellectual-property rights and transfer terms are to be confirmed directly with the owner.",
+      "ar": "أكد صاحب المشروع إتاحته للاستحواذ. يجب تأكيد الأصول المشمولة وحقوق الملكية الفكرية وشروط النقل مباشرةً مع صاحب المشروع.",
+      "fr": "Le propriétaire a confirmé que le projet est disponible à l’acquisition. Les actifs inclus, les droits de propriété intellectuelle et les conditions de transfert sont à confirmer directement avec lui."
+    }
   }
 }

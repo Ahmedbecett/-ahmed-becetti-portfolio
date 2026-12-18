@@ -2,6 +2,8 @@
 // for localized project cards, technology/platform facts, links and app schema.
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { generateDiscovery } from './discovery.mjs';
+import { renderAnalytics } from './analytics-render.mjs';
 
 const LANGS = ['en', 'ar', 'fr'];
 const FILES = { en: 'public/index.html', ar: 'public/ar/index.html', fr: 'public/fr/index.html' };
@@ -128,9 +130,9 @@ const TEXT = {
 // Acquisition status is separate from the application catalog. Unlisted projects
 // remain unconfirmed rather than being represented as for sale or not for sale.
 const BUSINESS = {
-  en: { kicker: 'Business & partnerships', title: 'Business Opportunities & Acquisitions', intro: 'Explore a documented acquisition opportunity or get in touch about partnerships, technical collaboration and investment.', available: 'Available for acquisition', notForSale: 'Not for sale', unknown: 'Acquisition status not specified', development: 'Development progress', assets: 'Source code & intellectual property', listing: 'View acquisition listing', repository: 'View public repository', project: 'Explore project details', inquiry: 'Discuss an opportunity', scope: 'Other projects have no confirmed acquisition status; please inquire rather than assume they are for sale or not for sale.' },
-  ar: { kicker: 'الأعمال والشراكات', title: 'فرص الأعمال والاستحواذ', intro: 'استكشف فرصة استحواذ موثّقة أو تواصل بشأن الشراكات والتعاون التقني والاستثمار.', available: 'متاح للاستحواذ', notForSale: 'غير معروض للبيع', unknown: 'حالة الاستحواذ غير محددة', development: 'تقدم التطوير', assets: 'الشيفرة المصدرية والملكية الفكرية', listing: 'عرض صفحة الاستحواذ', repository: 'عرض المستودع العام', project: 'استكشف تفاصيل المشروع', inquiry: 'ناقش فرصة عمل', scope: 'لم تُؤكّد حالة الاستحواذ للمشاريع الأخرى؛ يرجى الاستفسار بدلًا من افتراض أنها معروضة للبيع أو غير معروضة.' },
-  fr: { kicker: 'Affaires & partenariats', title: 'Opportunités commerciales & acquisitions', intro: 'Découvrez une opportunité d’acquisition documentée ou contactez-moi pour un partenariat, une collaboration technique ou un investissement.', available: 'Disponible à l’acquisition', notForSale: 'Non disponible à la vente', unknown: 'Statut d’acquisition non précisé', development: 'Avancement du développement', assets: 'Code source et propriété intellectuelle', listing: 'Voir l’annonce', repository: 'Voir le dépôt public', project: 'Découvrir le projet', inquiry: 'Discuter d’une opportunité', scope: 'Le statut des autres projets n’est pas confirmé ; renseignez-vous plutôt que de supposer qu’ils sont ou non à vendre.' },
+  en: { kicker: 'Business & partnerships', title: 'Business Opportunities & Acquisitions', intro: 'Explore confirmed acquisition opportunities or get in touch about partnerships, technical collaboration and investment.', available: 'Available for acquisition', notForSale: 'Not for sale', unknown: 'Acquisition status not specified', development: 'Development progress', assets: 'Source code & intellectual property', listing: 'View acquisition listing', repository: 'View public repository', project: 'Explore project details', inquiry: 'Discuss an opportunity', scope: 'Other projects have no confirmed acquisition status; please inquire rather than assume they are for sale or not for sale.' },
+  ar: { kicker: 'الأعمال والشراكات', title: 'فرص الأعمال والاستحواذ', intro: 'استكشف فرص استحواذ مؤكدة أو تواصل بشأن الشراكات والتعاون التقني والاستثمار.', available: 'متاح للاستحواذ', notForSale: 'غير معروض للبيع', unknown: 'حالة الاستحواذ غير محددة', development: 'تقدم التطوير', assets: 'الشيفرة المصدرية والملكية الفكرية', listing: 'عرض صفحة الاستحواذ', repository: 'عرض المستودع العام', project: 'استكشف تفاصيل المشروع', inquiry: 'ناقش فرصة عمل', scope: 'لم تُؤكّد حالة الاستحواذ للمشاريع الأخرى؛ يرجى الاستفسار بدلًا من افتراض أنها معروضة للبيع أو غير معروضة.' },
+  fr: { kicker: 'Affaires & partenariats', title: 'Opportunités commerciales & acquisitions', intro: 'Découvrez les opportunités d’acquisition confirmées ou contactez-moi pour un partenariat, une collaboration technique ou un investissement.', available: 'Disponible à l’acquisition', notForSale: 'Non disponible à la vente', unknown: 'Statut d’acquisition non précisé', development: 'Avancement du développement', assets: 'Code source et propriété intellectuelle', listing: 'Voir l’annonce', repository: 'Voir le dépôt public', project: 'Découvrir le projet', inquiry: 'Discuter d’une opportunité', scope: 'Le statut des autres projets n’est pas confirmé ; renseignez-vous plutôt que de supposer qu’ils sont ou non à vendre.' },
 };
 
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -273,8 +275,7 @@ function renderBusiness(projects, lang, acquisitions) {
   const cards = available.map((project) => {
     const details = acquisitions[project.slug];
     const listing = (project.links || []).find((link) => link.kind === 'listing');
-    if (!listing) throw new Error(`Missing acquisition listing for ${project.slug}`);
-    return `<article class="business-opportunity"><div class="business-art"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt[lang])}" loading="lazy" decoding="async"></div><div class="business-content"><span class="sale-status sale-status--available">${escapeHtml(t.available)}</span><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(project.purpose[lang])}</p><ul class="business-features">${project.features[lang].slice(0, 3).map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul><p class="business-tech">${escapeHtml(project.technologies.join(' · '))}</p><h4>${escapeHtml(t.development)}</h4><p>${escapeHtml(project.status[lang])}</p><h4>${escapeHtml(t.assets)}</h4><p>${escapeHtml(details.assetDetails[lang])}</p><div class="business-actions"><a href="#${escapeHtml(project.slug)}">${escapeHtml(t.project)} ↗</a><a href="${escapeHtml(listing.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.listing)} ↗</a>${details.repository ? `<a href="${escapeHtml(details.repository)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.repository)} ↗</a>` : ''}</div></div></article>`;
+    return `<article class="business-opportunity"><div class="business-art"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt[lang])}" loading="lazy" decoding="async"></div><div class="business-content"><span class="sale-status sale-status--available">${escapeHtml(t.available)}</span><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(project.purpose[lang])}</p><ul class="business-features">${project.features[lang].slice(0, 3).map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul><p class="business-tech">${escapeHtml(project.technologies.join(' · '))}</p><h4>${escapeHtml(t.development)}</h4><p>${escapeHtml(project.status[lang])}</p><h4>${escapeHtml(t.assets)}</h4><p>${escapeHtml(details.assetDetails[lang])}</p><div class="business-actions"><a href="#${escapeHtml(project.slug)}">${escapeHtml(t.project)} ↗</a>${listing ? `<a href="${escapeHtml(listing.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.listing)} ↗</a>` : ''}${details.repository ? `<a href="${escapeHtml(details.repository)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.repository)} ↗</a>` : ''}</div></div></article>`;
   }).join('');
   return `<section id="opportunities" class="section business-section" aria-labelledby="opportunities-title"><div class="section-head"><span class="kicker">${escapeHtml(t.kicker)}</span><h2 id="opportunities-title">${escapeHtml(t.title)}</h2><p>${escapeHtml(t.intro)}</p></div><div class="business-grid">${cards}</div><p class="business-scope">${escapeHtml(t.scope)}</p><a class="btn btn-primary" href="#inquiry">${escapeHtml(t.inquiry)} <span aria-hidden="true">↗</span></a></section>`;
 }
@@ -516,6 +517,20 @@ function updatePage(html, lang, site, projects, acquisitions) {
   const adjustedSkills = html.indexOf('<section id="skills"', projectOffset);
   const adjustedContact = html.indexOf('<section id="contact"', adjustedSkills);
   html = html.slice(0, projectOffset) + renderFeatured(projects, lang, text) + '\n\n  ' + renderProjects(projects, lang, text, acquisitions) + '\n\n  ' + renderBusiness(projects, lang, acquisitions) + '\n\n  ' + renderSkills(lang, text) + '\n\n  ' + html.slice(adjustedContact);
+  const discoveryHref = lang === 'en' ? '/discover/' : `/${lang}/discover/`;
+  const discoveryLabel = { en: 'Discover projects', ar: 'اكتشاف المشاريع', fr: 'Découvrir les projets' }[lang];
+  html = html.replace(/<li data-discovery-nav><a href="[^"]+">[^<]*<\/a><\/li>/g, '');
+  html = html.replace('<li><a href="#skills">', `<li data-discovery-nav><a href="${discoveryHref}">${discoveryLabel}</a></li><li><a href="#skills">`);
+  const insightsLabel = { en: 'Technology insights', ar: 'رؤى تقنية', fr: 'Regards sur la technologie' }[lang];
+  const insightsHref = lang === 'en' ? '/insights/' : `/${lang}/insights/`;
+  html = html.replace(/<li data-insights-nav><a href="[^"]+">[^<]*<\/a><\/li>/g, '');
+  html = html.replace('<li><a href="#skills">', `<li data-insights-nav><a href="${insightsHref}">${insightsLabel}</a></li><li><a href="#skills">`);
+  html = html.replace(/<li data-inquiry-nav><a href="[^"]+">[^<]*<\/a><\/li>/g, '');
+  if (site.formspreeEndpoint) {
+    const directHref = lang === 'en' ? '/inquire/' : `/${lang}/inquire/`;
+    const directLabel = { en:'Direct inquiry', ar:'استفسار مباشر', fr:'Demande directe' }[lang];
+    html = html.replace('<li><a href="#skills">', `<li data-inquiry-nav><a href="${directHref}">${directLabel}</a></li><li><a href="#skills">`);
+  }
   html = updateSeo(html, lang, site, text, projects);
   return html.replace(/[ \t]+$/gm, '');
 }
@@ -568,4 +583,6 @@ export async function generatePortfolioPages(root) {
     await writeFile(file, updatePage(html, lang, site, projects, acquisitions), 'utf8');
     console.log(`  ✓ rendered ${FILES[lang]} (${projects.length} project profiles)`);
   }
+  await generateDiscovery(root, site, projects, acquisitions);
+  await renderAnalytics(root, site);
 }
