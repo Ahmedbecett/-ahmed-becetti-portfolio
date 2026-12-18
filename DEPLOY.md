@@ -37,7 +37,7 @@ For the Vercel connector, pass fields directly at the top level (not inside an `
 Use this project settings JSON string:
 
 ```json
-{"framework":"brunch","installCommand":"npm install","buildCommand":"npm run pack && npm run build && npm run test:site && npm run test:seo && npm run test:discovery && npm run test:analytics && npm run test:insights && npm run test:inquiry && npm run test:reporting && npm run test:trending && npm run test:tech-updates && npm run test:technology-news && npm run test:indexnow","outputDirectory":"public"}
+{"framework":"brunch","installCommand":"npm install","buildCommand":"npm run pack && npm run build && npm run test:all","outputDirectory":"public"}
 ```
 
 The existing project runs on Node 26.x. Dependencies are pinned in the uploaded lockfile. Avoid retyping the builder or manifest contents: use the generated base64 payload files so the submitted bytes match the workspace.
