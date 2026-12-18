@@ -27,7 +27,7 @@
   --radius: 20px;
   --maxw: 1160px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Inter", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
 }
 
@@ -205,7 +205,10 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
 .project-icon .i { width: 28px; height: 28px; }
 .project-cat { display: block; color: var(--accent); font-size: 13px; font-weight: 650; letter-spacing: .02em; }
 .project h3 { margin: 2px 0 0; font-size: 25px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 800; }
-.project p { flex: 1; margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+.project p { margin: 0 0 20px; color: var(--muted); font-size: 16px; }
+/* Keep the summary and availability badge in normal flow; they must never share a shrinking flex allocation. */
+.project > .project-summary { flex: 0 0 auto; min-height: 0; }
+.project > .sale-status { flex: 0 0 auto; align-self: flex-start; max-width: 100%; margin: 0 0 18px; font-size: 13px; line-height: 1.65; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
 .tags li, .chips li { unicode-bidi: plaintext; }
 .tags li { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: #cbd5e1; font-size: 12.5px; font-weight: 600; }
@@ -221,7 +224,7 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
 .project-icon { width: 64px; height: 64px; border-radius: 18px; overflow: hidden; }
 .project-icon img { width: 100%; height: 100%; object-fit: contain; }
 .project-monogram { font-size: 18px; font-weight: 850; letter-spacing: -0.04em; }
-.project-summary { min-height: 3.2em; }
+
 .project-count { display: inline-flex; margin-top: 18px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 650; }
 .project--tools { --accent: #fb923c; --rgb: 251, 146, 60; }
 .project--playnix { --accent: #60a5fa; --rgb: 96, 165, 250; }
@@ -502,3 +505,11 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
   .nav-links { display: none; }
   .lang-group { margin-inline-start: auto; }
 }
+
+/* Readable Arabic text and mixed-script project names without clipping. */
+html[lang="ar"] .role { line-height: 1.6; }
+html[lang="ar"] .project h3,
+html[lang="ar"] .business-content h3 { line-height: 1.45; }
+html[lang="ar"] .project-purpose p,
+html[lang="ar"] .feature-list li,
+html[lang="ar"] .project-specs dd { line-height: 1.8; }
