@@ -18,3 +18,9 @@ assert.throws(()=>completeProjectRows({rows:[],metadata:{subjectToThresholding:t
 assert.throws(()=>completeProjectRows({rows:[],rowCount:1}));
 assert.throws(()=>completeProjectRows({rows:[],metadata:{samplingMetadatas:[{}]}}));
 console.log('✓ Rising projects use two real reporting windows and reject incomplete data');
+const {searchRows,sitemapRows}=await import('../public/assets/reporting-core.js');
+assert.deepEqual(searchRows({rows:[{keys:['software'],clicks:2,impressions:10,ctr:.2,position:3.25},{keys:['partial']}]}),[['software','2','10','20.00%','3.3'],['partial','—','—','—','—']]);
+assert.deepEqual(searchRows({rows:[{ctr:NaN}]}),[['','—','—','—','—']]);
+assert.deepEqual(sitemapRows({sitemap:[{path:'https://example.com/sitemap.xml',errors:'0',warnings:'1'}]}),[['https://example.com/sitemap.xml','—','—','0','1']]);
+assert.throws(()=>searchRows({rows:'wrong'}));assert.throws(()=>sitemapRows({sitemap:'wrong'}));
+console.log('✓ Search Console metrics and sitemap data preserve missing values');

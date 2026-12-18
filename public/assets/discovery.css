@@ -16,3 +16,12 @@ html[lang="ar"] .eyebrow{letter-spacing:normal;text-transform:none;line-height:1
 html[lang="ar"] h1{letter-spacing:normal;line-height:1.45}
 html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:normal;line-height:1.5}
 html[lang="ar"] .card p,html[lang="ar"] .prose li{line-height:1.85}
+
+/* Breadcrumbs and original project media */
+.breadcrumbs { margin: 24px 0 0; font-size: .9rem; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.breadcrumbs li + li::before { content: "/"; margin-inline-end: .5rem; color: #68788f; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 1rem; }
+.media-grid figure { margin: 0; }
+.media-grid img { width: 100%; height: auto; object-fit: contain; }
+.media-grid figcaption { color: #536579; font-size: .9rem; }

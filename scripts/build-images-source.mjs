@@ -8,6 +8,7 @@ import { gunzipSync, brotliDecompressSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const fail = (e) => {
   console.error('Build failed:', e?.message || e);
@@ -215,12 +216,67 @@ async function verifyProjectMedia() {
   console.log(`Verified ${paths.size} local project-media assets.`);
 }
 
+async function optimizeProjectImages() {
+  const publicRoot = path.join(root, 'public');
+  const documents = [];
+  async function collect(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) await collect(file);
+      else if (entry.isFile() && entry.name.endsWith('.html')) documents.push(file);
+    }
+  }
+  await collect(publicRoot);
+  const sources = new Set();
+  const pattern = /((?:\ssrc=|\sposter=)(['"]))((?:\/assets\/projects\/)[^'"]+\.png)(\2)/gi;
+  for (const file of documents) {
+    const html = await readFile(file, 'utf8');
+    for (const match of html.matchAll(pattern)) sources.add(match[3]);
+  }
+  let originalBytes = 0;
+  let optimizedBytes = 0;
+  for (const source of sources) {
+    const input = path.join(publicRoot, source.slice(1));
+    const relative = source.slice('/assets/'.length).replace(/\.png$/i, '.webp');
+    const target = path.join(publicRoot, 'assets/optimized', relative);
+    const original = await readFile(input);
+    const originalInfo = await sharp(original).metadata();
+    const optimized = await sharp(original).rotate().webp({ quality: 88, effort: 6, smartSubsample: true }).toBuffer();
+    const outputInfo = await sharp(optimized).metadata();
+    if (outputInfo.width !== originalInfo.width || outputInfo.height !== originalInfo.height) throw new Error(`Project image dimensions changed: ${source}`);
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, optimized);
+    originalBytes += original.length;
+    optimizedBytes += optimized.length;
+  }
+  for (const file of documents) {
+    const html = await readFile(file, 'utf8');
+    const updated = html.replace(pattern, (_, prefix, quote, source, closing) => `${prefix}/assets/optimized/${source.slice('/assets/'.length).replace(/\.png$/i, '.webp')}${closing}`);
+    if (updated !== html) await writeFile(file, updated);
+  }
+  console.log(`  ✓ optimized ${sources.size} full-frame project PNGs: ${originalBytes} → ${optimizedBytes} bytes; originals retained for links and downloads`);
+}
+
+async function optimizeAssistantPortrait() {
+  const source = out('images/programming-assistant.png');
+  const destination = out('images/programming-assistant.webp');
+  await access(source).catch(() => { throw new Error('Missing programming assistant image'); });
+  const original = await readFile(source);
+  const optimized = await sharp(original).rotate().webp({ quality: 88, effort: 6, smartSubsample: true }).toBuffer();
+  await mkdir(path.dirname(destination), { recursive: true });
+  await writeFile(destination, optimized);
+  const metadata = await sharp(optimized).metadata();
+  if (metadata.width !== 1254 || metadata.height !== 1254) throw new Error('Optimized assistant portrait dimensions changed');
+  console.log(`  ✓ optimized Steven portrait: ${original.length} → ${optimized.length} bytes (full ${metadata.width}×${metadata.height})`);
+}
+
 async function main() {
   await unpack();
   await verifyProjectMedia();
-  await access(out('images/programming-assistant.png')).catch(() => { throw new Error('Missing programming assistant image'); });
+  await optimizeAssistantPortrait();
   const { generatePortfolioPages } = await import(new URL('./render-pages.mjs', import.meta.url));
   await generatePortfolioPages(root);
+  await optimizeProjectImages();
   await copyLocalFonts();
   console.log('Building images…');
   const { default: satori } = await import('satori');

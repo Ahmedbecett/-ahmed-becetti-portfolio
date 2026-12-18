@@ -8,6 +8,7 @@
     "pack": "node scripts/pack-site.mjs",
     "build": "node scripts/build-images.mjs",
     "test:site": "node scripts/test-site.mjs",
+    "test:seo": "node scripts/test-seo.mjs",
     "prepare:deploy": "node scripts/prepare-deploy-payload.mjs",
     "test:discovery": "node scripts/test-discovery.mjs",
     "test:analytics": "node scripts/test-analytics.mjs",
@@ -18,7 +19,8 @@
     "test:reporting": "node scripts/test-reporting.mjs",
     "test:tech-updates": "node scripts/test-tech-updates.mjs",
     "test:trending": "node scripts/test-trending.mjs",
-    "test:technology-news": "node scripts/test-technology-news.mjs"
+    "test:technology-news": "node scripts/test-technology-news.mjs",
+    "test:all": "npm run test:site && npm run test:seo && npm run test:discovery && npm run test:analytics && npm run test:insights && npm run test:inquiry && npm run test:reporting && npm run test:trending && npm run test:tech-updates && npm run test:technology-news && npm run test:indexnow"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
@@ -26,6 +28,7 @@
     "@resvg/resvg-wasm": "2.4.1",
     "@vercel/oidc": "^6.0.1",
     "google-auth-library": "^11.4.1",
-    "satori": "0.65.0"
+    "satori": "0.65.0",
+    "sharp": "^0.35.6"
   }
 }

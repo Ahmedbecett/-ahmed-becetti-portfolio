@@ -13,3 +13,13 @@ scripts/.build-images-real.mjs
 /public/inquire/
 /public/ar/inquire/
 /public/fr/inquire/
+
+/public/assets/optimized/
+
+# Generated optimized assistant image
+/public/images/programming-assistant.webp
+
+# Generated localized biography pages
+/public/about/
+/public/ar/about/
+/public/fr/about/
