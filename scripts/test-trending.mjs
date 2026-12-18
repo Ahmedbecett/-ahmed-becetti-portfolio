@@ -4,6 +4,11 @@ const make=(rows,metadata={})=>({rowCount:rows.length,rows:rows.map(([path,n])=>
 const a=make([['/discover/becetti-security/',8],['/ar/discover/becetti-security/',4],['/discover/gameverse/',9],['/discover/no-project/',100]]);
 const b=make([['/discover/becetti-security/',2]]);
 assert.deepEqual(trendFromReports(a,b),[{slug:'becetti-security',name:'BECETTI SECURITY'}]);
+// Growth, not total views, determines public rising order. Aggregate all language paths,
+// apply the 10-view threshold, and break equal growth by current views.
+const ranked=make([['/discover/gameverse/',15],['/ar/discover/gameverse/',5],['/discover/holocall/',15],['/fr/discover/aurix-ai/',12],['/discover/becetti-security/',9]]);
+const baseline=make([['/discover/gameverse/',15],['/discover/holocall/',3],['/discover/aurix-ai/',0]]);
+assert.deepEqual(trendFromReports(ranked,baseline).map(p=>p.slug),['holocall','aurix-ai','gameverse']);
 assert.throws(()=>trendFromReports({...a,metadata:{subjectToThresholding:true}},b));
 assert.throws(()=>trendFromReports({...a,metadata:{samplingMetadatas:[{}]}},b));
 assert.throws(()=>trendFromReports({...a,rowCount:20000},b));
