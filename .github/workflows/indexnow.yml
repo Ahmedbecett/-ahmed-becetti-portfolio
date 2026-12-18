@@ -1,0 +1,43 @@
+name: IndexNow notify
+
+# Manual, operator-invoked notification. Never runs on push or schedule.
+# It first checks which sitemap URLs are live in production, then (with mode=send)
+# verifies the published key file before calling the IndexNow API.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "send = notify IndexNow; dry-run = print payload only"
+        required: true
+        default: "dry-run"
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Collect sitemap paths that are live in production
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          origin=$(node -p "JSON.parse(require('fs').readFileSync('data/site.json','utf8')).origin")
+          node -e 'const sm=require("fs").readFileSync("public/sitemap.xml","utf8");console.log([...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname).join("\n"))' > all-paths.txt
+          : > live-paths.txt
+          while IFS= read -r p; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$origin$p" || true)
+            if [ "$code" = "200" ]; then printf '%s\n' "$p" >> live-paths.txt; fi
+          done < all-paths.txt
+          echo "Live in production: $(wc -l < live-paths.txt) of $(wc -l < all-paths.txt) sitemap paths"
+      - name: Notify IndexNow
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          flag=""
+          if [ "$MODE" = "send" ]; then flag="--send"; fi
+          node scripts/indexnow.mjs $flag $(cat live-paths.txt)
