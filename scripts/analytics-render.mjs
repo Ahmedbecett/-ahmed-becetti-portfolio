@@ -15,7 +15,7 @@ export function analyticsTags(site){
  const id=site.ga4MeasurementId || '';
  if(!id) return '';
  if(!/^G-[A-Z0-9]+$/.test(id)) throw new Error('Invalid GA4 measurement ID');
- return `<link rel="stylesheet" href="/assets/analytics.css"><script src="/assets/analytics.js" data-measurement-id="${id}" data-production-origin="${site.origin}" defer></script>`;
+ return `<link rel="stylesheet" href="/assets/analytics.css" media="print" onload="this.media='all'"><script src="/assets/analytics.js" data-measurement-id="${id}" data-production-origin="${site.origin}" defer></script>`;
 }
 export async function renderAnalytics(root,site){
  const tags=analyticsTags(site);

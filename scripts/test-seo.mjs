@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';
+import path from 'node:path';
+const site=JSON.parse(await readFile('data/site.json','utf8'));
+const sitemap=await readFile('public/sitemap.xml','utf8');
+const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(urls).size,urls.length,'duplicate sitemap URL');
+let schemas=0;
+for(const url of urls){
+ assert(url.startsWith(site.origin+'/'),`external sitemap URL ${url}`);
+ const pathname=new URL(url).pathname;
+ const file=path.join('public',pathname, 'index.html');
+ const html=await readFile(file,'utf8');
+ assert(html.includes(`rel="canonical" href="${url}"`),`canonical mismatch: ${url}`);
+ assert.match(html,/<title>[^<]+<\/title>/,url);
+ assert.match(html,/<meta name="description" content="[^"]+"/,url);
+ for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {JSON.parse(match[1]);schemas++;}
+ for(const match of html.matchAll(/<img\b([^>]+)>/g)) assert(/\balt="[^"]*"/.test(match[1]), `missing img alt in ${url}`);
+ for(const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+|\/images\/[^"?#]+)"/g)) await access(path.join('public',match[1]));
+}
+for(const l of ['en','ar','fr']){
+ const pre=l==='en'?'':`/${l}`;const url=`${site.origin}${pre}/about/`;
+ assert(urls.includes(url)); const html=await readFile(`public${pre}/about/index.html`,'utf8');
+ for(const alt of ['en','fr','ar','x-default'])assert(html.includes(`hreflang="${alt}"`));
+ assert(html.includes('BreadcrumbList')&&html.includes('ProfilePage'));
+ assert(html.includes(`lang="${l}" dir="${l==='ar'?'rtl':'ltr'}"`));
+ const project=await readFile(`public${pre}/discover/becetti-security/index.html`,'utf8');assert(project.includes('BreadcrumbList')&&project.includes(`${site.origin}/#person`));
+ const game=await readFile(`public${pre}/discover/gameverse/index.html`,'utf8');assert(game.includes('/assets/projects/gameverse/games.webp')&&game.includes('loading="lazy"'));
+}
+const config=JSON.parse(await readFile('vercel.json','utf8'));
+const headers=config.headers.find(entry=>entry.source==='/(.*)').headers;
+const header=key=>headers.find(item=>item.key.toLowerCase()===key.toLowerCase())?.value||'';
+for(const key of ['X-Content-Type-Options','Strict-Transport-Security','Referrer-Policy','X-Frame-Options','Permissions-Policy'])assert(header(key),`missing security header ${key}`);
+assert.match(config.buildCommand,/npm run pack && npm run build && npm run test:site && npm run test:seo/,'Vercel must build from current sources and run SEO tests');
+for(const route of ['/assets/(.*)','/images/(.*)','/icons/(.*)'])assert(config.headers.some(entry=>entry.source===route&&entry.headers.some(item=>item.key.toLowerCase()==='cache-control'&&item.value.includes('s-maxage='))),`missing cache policy ${route}`);
+const csp=header('Content-Security-Policy');
+for(const policy of ["default-src 'self'","object-src 'none'","base-uri 'self'",'accounts.google.com','www.googletagmanager.com','formspree.io','www.googleapis.com','oauth2.googleapis.com','analyticsdata.googleapis.com','www.youtube-nocookie.com',"upgrade-insecure-requests"])assert(csp.includes(policy),`CSP missing ${policy}`);
+const robots=await readFile('public/robots.txt','utf8');
+for(const bot of ['OAI-SearchBot','PerplexityBot','Googlebot','Bingbot'])assert(robots.includes(`User-agent: ${bot}\nAllow: /`));
+for(const bot of ['GPTBot','ClaudeBot','Google-Extended'])assert(robots.includes(`User-agent: ${bot}\nDisallow: /`));
+console.log(`✓ ${urls.length} sitemap pages: unique URLs, canonical, title, description, images, local assets; ${schemas} JSON-LD scripts parse`);

@@ -8,6 +8,7 @@
     "pack": "node scripts/pack-site.mjs",
     "build": "node scripts/build-images.mjs",
     "test:site": "node scripts/test-site.mjs",
+    "test:seo": "node scripts/test-seo.mjs",
     "prepare:deploy": "node scripts/prepare-deploy-payload.mjs",
     "test:discovery": "node scripts/test-discovery.mjs",
     "test:analytics": "node scripts/test-analytics.mjs",
@@ -26,6 +27,7 @@
     "@resvg/resvg-wasm": "2.4.1",
     "@vercel/oidc": "^6.0.1",
     "google-auth-library": "^11.4.1",
-    "satori": "0.65.0"
+    "satori": "0.65.0",
+    "sharp": "^0.35.6"
   }
 }
