@@ -12,6 +12,7 @@ const maxPartChars = 22_000; // Base64 upload stays below the 32,000-character i
 const generated = new Set([
   'public/images/ahmed-becetti.jpg',
   'public/images/programming-assistant.png', // supplied binary is deployed alongside the Git tree
+  'public/images/programming-assistant.webp', // generated from the original portrait during build
   'public/og-image.png',
   'public/apple-touch-icon.png',
   'public/icons/icon-192.png',
@@ -30,7 +31,7 @@ async function walk(dir, prefix = '') {
 }
 
 const publicFiles = (await walk(publicRoot, 'public'))
-  .filter((rel) => !generated.has(rel) && !rel.startsWith('public/assets/fonts/') && !rel.startsWith('public/assets/projects/') && !/^public\/(?:ar\/|fr\/)?(?:discover|insights|inquire)\//.test(rel));
+  .filter((rel) => !generated.has(rel) && !rel.startsWith('public/assets/fonts/') && !rel.startsWith('public/assets/optimized/') && !rel.startsWith('public/assets/projects/') && !/^public\/(?:ar\/|fr\/)?(?:about|discover|insights|inquire)\//.test(rel));
 const sourceFiles = ['data/site.json', 'data/projects.json', 'data/acquisitions.json', 'scripts/render-pages.mjs', 'scripts/discovery.mjs', 'scripts/analytics-render.mjs', 'scripts/insights.mjs', 'scripts/inquiry.mjs', 'data/discovery.json', 'data/insights.json'];
 const files = [...publicFiles, ...sourceFiles].sort();
 const rows = [];

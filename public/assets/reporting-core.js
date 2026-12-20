@@ -56,3 +56,19 @@ export function risingProjects(currentRows, previousRows) {
     .filter(row => row.current >= 3 && row.current > row.previous)
     .sort((a,b) => (b.current-b.previous)-(a.current-a.previous) || b.current-a.current || a.project.localeCompare(b.project));
 }
+
+// Search Console supplies measured clicks, impressions, CTR and average position.
+// Missing or malformed values remain unavailable, never an invented zero.
+export function searchRows(payload) {
+  if (!payload || typeof payload !== 'object' || (payload.rows !== undefined && !Array.isArray(payload.rows))) throw Error('Invalid Search Console report');
+  const metric=(v,scale=1,digits=0)=>typeof v==='number' && Number.isFinite(v) && v>=0 ? (v*scale).toFixed(digits) : '—';
+  return (payload.rows || []).map(r=>[
+    String(r.keys?.[0] ?? ''),metric(r.clicks),metric(r.impressions),
+    typeof r.ctr === 'number' && Number.isFinite(r.ctr) && r.ctr >= 0 ? `${metric(r.ctr,100,2)}%` : '—',metric(r.position,1,1)
+  ]);
+}
+export function sitemapRows(payload) {
+  if (!payload || typeof payload !== 'object' || (payload.sitemap !== undefined && !Array.isArray(payload.sitemap))) throw Error('Invalid sitemap report');
+  const field=v=>v===undefined||v===null||v===''?'—':String(v);
+  return (payload.sitemap || []).map(s=>[field(s.path),field(s.lastSubmitted),field(s.lastDownloaded),field(s.errors),field(s.warnings)]);
+}

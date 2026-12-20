@@ -1,5 +1,6 @@
 // Lightweight production-output checks. Run after `npm run build`.
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -10,6 +11,7 @@ const langs = ['en', 'ar', 'fr'];
 const pages = { en: 'public/index.html', ar: 'public/ar/index.html', fr: 'public/fr/index.html' };
 const langPaths = { en: '/', ar: '/ar/', fr: '/fr/' };
 const exists = async (file) => access(file).then(() => true, () => false);
+const outputImagePath = (source) => source.startsWith('/assets/projects/') && source.toLowerCase().endsWith('.png') ? `/assets/optimized/${source.slice('/assets/'.length).replace(/\.png$/i, '.webp')}` : source;
 const htmlEscape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const removedArabicAlias = String.fromCharCode(0x0623, 0x062D, 0x0645, 0x062F, 0x20, 0x0628, 0x0633, 0x062A, 0x064A);
 
@@ -95,9 +97,21 @@ for (const lang of langs) {
   assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must use the local profile photo`);
   assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="[^"]+"/, `${rel} should use the owner-confirmed local photo`);
   const assistantLabels = { en: 'Programming assistant', ar: 'مساعدي في البرمجة', fr: 'Assistant en programmation' };
-  assert.match(html, /<img src="\/images\/programming-assistant\.png"[^>]*alt="[^"]+"/, `${rel} needs the assistant image`);
+  assert.match(html, /<img src="\/images\/programming-assistant\.webp"[^>]*alt="[^"]+"/, `${rel} needs the assistant image`);
   assert(html.includes(`<span class="portrait-name" lang="en" dir="ltr">Steven</span><span class="portrait-role">${assistantLabels[lang]}</span>`), `${rel} needs Steven's name and localized role`);
-  assert.match(html, /class="portrait-pair"[\s\S]*?ahmed-becetti\.jpg[\s\S]*?programming-assistant\.png/, `${rel} needs the two portraits together`);
+  assert.match(html, /class="portrait-pair"[\s\S]*?ahmed-becetti\.jpg[\s\S]*?programming-assistant\.webp/, `${rel} needs the two portraits together`);
+  const optimizedProjectImages = [...html.matchAll(/<img\b[^>]*\bsrc="(\/assets\/optimized\/projects\/[^\"]+\.webp)"/g)].map(match => match[1]);
+  assert(optimizedProjectImages.length > 0, `${rel} must use optimized project images`);
+  for (const optimizedUrl of optimizedProjectImages) {
+    const originalUrl = optimizedUrl.replace('/assets/optimized/', '/assets/').replace(/\.webp$/, '.png');
+    const optimizedPath = path.join(root, 'public', optimizedUrl.slice(1));
+    const originalPath = path.join(root, 'public', originalUrl.slice(1));
+    assert(await exists(optimizedPath), `${rel} missing ${optimizedUrl}`);
+    assert(await exists(originalPath), `${rel} must retain original image ${originalUrl}`);
+    const [optimizedInfo, originalInfo] = await Promise.all([sharp(optimizedPath).metadata(), sharp(originalPath).metadata()]);
+    assert.equal(optimizedInfo.width, originalInfo.width, `${optimizedUrl} width must remain full-frame`);
+    assert.equal(optimizedInfo.height, originalInfo.height, `${optimizedUrl} height must remain full-frame`);
+  }
   assert.match(html, /class="hero-name"[^>]*>Ahmedbecetti<\/span>/, `${rel} should display the requested name`);
   assert.match(html, /<details class="side-menu"><summary[^>]*aria-label="[^"]+"/, `${rel} requires an accessible menu toggle`);
   const side = html.match(/<details class="side-menu">[\s\S]*?<\/details>/)?.[0];
@@ -171,9 +185,9 @@ for (const lang of langs) {
     assert(article.includes(`<h3 id="project-title-${project.slug}">${htmlEscape(project.name)}</h3>`), `${project.slug} is missing its localized card heading`);
     assert.match(article, /<details class="project-details">[\s\S]*?<summary>/, `${project.slug} needs a native details section`);
     assert.match(article, /<ul class="feature-list">[\s\S]*?<\/ul>/, `${project.slug} needs documented capabilities`);
-    assert(article.includes(`src="${htmlEscape(project.cover.src)}"`), `${project.slug} is missing its visible project cover`);
-    if (project.icon !== project.cover.src) assert(article.includes(`src="${htmlEscape(project.icon)}"`), `${project.slug} is missing its app icon`);
-    for (const image of project.screenshots || []) assert(article.includes(`src="${htmlEscape(image.src)}"`), `${project.slug} is missing supplied project media`);
+    assert(article.includes(`src=\"${htmlEscape(outputImagePath(project.cover.src))}\"`) || article.includes(`src=\"${htmlEscape(project.cover.src)}\"`), `${project.slug} is missing its visible project cover`);
+    if (project.icon !== project.cover.src) assert(article.includes(`src=\"${htmlEscape(outputImagePath(project.icon))}\"`) || article.includes(`src=\"${htmlEscape(project.icon)}\"`), `${project.slug} is missing its app icon`);
+    for (const image of project.screenshots || []) assert(article.includes(`src=\"${htmlEscape(outputImagePath(image.src))}\"`) || article.includes(`src=\"${htmlEscape(image.src)}\"`), `${project.slug} is missing supplied project media`);
     const videos = project.videos || [];
     const videoPlayers = (article.match(/<video\b/g) || []).length + (article.match(/<iframe\b/g) || []).length;
     assert.equal(videoPlayers, videos.length, `${project.slug} video players should match supplied videos`);
@@ -181,7 +195,7 @@ for (const lang of langs) {
       assert(article.includes(htmlEscape(video.title[lang])), `${project.slug} is missing a localized video title`);
       assert(!/\bautoplay\b/i.test(article), `${project.slug} should not autoplay media`);
       if (video.provider === 'drive' || video.provider === 'local') assert.match(article, /preload="none"/);
-      if ((video.provider === 'drive' || video.provider === 'local') && video.poster) assert(article.includes(`poster="${htmlEscape(video.poster)}"`));
+      if (video.poster) assert(article.includes(`poster=\"${htmlEscape(outputImagePath(video.poster))}\"`) || article.includes(`poster=\"${htmlEscape(video.poster)}\"`), `${project.slug} is missing its video poster`);
     }
     const app = apps.find((entry) => entry.name === project.name);
     assert(app, `${rel} is missing schema for ${project.name}`);
@@ -237,8 +251,15 @@ if (site.googleSearchConsoleVerification) {
     assert(html.includes(`name="google-site-verification" content="${htmlEscape(site.googleSearchConsoleVerification)}"`));
   }
 }
-for (const file of ['public/images/ahmed-becetti.jpg', 'public/images/programming-assistant.png', 'public/og-image.png', 'public/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png']) {
+for (const file of ['public/images/ahmed-becetti.jpg', 'public/images/programming-assistant.png', 'public/images/programming-assistant.webp', 'public/og-image.png', 'public/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png']) {
   assert(await exists(path.join(root, file)), `missing generated asset ${file}`);
 }
+const assistantPortrait = await sharp(path.join(root, 'public/images/programming-assistant.webp')).metadata();
+assert.equal(assistantPortrait.format, 'webp');
+assert.equal(assistantPortrait.width, 1254);
+assert.equal(assistantPortrait.height, 1254);
+const sourcePortraitBytes = (await readFile(path.join(root, 'public/images/programming-assistant.png'))).length;
+const optimizedPortraitBytes = (await readFile(path.join(root, 'public/images/programming-assistant.webp'))).length;
+assert(optimizedPortraitBytes < sourcePortraitBytes / 5, 'Steven portrait should be significantly optimized without cropping');
 console.log(`✓ Site checks passed for ${catalog.projects.length} projects in ${langs.length} languages.`);
 console.log(`✓ Public project links in catalog: ${projectLinkUrls.size}; external HTTP status checks are performed separately.`);

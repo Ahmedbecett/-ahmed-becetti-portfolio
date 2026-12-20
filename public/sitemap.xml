@@ -52,6 +52,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmed-becetti.vercel.app/privacy/"/>
   </url>
   <!-- DISCOVERY START -->
+  <url><loc>https://ahmed-becetti.vercel.app/about/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/ar/about/</loc></url>
+  <url><loc>https://ahmed-becetti.vercel.app/fr/about/</loc></url>
   <url><loc>https://ahmed-becetti.vercel.app/discover/</loc></url>
   <url><loc>https://ahmed-becetti.vercel.app/discover/becetti-security/</loc></url>
   <url><loc>https://ahmed-becetti.vercel.app/discover/nexora-ai/</loc></url>

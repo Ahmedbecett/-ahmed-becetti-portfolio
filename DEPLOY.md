@@ -15,7 +15,7 @@ npm run test:site
 
 `npm run pack` creates integrity-checked manifest parts under `packed/files*.txt`. Each manifest entry is `path|sha256|base64(gzip(file))`, or `path|sha256|br:<base64(Brotli(file))>` when gzip would exceed the part-size limit. Entries are separated by semicolons. `npm run build` decompresses and verifies every entry, renders the three localized pages from `data/projects.json`, copies self-hosted fonts from the pinned Fontsource packages, and generates the social/PWA images; the owner-confirmed local portrait is committed as the profile image. `npm run test:site` checks output HTML, localized metadata, all 11 project cards, their local media, internal links, JSON-LD, fonts and responsive/theme CSS.
 
-The build currently expects 13 manifest entries. The build log should include 13 `OK unpacked` lines, three `✓ rendered` lines, nine copied local font files, and the generated image-file logs before the command exits successfully.
+The build reads every current manifest entry (the exact count can change when public sources change), validates their SHA-256 checksums, verifies all referenced project media, creates a full-resolution WebP variant of Steven’s portrait from the original PNG, renders the trilingual portfolio and generated About/discovery/guide/contact pages, copies nine self-hosted font files, and generates the Open Graph/PWA images. `vercel.json` runs the same pack/build/test chain as its deployment build command so Vercel checks the latest source, not stale manifests.
 
 ## Inline Vercel connector payload
 
@@ -37,7 +37,7 @@ For the Vercel connector, pass fields directly at the top level (not inside an `
 Use this project settings JSON string:
 
 ```json
-{"framework":"brunch","installCommand":"npm install","buildCommand":"npm run build","outputDirectory":"public"}
+{"framework":"brunch","installCommand":"npm install","buildCommand":"npm run pack && npm run build && npm run test:all","outputDirectory":"public"}
 ```
 
 The existing project runs on Node 26.x. Dependencies are pinned in the uploaded lockfile. Avoid retyping the builder or manifest contents: use the generated base64 payload files so the submitted bytes match the workspace.

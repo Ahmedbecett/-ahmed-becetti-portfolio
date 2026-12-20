@@ -489,6 +489,7 @@ function updatePage(html, lang, site, projects, acquisitions) {
         <h2 id="about-title">${escapeHtml(text.aboutTitle)}</h2>
         <p>${escapeHtml(text.aboutOne)}</p>
         <p>${escapeHtml(text.aboutTwo)}</p>
+        <p><a href="${lang === 'en' ? '/about/' : `/${lang}/about/`}">${escapeHtml({en:'Read the full profile',ar:'اقرأ الملف الشخصي الكامل',fr:'Lire le profil complet'}[lang])}</a></p>
         <p>${escapeHtml(text.teamNote)}</p>
         <dl class="facts">
           <div class="fact"><dt>${escapeHtml(text.location)}</dt><dd>${escapeHtml(text.locationValue)}</dd></div>

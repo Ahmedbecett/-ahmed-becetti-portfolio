@@ -1,3 +1,27 @@
+# Search crawlers may access public pages and assets.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Separate known AI model-training controls from search.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+# Also affects grounding in Gemini apps; Google Search is controlled separately.
+User-agent: Google-Extended
+Disallow: /
+
 User-agent: *
 Allow: /
 
