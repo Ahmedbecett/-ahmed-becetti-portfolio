@@ -25,3 +25,13 @@ html[lang="ar"] .card p,html[lang="ar"] .prose li{line-height:1.85}
 .media-grid figure { margin: 0; }
 .media-grid img { width: 100%; height: auto; object-fit: contain; }
 .media-grid figcaption { color: #536579; font-size: .9rem; }
+
+/* Scroll-reveal: without JS the content stays visible; with JS <html class="js"> animates it in */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.is-visible{opacity:1;transform:none}
+/* Glowing inner-page headline (theme-adaptive via --brand) */
+.hero h1{text-shadow:0 0 16px color-mix(in srgb,var(--brand) 35%,transparent),0 0 42px color-mix(in srgb,#16a1c9 25%,transparent)}
+/* Project/insight card hover lift */
+.card{transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 44px -26px color-mix(in srgb,var(--brand) 70%,transparent)}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}.card:hover{transform:none;box-shadow:none}*{animation:none!important;transition:none!important}}
