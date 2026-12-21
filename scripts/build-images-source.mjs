@@ -257,23 +257,9 @@ async function optimizeProjectImages() {
   console.log(`  ✓ optimized ${sources.size} full-frame project PNGs: ${originalBytes} → ${optimizedBytes} bytes; originals retained for links and downloads`);
 }
 
-async function optimizeAssistantPortrait() {
-  const source = out('images/programming-assistant.png');
-  const destination = out('images/programming-assistant.webp');
-  await access(source).catch(() => { throw new Error('Missing programming assistant image'); });
-  const original = await readFile(source);
-  const optimized = await sharp(original).rotate().webp({ quality: 88, effort: 6, smartSubsample: true }).toBuffer();
-  await mkdir(path.dirname(destination), { recursive: true });
-  await writeFile(destination, optimized);
-  const metadata = await sharp(optimized).metadata();
-  if (metadata.width !== 1254 || metadata.height !== 1254) throw new Error('Optimized assistant portrait dimensions changed');
-  console.log(`  ✓ optimized Steven portrait: ${original.length} → ${optimized.length} bytes (full ${metadata.width}×${metadata.height})`);
-}
-
 async function main() {
   await unpack();
   await verifyProjectMedia();
-  await optimizeAssistantPortrait();
   const { generatePortfolioPages } = await import(new URL('./render-pages.mjs', import.meta.url));
   await generatePortfolioPages(root);
   await optimizeProjectImages();

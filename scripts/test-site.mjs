@@ -30,7 +30,8 @@ assert.match(css, /prefers-reduced-motion:\s*reduce/, 'reduced-motion preference
 assert.match(css, /\.project-cover img\s*\{[^}]*object-fit:\s*contain/, 'project covers must not crop images');
 assert.match(css, /\.project-icon img\s*\{[^}]*object-fit:\s*contain/, 'project icons must not crop images');
 assert.match(css, /\.portrait-frame img\s*\{[^}]*height:\s*auto;[^}]*object-fit:\s*contain/, 'portrait images must not be cropped');
-assert.match(css, /\.portrait-pair\s*\{[^}]*grid-template-columns:\s*repeat\(2,/, 'portraits must remain side by side');
+assert.match(css, /\.portrait-lights\s*\{[^}]*animation:\s*portrait-orbit/, 'the portrait needs orbiting edge lights');
+assert.match(css, /\.hero-welcome\s*\{/, 'the glowing welcome line needs styles');
 assert.match(css, /\.float-chip\s*\{[^}]*animation:\s*float/, 'the portrait badges should float');
 assert.match(css, /\.hero-name\s*\{[^}]*animation:\s*name-glow/, 'the name should glow');
 assert.match(css, /max-width:\s*680px/, 'mobile breakpoint must be present');
@@ -96,10 +97,11 @@ for (const lang of langs) {
   assert.deepEqual(redirects('/ar/', ['en-US'], null), [], 'explicit localized URLs must remain stable');
   assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must use the local profile photo`);
   assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="[^"]+"/, `${rel} should use the owner-confirmed local photo`);
-  const assistantLabels = { en: 'Programming assistant', ar: 'مساعدي في البرمجة', fr: 'Assistant en programmation' };
-  assert.match(html, /<img src="\/images\/programming-assistant\.webp"[^>]*alt="[^"]+"/, `${rel} needs the assistant image`);
-  assert(html.includes(`<span class="portrait-name" lang="en" dir="ltr">Steven</span><span class="portrait-role">${assistantLabels[lang]}</span>`), `${rel} needs Steven's name and localized role`);
-  assert.match(html, /class="portrait-pair"[\s\S]*?ahmed-becetti\.jpg[\s\S]*?programming-assistant\.webp/, `${rel} needs the two portraits together`);
+  const welcomeLabels = { en: 'Welcome', ar: 'مرحبًا بك', fr: 'Bienvenue' };
+  assert(html.includes(`<p class="hero-welcome">${welcomeLabels[lang]}</p>`), `${rel} needs the glowing welcome line`);
+  assert.equal((html.match(/class="portrait-person"/g) || []).length, 1, `${rel} must show a single portrait`);
+  assert(html.includes('class="portrait-frame"><span class="portrait-lights"'), `${rel} portrait needs orbiting lights`);
+  assert(!/programming-assistant|portrait-name/.test(html) && !html.includes('>Steven<'), `${rel} must not reference the removed assistant image`);
   const optimizedProjectImages = [...html.matchAll(/<img\b[^>]*\bsrc="(\/assets\/optimized\/projects\/[^\"]+\.webp)"/g)].map(match => match[1]);
   assert(optimizedProjectImages.length > 0, `${rel} must use optimized project images`);
   for (const optimizedUrl of optimizedProjectImages) {
@@ -251,15 +253,8 @@ if (site.googleSearchConsoleVerification) {
     assert(html.includes(`name="google-site-verification" content="${htmlEscape(site.googleSearchConsoleVerification)}"`));
   }
 }
-for (const file of ['public/images/ahmed-becetti.jpg', 'public/images/programming-assistant.png', 'public/images/programming-assistant.webp', 'public/og-image.png', 'public/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png']) {
+for (const file of ['public/images/ahmed-becetti.jpg', 'public/og-image.png', 'public/apple-touch-icon.png', 'public/icons/icon-192.png', 'public/icons/icon-512.png']) {
   assert(await exists(path.join(root, file)), `missing generated asset ${file}`);
 }
-const assistantPortrait = await sharp(path.join(root, 'public/images/programming-assistant.webp')).metadata();
-assert.equal(assistantPortrait.format, 'webp');
-assert.equal(assistantPortrait.width, 1254);
-assert.equal(assistantPortrait.height, 1254);
-const sourcePortraitBytes = (await readFile(path.join(root, 'public/images/programming-assistant.png'))).length;
-const optimizedPortraitBytes = (await readFile(path.join(root, 'public/images/programming-assistant.webp'))).length;
-assert(optimizedPortraitBytes < sourcePortraitBytes / 5, 'Steven portrait should be significantly optimized without cropping');
 console.log(`✓ Site checks passed for ${catalog.projects.length} projects in ${langs.length} languages.`);
 console.log(`✓ Public project links in catalog: ${projectLinkUrls.size}; external HTTP status checks are performed separately.`);

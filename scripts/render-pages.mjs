@@ -15,7 +15,7 @@ const TEXT = {
     role: 'Independent Software Developer &amp; Technology Entrepreneur',
     title: 'Ahmed Becetti | Independent Software Developer &amp; Technology Entrepreneur',
     description: 'The official portfolio of Ahmed Becetti, an independent software developer and technology entrepreneur in Algeria. Explore software for Windows, Android and the web, project details and verified public destinations.',
-    teamNote: 'Steven supports Ahmed with programming work.',
+    teamNote: 'Every line of code here is written and maintained by Ahmed personally.',
     featuredKicker: 'Selected work', featuredTitle: 'Projects in focus', featuredIntro: 'Explore three projects across security, AI and interactive gaming.', featuredLink: 'Explore the project', caseTitle: 'Project overview',
     aboutKicker: 'Profile',
     aboutTitle: 'About Ahmed Becetti',
@@ -53,7 +53,7 @@ const TEXT = {
     role: 'مطوّر برمجيات مستقل ورائد أعمال تقني',
     title: 'Ahmed Becetti | مطوّر برمجيات مستقل ورائد أعمال تقني',
     description: 'الموقع الرسمي لـ Ahmed Becetti، مطوّر برمجيات مستقل ورائد أعمال تقني في الجزائر. اكتشف مشاريعه وتطبيقاته لأنظمة Windows وAndroid والويب وروابطها العامة الموثّقة.',
-    teamNote: 'يساعد Steven أحمد في أعمال البرمجة.',
+    teamNote: 'كل سطر شيفرة هنا كتبه أحمد وأدرجه بنفسه.',
     featuredKicker: 'أعمال مختارة', featuredTitle: 'مشاريع مختارة', featuredIntro: 'تعرّف على ثلاثة مشاريع في الأمن والذكاء الاصطناعي والألعاب التفاعلية.', featuredLink: 'استكشف المشروع', caseTitle: 'نظرة على المشروع',
     aboutKicker: 'الملف الشخصي',
     aboutTitle: 'نبذة عن Ahmed Becetti',
@@ -91,7 +91,7 @@ const TEXT = {
     role: 'Développeur logiciel indépendant &amp; entrepreneur technologique',
     title: 'Ahmed Becetti | Développeur indépendant &amp; entrepreneur technologique',
     description: 'Le portfolio officiel d’Ahmed Becetti, développeur logiciel indépendant et entrepreneur technologique en Algérie. Découvrez ses projets Windows, Android et Web, leurs détails et leurs destinations publiques vérifiées.',
-    teamNote: 'Steven accompagne Ahmed dans les travaux de programmation.',
+    teamNote: 'Chaque ligne de code ici est écrite et maintenue par Ahmed lui-même.',
     featuredKicker: 'Sélection', featuredTitle: 'Projets à découvrir', featuredIntro: 'Trois projets en sécurité, intelligence artificielle et jeux interactifs.', featuredLink: 'Découvrir le projet', caseTitle: 'Présentation du projet',
     aboutKicker: 'Profil',
     aboutTitle: 'À propos d’Ahmed Becetti',
@@ -247,7 +247,7 @@ function renderFeatured(projects, lang, text) {
     if (!project) throw new Error(`Missing featured project: ${slug}`);
     return `<article class="featured-card"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt[lang])}" loading="lazy" decoding="async"><div><span class="featured-category">${escapeHtml(project.category[lang])}</span><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(project.purpose[lang])}</p><p class="featured-tech">${escapeHtml(project.technologies.slice(0, 3).join(' · '))}</p><a href="#${escapeHtml(project.slug)}">${escapeHtml(text.featuredLink)} <span aria-hidden="true">↗</span></a></div></article>`;
   }).join('');
-  return `<section class="section featured-section" id="featured" aria-labelledby="featured-title"><div class="section-head"><span class="kicker">${escapeHtml(text.featuredKicker)}</span><h2 id="featured-title">${escapeHtml(text.featuredTitle)}</h2><p>${escapeHtml(text.featuredIntro)}</p></div><div class="featured-grid">${chosen}</div></section>`;
+  return `<section class="section featured-section" id="featured" aria-labelledby="featured-title"><div class="section-head reveal"><span class="kicker">${escapeHtml(text.featuredKicker)}</span><h2 id="featured-title">${escapeHtml(text.featuredTitle)}</h2><p>${escapeHtml(text.featuredIntro)}</p></div><div class="featured-grid">${chosen}</div></section>`;
 }
 
 function renderProjects(projects, lang, text, acquisitions) {
@@ -277,7 +277,7 @@ function renderBusiness(projects, lang, acquisitions) {
     const listing = (project.links || []).find((link) => link.kind === 'listing');
     return `<article class="business-opportunity"><div class="business-art"><img src="${escapeHtml(project.cover.src)}" alt="${escapeHtml(project.cover.alt[lang])}" loading="lazy" decoding="async"></div><div class="business-content"><span class="sale-status sale-status--available">${escapeHtml(t.available)}</span><h3>${escapeHtml(project.name)}</h3><p>${escapeHtml(project.purpose[lang])}</p><ul class="business-features">${project.features[lang].slice(0, 3).map((feature) => `<li>${escapeHtml(feature)}</li>`).join('')}</ul><p class="business-tech">${escapeHtml(project.technologies.join(' · '))}</p><h4>${escapeHtml(t.development)}</h4><p>${escapeHtml(project.status[lang])}</p><h4>${escapeHtml(t.assets)}</h4><p>${escapeHtml(details.assetDetails[lang])}</p><div class="business-actions"><a href="#${escapeHtml(project.slug)}">${escapeHtml(t.project)} ↗</a>${listing ? `<a href="${escapeHtml(listing.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.listing)} ↗</a>` : ''}${details.repository ? `<a href="${escapeHtml(details.repository)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.repository)} ↗</a>` : ''}</div></div></article>`;
   }).join('');
-  return `<section id="opportunities" class="section business-section" aria-labelledby="opportunities-title"><div class="section-head"><span class="kicker">${escapeHtml(t.kicker)}</span><h2 id="opportunities-title">${escapeHtml(t.title)}</h2><p>${escapeHtml(t.intro)}</p></div><div class="business-grid">${cards}</div><p class="business-scope">${escapeHtml(t.scope)}</p><a class="btn btn-primary" href="#inquiry">${escapeHtml(t.inquiry)} <span aria-hidden="true">↗</span></a></section>`;
+  return `<section id="opportunities" class="section business-section" aria-labelledby="opportunities-title"><div class="section-head reveal"><span class="kicker">${escapeHtml(t.kicker)}</span><h2 id="opportunities-title">${escapeHtml(t.title)}</h2><p>${escapeHtml(t.intro)}</p></div><div class="business-grid">${cards}</div><p class="business-scope">${escapeHtml(t.scope)}</p><a class="btn btn-primary" href="#inquiry">${escapeHtml(t.inquiry)} <span aria-hidden="true">↗</span></a></section>`;
 }
 
 function renderTerminal(text, projects) {

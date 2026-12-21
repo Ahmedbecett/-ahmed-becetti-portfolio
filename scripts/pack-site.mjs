@@ -11,8 +11,6 @@ const packRoot = path.join(root, 'packed');
 const maxPartChars = 22_000; // Base64 upload stays below the 32,000-character inline limit.
 const generated = new Set([
   'public/images/ahmed-becetti.jpg',
-  'public/images/programming-assistant.png', // supplied binary is deployed alongside the Git tree
-  'public/images/programming-assistant.webp', // generated from the original portrait during build
   'public/og-image.png',
   'public/apple-touch-icon.png',
   'public/icons/icon-192.png',
