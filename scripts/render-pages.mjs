@@ -384,6 +384,7 @@ function buildStructuredData(projects, lang, site, text) {
     if (publicLinks.length) app.sameAs = publicLinks;
     return app;
   });
+  const isoDT = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+01:00` : d;
   const webpage = {
     '@type': 'ProfilePage',
     '@id': pageId,
@@ -395,8 +396,8 @@ function buildStructuredData(projects, lang, site, text) {
     mainEntity: { '@id': personId },
     about: apps.map((app) => ({ '@id': app['@id'] })),
     primaryImageOfPage: { '@type': 'ImageObject', url: `${origin}/images/ahmed-becetti.jpg` },
-    dateCreated: '2026-12-14',
-    dateModified: site.updated,
+    dateCreated: isoDT('2026-12-14'),
+    dateModified: isoDT(site.updated),
   };
   return {
     '@context': 'https://schema.org',

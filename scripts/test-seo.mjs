@@ -25,6 +25,7 @@ for(const l of ['en','ar','fr']){
  assert(html.includes('BreadcrumbList')&&html.includes('ProfilePage'));
  assert(html.includes(`lang="${l}" dir="${l==='ar'?'rtl':'ltr'}"`));
  assert(html.includes('IntersectionObserver')&&html.includes(`classList.add('js')`),`${l} about page must ship the reveal observer`); assert(!html.includes('Steven'),'no removed person may appear on about pages');
+ const home=await readFile(`public${pre}/index.html`,'utf8'); assert(/"dateCreated": "\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}"/.test(home),`${l} dateCreated must be a full ISO 8601 datetime with offset`); assert(/"dateModified": "\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}"/.test(home),`${l} dateModified must be a full ISO 8601 datetime with offset`);
  const project=await readFile(`public${pre}/discover/becetti-security/index.html`,'utf8');assert(project.includes('BreadcrumbList')&&project.includes(`${site.origin}/#person`));
  const game=await readFile(`public${pre}/discover/gameverse/index.html`,'utf8');assert(game.includes('/assets/projects/gameverse/games.webp')&&game.includes('loading="lazy"'));
 }
