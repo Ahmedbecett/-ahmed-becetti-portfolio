@@ -148,7 +148,32 @@
     counters.forEach(function (c) { io.observe(c); });
   }
 
-  /* ---- 7. Pause background motion when tab hidden ---- */
+  /* ---- 7. Welcome-robot typewriter (loops forever: type → delete → retype) ---- */
+  function initRobotTypewriter() {
+    var typed = document.querySelector('.robot-typed');
+    if (!typed || reduce) return;
+    var text = typed.getAttribute('data-text') || typed.textContent || 'Welcome';
+    typed.textContent = '';
+    typed.setAttribute('aria-label', text);
+    var i = 0, dir = 1;
+    var typeSpeed = 90, holdSpeed = 1500, deleteSpeed = 45;
+    function tick() {
+      if (dir === 1) {
+        i++;
+        typed.textContent = text.slice(0, i);
+        if (i >= text.length) { dir = -1; return setTimeout(tick, holdSpeed); }
+        setTimeout(tick, typeSpeed);
+      } else {
+        i--;
+        typed.textContent = text.slice(0, Math.max(i, 0));
+        if (i <= 0) { dir = 1; return setTimeout(tick, 400); }
+        setTimeout(tick, deleteSpeed);
+      }
+    }
+    tick();
+  }
+
+  /* ---- 8. Pause background motion when tab hidden ---- */
   function initPauseOnHidden() {
     var fx = document.querySelector('.bg-fx');
     if (!fx || reduce) return;
@@ -160,7 +185,7 @@
     });
   }
 
-  /* ---- 8. Page fade-in on load ---- */
+  /* ---- 9. Page fade-in on load ---- */
   function initPageFade() {
     if (reduce) return;
     var main = document.querySelector('main') || document.body;
@@ -174,6 +199,7 @@
     initParallax();
     initStaggerReveal();
     initCounters();
+    initRobotTypewriter();
     initPauseOnHidden();
     initPageFade();
   }
