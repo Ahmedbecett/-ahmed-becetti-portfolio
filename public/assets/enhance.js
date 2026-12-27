@@ -1,7 +1,7 @@
 /* Ahmed Becetti — premium interaction layer.
    Injects the animated background, wires header scroll state, active nav
-   link, mouse parallax, staggered reveal, counters and the welcome-robot
-   typewriter. All motion is GPU-friendly and paused when the tab is hidden
+   link, mouse parallax, staggered reveal, counters and page fade-in.
+   All motion is GPU-friendly and paused when the tab is hidden
    or when prefers-reduced-motion is set. Content and SEO markup untouched. */
 (function () {
   'use strict';
@@ -148,22 +148,7 @@
     counters.forEach(function (c) { io.observe(c); });
   }
 
-  /* ---- 7. Welcome-robot typewriter ---- */
-  function initRobotTypewriter() {
-    var typed = document.querySelector('.robot-typed');
-    if (!typed || reduce) return;
-    var text = typed.getAttribute('data-text') || typed.textContent || 'Welcome';
-    typed.textContent = '';
-    typed.setAttribute('aria-label', text);
-    var i = 0;
-    var timer = setInterval(function () {
-      typed.textContent = text.slice(0, i + 1);
-      i++;
-      if (i >= text.length) clearInterval(timer);
-    }, 90);
-  }
-
-  /* ---- 8. Pause background motion when tab hidden ---- */
+  /* ---- 7. Pause background motion when tab hidden ---- */
   function initPauseOnHidden() {
     var fx = document.querySelector('.bg-fx');
     if (!fx || reduce) return;
@@ -175,7 +160,7 @@
     });
   }
 
-  /* ---- 9. Page fade-in on load ---- */
+  /* ---- 8. Page fade-in on load ---- */
   function initPageFade() {
     if (reduce) return;
     var main = document.querySelector('main') || document.body;
@@ -189,7 +174,6 @@
     initParallax();
     initStaggerReveal();
     initCounters();
-    initRobotTypewriter();
     initPauseOnHidden();
     initPageFade();
   }

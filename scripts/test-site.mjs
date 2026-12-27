@@ -31,7 +31,7 @@ assert.match(css, /\.project-cover img\s*\{[^}]*object-fit:\s*contain/, 'project
 assert.match(css, /\.project-icon img\s*\{[^}]*object-fit:\s*contain/, 'project icons must not crop images');
 assert.match(css, /\.portrait-frame img\s*\{[^}]*height:\s*auto;[^}]*object-fit:\s*contain/, 'portrait images must not be cropped');
 assert.match(css, /\.portrait-lights\s*\{[^}]*animation:\s*portrait-orbit/, 'the portrait needs orbiting edge lights');
-assert.match(css, /\.hero-welcome\s*\{/, 'the glowing welcome line needs styles');
+assert.doesNotMatch(css, /\.hero-welcome\s*\{/, 'the welcome line styles should be removed');
 assert.match(css, /\.float-chip\s*\{[^}]*animation:\s*float/, 'the portrait badges should float');
 assert.match(css, /\.hero-name\s*\{[^}]*animation:\s*name-glow/, 'the name should glow');
 assert.match(css, /max-width:\s*680px/, 'mobile breakpoint must be present');
@@ -97,8 +97,7 @@ for (const lang of langs) {
   assert.deepEqual(redirects('/ar/', ['en-US'], null), [], 'explicit localized URLs must remain stable');
   assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must use the local profile photo`);
   assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="[^"]+"/, `${rel} should use the owner-confirmed local photo`);
-  const welcomeLabels = { en: 'Welcome', ar: 'مرحبًا بك', fr: 'Bienvenue' };
-  assert(html.includes(`<p class="hero-welcome">${welcomeLabels[lang]}</p>`), `${rel} needs the glowing welcome line`);
+  assert(html.includes('class="hero-video"') && html.includes('/assets/hero-video.mp4'), `${rel} needs the hero video`);
   assert.equal((html.match(/class="portrait-person"/g) || []).length, 1, `${rel} must show a single portrait`);
   assert(html.includes('class="portrait-frame"><span class="portrait-lights"'), `${rel} portrait needs orbiting lights`);
   assert(!/programming-assistant|portrait-name/.test(html) && !html.includes('>Steven<'), `${rel} must not reference the removed assistant image`);
