@@ -2,6 +2,7 @@ node_modules/
 .vercel/
 .media-source/
 .deploy-b64/
+google_drive/
 scripts/.build-images-real.mjs
 # Generated at build time from the existing project catalog
 /public/discover/

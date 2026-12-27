@@ -434,6 +434,7 @@ html[lang="ar"] .section h2 { line-height: 1.4; }
       var(--bg);
   }
   .site-header { background: rgba(248, 250, 254, .84); }
+  .site-header.is-scrolled { background: rgba(248, 250, 254, .92); }
   .hero-name { color: #13536c; text-shadow: 0 0 12px rgba(14,116,144,.25); }
   .hero::before { background-image: linear-gradient(rgba(24, 42, 70, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 42, 70, .045) 1px, transparent 1px); }
   .about-text p { color: #43536b; }
