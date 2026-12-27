@@ -97,7 +97,7 @@ for (const lang of langs) {
   assert.deepEqual(redirects('/ar/', ['en-US'], null), [], 'explicit localized URLs must remain stable');
   assert.doesNotMatch(html, /avatars\.githubusercontent\.com/, `${rel} must use the local profile photo`);
   assert.match(html, /<img src="\/images\/ahmed-becetti\.jpg"[^>]*alt="[^"]+"/, `${rel} should use the owner-confirmed local photo`);
-  assert(html.includes('class="hero-video"') && html.includes('/assets/hero-video.mp4'), `${rel} needs the hero video`);
+  assert(html.includes('class="robot-host"') && html.includes('robot-typed'), `${rel} needs the welcome robot`);
   assert.equal((html.match(/class="portrait-person"/g) || []).length, 1, `${rel} must show a single portrait`);
   assert(html.includes('class="portrait-frame"><span class="portrait-lights"'), `${rel} portrait needs orbiting lights`);
   assert(!/programming-assistant|portrait-name/.test(html) && !html.includes('>Steven<'), `${rel} must not reference the removed assistant image`);

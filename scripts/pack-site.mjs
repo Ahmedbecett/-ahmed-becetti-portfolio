@@ -15,8 +15,6 @@ const generated = new Set([
   'public/apple-touch-icon.png',
   'public/icons/icon-192.png',
   'public/icons/icon-512.png',
-  'public/assets/hero-video.mp4',
-  'public/assets/hero-video-poster.jpg',
 ]);
 
 async function walk(dir, prefix = '') {
