@@ -95,69 +95,16 @@
 @keyframes portrait-in { from { opacity: 0; transform: scale(0.92) translateY(20px); } to { opacity: 1; transform: none; } }
 .float-chip { will-change: transform; }
 
-/* ---------- Welcome robot (infinite motion: wave, wink, blink) ---------- */
+/* ---------- Welcome robot (animated GIF: loops forever, never stops) ---------- */
 .robot-host {
   display: inline-flex; align-items: flex-end; gap: 12px; margin: 0 0 4px;
   opacity: 0; transform: translateY(16px);
   animation: hero-rise 0.8s var(--ease-out) 0.18s both;
 }
-.robot {
-  position: relative; width: 78px; height: 92px; flex: none;
-  animation: robot-bob 3.2s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-@keyframes robot-bob { 50% { transform: translateY(-6px); } }
-.robot .r-head {
-  position: absolute; top: 0; inset-inline: 12px; width: 54px; height: 46px;
-  border-radius: 16px 16px 14px 14px;
-  background: linear-gradient(160deg, #e8f6ff 0%, #b9d6ee 100%);
-  border: 2px solid rgba(34, 211, 238, 0.6);
-  box-shadow: var(--glow-cyan), inset 0 -6px 10px rgba(34, 211, 238, 0.25);
-}
-.robot .r-eye {
-  position: absolute; top: 16px; width: 9px; height: 11px; border-radius: 50%;
-  background: #06121f; box-shadow: 0 0 6px rgba(34, 211, 238, 0.9) inset;
-  animation: robot-blink 4.5s infinite;
-}
-.robot .r-eye.l { inset-inline-start: 13px; }
-.robot .r-eye.r { inset-inline-end: 13px; }
-@keyframes robot-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-.robot .r-antenna {
-  position: absolute; top: -10px; inset-inline-start: 50%; transform: translateX(-50%);
-  width: 3px; height: 12px; background: var(--cyan); border-radius: 3px;
-  box-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
-}
-.robot .r-antenna::after {
-  content: ""; position: absolute; top: -5px; inset-inline-start: -3px;
-  width: 9px; height: 9px; border-radius: 50%; background: var(--cyan);
-  box-shadow: 0 0 10px rgba(34, 211, 238, 1);
-  animation: antenna-pulse 1.8s ease-in-out infinite;
-}
-@keyframes antenna-pulse { 50% { transform: scale(1.4); opacity: 0.7; } }
-.robot .r-body {
-  position: absolute; top: 42px; inset-inline: 6px; width: 66px; height: 34px;
-  border-radius: 12px;
-  background: linear-gradient(160deg, #dbe9f6 0%, #a9c6e0 100%);
-  border: 2px solid rgba(129, 140, 248, 0.55);
-  box-shadow: var(--glow-indigo), inset 0 -5px 8px rgba(129, 140, 248, 0.2);
-}
-.robot .r-arm {
-  position: absolute; top: 48px; width: 8px; height: 26px; border-radius: 6px;
-  background: linear-gradient(#cfe0f2, #9fb8d4);
-  border: 1.5px solid rgba(34, 211, 238, 0.5);
-  transform-origin: top center;
-}
-.robot .r-arm.raised { inset-inline-end: 2px; animation: arm-raise 2.6s ease-in-out infinite; }
-.robot .r-arm.raised::after {
-  content: ""; position: absolute; top: -7px; inset-inline-start: -3px;
-  width: 14px; height: 14px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff, var(--cyan));
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.9);
-}
-@keyframes arm-raise {
-  0%, 70% { transform: rotate(-8deg); }
-  85% { transform: rotate(-52deg); }
-  100% { transform: rotate(-8deg); }
+.robot-gif {
+  width: clamp(150px, 22vw, 232px); height: auto; display: block;
+  border-radius: 22px;
+  box-shadow: 0 20px 46px rgba(2, 6, 23, 0.55), 0 0 34px rgba(34, 211, 238, 0.3);
 }
 .robot-typed {
   font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(14px, 1.6vw, 17px);
@@ -299,10 +246,7 @@ html[lang="ar"] .robot-typed { letter-spacing: normal; }
   .bg-fx .orb-1 { width: 360px; height: 360px; }
   .bg-fx .orb-2 { width: 320px; height: 320px; }
   .bg-fx .orb-3 { width: 300px; height: 300px; }
-  .robot { width: 64px; height: 78px; }
-  .robot .r-head { width: 44px; height: 38px; inset-inline: 10px; }
-  .robot .r-body { width: 54px; height: 28px; top: 36px; inset-inline: 5px; }
-  .robot .r-arm { top: 44px; height: 22px; }
+  .robot-gif { width: clamp(128px, 40vw, 180px); }
 }
 
 /* ---------- Reduced motion: preserve content, drop motion ---------- */

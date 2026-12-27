@@ -15,6 +15,7 @@ const generated = new Set([
   'public/apple-touch-icon.png',
   'public/icons/icon-192.png',
   'public/icons/icon-512.png',
+  'public/assets/robot.gif',
 ]);
 
 async function walk(dir, prefix = '') {
