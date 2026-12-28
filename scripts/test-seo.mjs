@@ -40,8 +40,11 @@ assert.match(packageJson.scripts['test:all'], /^npm run test:site && npm run tes
 assert(packageJson.scripts['test:all'].includes('npm run test:indexnow'), 'test:all must finish with the IndexNow check');
 for(const route of ['/assets/(.*)','/images/(.*)','/icons/(.*)'])assert(config.headers.some(entry=>entry.source===route&&entry.headers.some(item=>item.key.toLowerCase()==='cache-control'&&item.value.includes('s-maxage='))),`missing cache policy ${route}`);
 const csp=header('Content-Security-Policy');
-for(const policy of ["default-src 'self'","object-src 'none'","base-uri 'self'",'accounts.google.com','www.googletagmanager.com','formspree.io','www.googleapis.com','oauth2.googleapis.com','analyticsdata.googleapis.com','www.youtube-nocookie.com',"upgrade-insecure-requests"])assert(csp.includes(policy),`CSP missing ${policy}`);
+for(const policy of ["default-src 'self'","object-src 'none'","base-uri 'self'",'accounts.google.com','www.googletagmanager.com','pagead2.googlesyndication.com','securepubads.g.doubleclick.net','googleads.g.doubleclick.net','formspree.io','www.googleapis.com','oauth2.googleapis.com','analyticsdata.googleapis.com','www.youtube-nocookie.com',"upgrade-insecure-requests"])assert(csp.includes(policy),`CSP missing ${policy}`);
 const robots=await readFile('public/robots.txt','utf8');
 for(const bot of ['OAI-SearchBot','PerplexityBot','Googlebot','Bingbot'])assert(robots.includes(`User-agent: ${bot}\nAllow: /`));
 for(const bot of ['GPTBot','ClaudeBot','Google-Extended'])assert(robots.includes(`User-agent: ${bot}\nDisallow: /`));
+const adsTxt=await readFile('public/ads.txt','utf8');
+assert(adsTxt.includes('google.com, pub-6858364141205978, DIRECT,'),'ads.txt must declare the AdSense publisher record');
+for(const l of ['en','ar','fr']){const home=await readFile(`public${l==='en'?'':'/'+l}/index.html`,'utf8');assert(home.includes('google-adsense-account')&&home.includes('ca-pub-6858364141205978'),`${l} home must declare the AdSense account meta`);assert(home.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6858364141205978'),`${l} home must load the AdSense script`);}
 console.log(`✓ ${urls.length} sitemap pages: unique URLs, canonical, title, description, images, local assets; ${schemas} JSON-LD scripts parse`);
