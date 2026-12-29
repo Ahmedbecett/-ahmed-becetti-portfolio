@@ -27,7 +27,12 @@ assert.equal((aurix.videos || []).length, 0, 'AURIX AI must not imply a supplied
 const css = await readFile(path.join(root, 'public/assets/site.css'), 'utf8');
 assert.match(css, /prefers-color-scheme:\s*light/, 'light mode must follow the OS preference');
 const enhanceCss = await readFile(path.join(root, 'public/assets/enhance.css'), 'utf8');
-assert.match(enhanceCss, /@media\s*\(prefers-color-scheme:\s*light\)\s*\{[^}]*\.site-header\.is-scrolled\s*\{[^}]*rgba\(248,\s*250,\s*254/, 'enhance.css must override the scrolled header to a light background in light mode (it loads after site.css, so the override must live here)');
+// Header scroll background must be owned by site.css alone (dark + light),
+// and enhance.css must NOT set a background on the scrolled header, so the
+// result never depends on CSS file load order (prevents the black rectangle).
+assert.match(css, /\.site-header\.is-scrolled\s*\{[^}]*background:\s*rgba\(6,\s*9,\s*18/, 'site.css must own the dark scrolled header background');
+assert.match(css, /@media\s*\(prefers-color-scheme:\s*light\)\s*\{(?:[^{}]|\{[^}]*\})*\.site-header\.is-scrolled\s*\{[^}]*rgba\(248,\s*250,\s*254/, 'site.css must own the light scrolled header background in light mode');
+assert.doesNotMatch(enhanceCss, /\.site-header\.is-scrolled\s*\{[^}]*background:/, 'enhance.css must not set a background on the scrolled header (site.css owns it)');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'reduced-motion preference must be respected');
 assert.match(css, /\.project-cover img\s*\{[^}]*object-fit:\s*contain/, 'project covers must not crop images');
 assert.match(css, /\.project-icon img\s*\{[^}]*object-fit:\s*contain/, 'project icons must not crop images');
