@@ -511,7 +511,7 @@ function buildStructuredData(projects, lang, site, text) {
     if (publicLinks.length) app.sameAs = publicLinks;
     return app;
   });
-  const isoDT = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+01:00` : d;
+  const isoDT = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00Z` : d;
   const gameverse = projects.find((item) => item.slug === 'gameverse');
   const gameverseGame = gameverse ? {
     '@type': 'VideoGame',
