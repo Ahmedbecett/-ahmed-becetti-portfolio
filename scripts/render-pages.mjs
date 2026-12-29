@@ -647,7 +647,14 @@ function updatePage(html, lang, site, projects, acquisitions) {
   const terminalEnd = terminalStart >= 0 ? html.indexOf('</figure>', terminalStart) : -1;
   if (terminalStart >= 0 && terminalEnd > terminalStart) html = html.slice(0, terminalStart) + renderTerminal(text, projects) + html.slice(terminalEnd + '</figure>'.length);
   // Inject the three-pillar "DIGITAL UNIVERSE" layer above the about section,
-  // keeping every existing section intact below it.
+  // keeping every existing section intact below it. Strip every previously
+  // rendered universe section first so repeated builds stay idempotent.
+  let universeStart;
+  while ((universeStart = html.indexOf('<section class="universe-section"')) >= 0) {
+    const universeEnd = html.indexOf('</section>', universeStart);
+    if (universeEnd <= universeStart) break;
+    html = html.slice(0, universeStart) + html.slice(universeEnd + '</section>'.length);
+  }
   const aboutSec = html.indexOf('<section id="about"');
   if (aboutSec >= 0) {
     html = html.slice(0, aboutSec).replace(/\s+$/, '\n\n  ') + renderUniverse(projects, lang, UNIVERSE_TEXT[lang]) + '\n\n  ' + html.slice(aboutSec);
