@@ -45,6 +45,16 @@ assert.match(css, /max-width:\s*680px/, 'mobile breakpoint must be present');
 assert.match(css, /\.projects-grid[\s\S]*?grid-template-columns:\s*1fr/, 'project cards must collapse to one column on mobile');
 assert.doesNotMatch(css, /@import\s+url\(['"]?https?:/i, 'CSS must not import external stylesheets');
 
+// DIGITAL UNIVERSE layer: styles + interaction script must exist and be safe.
+const universeCss = await readFile(path.join(root, 'public/assets/universe.css'), 'utf8');
+const universeJs = await readFile(path.join(root, 'public/assets/universe.js'), 'utf8');
+assert.match(universeCss, /\.universe-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3/, 'universe.css must define the three-column grid');
+assert.match(universeCss, /prefers-reduced-motion:\s*reduce/, 'universe.css must respect reduced motion');
+assert.match(universeCss, /prefers-color-scheme:\s*light/, 'universe.css must define light mode');
+assert.match(universeJs, /ab_universe_sound/, 'universe.js must track the opt-in sound preference');
+assert.match(universeJs, /speechSynthesis/, 'universe.js must use the Web Speech API for the robot voice');
+assert.match(universeJs, /setSound\(!soundEnabled\(\)\)/, 'universe.js must gate audio behind the explicit toggle');
+
 const expectedFonts = [
   'inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2',
   'inter-latin-700-normal.woff2', 'inter-latin-800-normal.woff2',
@@ -137,6 +147,19 @@ for (const lang of langs) {
   assert(side.includes('href="#inquiry"'), `${rel} menu should link to inquiries`);
   assert(side.includes(`href="${langPaths[lang]}privacy/"`), `${rel} menu needs the privacy page`);
   assert.equal((html.match(/class="featured-card"/g) || []).length, 3, `${rel} requires exactly three selected projects`);
+  // DIGITAL UNIVERSE: three pillars, real assets, opt-in audio, VideoGame schema.
+  assert.match(html, /<link rel="stylesheet" href="\/assets\/universe.css">/, `${rel} must load universe.css`);
+  assert.match(html, /<script src="\/assets\/universe\.js" defer><\/script>/, `${rel} must load universe.js`);
+  assert.match(html, /class="universe-grid reveal"[^>]*data-stagger/, `${rel} needs the three-pillar universe grid`);
+  assert.match(html, /u-pillar--profile/, `${rel} needs the personal profile pillar`);
+  assert.match(html, /u-pillar--apps/, `${rel} needs the applications pillar`);
+  assert.match(html, /u-pillar--game/, `${rel} needs the GAMEVERSE pillar`);
+  assert.match(html, /data-robot-speak/, `${rel} needs the interactive robot`);
+  assert.match(html, /class="u-play"/, `${rel} needs the GAMEVERSE PLAY NOW action`);
+  for (const slug of ['becetti-security', 'nexora-ai', 'aurix-ai', 'holocall']) {
+    assert(html.includes(`class="u-app-card" href="#${slug}"`), `${rel} applications pillar must include ${slug}`);
+  }
+  assert.match(html, /VideoGame/, `${rel} structured data must include a VideoGame entry for GameVerse`);
   for (const slug of ['becetti-security', 'nexora-ai', 'gameverse']) assert(html.includes(`href="#${slug}"`), `${rel} selected work must link to ${slug}`);
   assert.match(html, /<form class="inquiry-form" action="mailto:ahmedbecetti41@gmail.com"/, `${rel} inquiry form must open the email client`);
   assert.match(html, /encodeURIComponent\(String\(data.get\('subject'\)/, `${rel} inquiry must safely encode its subject`);

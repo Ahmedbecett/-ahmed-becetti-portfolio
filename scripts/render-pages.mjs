@@ -135,6 +135,45 @@ const BUSINESS = {
   fr: { kicker: 'Affaires & partenariats', title: 'Opportunités commerciales & acquisitions', intro: 'Découvrez les opportunités d’acquisition confirmées ou contactez-moi pour un partenariat, une collaboration technique ou un investissement.', available: 'Disponible à l’acquisition', notForSale: 'Non disponible à la vente', unknown: 'Statut d’acquisition non précisé', development: 'Avancement du développement', assets: 'Code source et propriété intellectuelle', listing: 'Voir l’annonce', repository: 'Voir le dépôt public', project: 'Découvrir le projet', inquiry: 'Discuter d’une opportunité', scope: 'Le statut des autres projets n’est pas confirmé ; renseignez-vous plutôt que de supposer qu’ils sont ou non à vendre.' },
 };
 
+// "DIGITAL UNIVERSE" layer: the unified three-pillar identity shown above the
+// existing portfolio sections. Copy is localized and drawn only from existing
+// real data (profile, the application catalog and the GameVerse store).
+const UNIVERSE_TEXT = {
+  en: {
+    kicker: 'Digital Universe',
+    title: 'One universe · three pillars',
+    intro: 'A single digital universe uniting the personal profile, the software center and the gaming store.',
+    profile: { title: 'Personal Profile', tagline: 'Identity & craft', name: 'Name', role: 'Role', bio: 'Profile', stats: 'By the numbers', explore: 'Full profile' },
+    apps: { title: 'Applications', tagline: 'Software Center', core: 'Core applications', viewAll: 'View all projects', explore: 'Explore' },
+    game: { title: 'GAMEVERSE', tagline: 'Gaming Universe', store: 'Gaming store', featured: 'Featured', playNow: 'PLAY NOW', browse: 'Browse the store', cats: ['Original titles', 'Open-source downloads', 'Web classics'] },
+    robot: { speak: 'Hear the robot welcome', welcome: "Welcome to Ahmed Becetti's Digital Universe." },
+    sound: { on: 'Sound on', off: 'Sound off', toggle: 'Toggle sound' },
+    stats: { projects: 'Projects', games: 'Games', platforms: 'Platforms' },
+  },
+  ar: {
+    kicker: 'الكون الرقمي',
+    title: 'كون واحد · ثلاث ركائز',
+    intro: 'كون رقمي واحد يجمع بين الملف الشخصي ومركز البرمجيات ومتجر الألعاب.',
+    profile: { title: 'الملف الشخصي', tagline: 'الهوية والحرفية', name: 'الاسم', role: 'الدور', bio: 'نبذة', stats: 'الأرقام', explore: 'الملف الكامل' },
+    apps: { title: 'التطبيقات', tagline: 'مركز البرمجيات', core: 'التطبيقات الأساسية', viewAll: 'عرض كل المشاريع', explore: 'استكشف' },
+    game: { title: 'GAMEVERSE', tagline: 'كون الألعاب', store: 'متجر الألعاب', featured: 'مميز', playNow: 'العب الآن', browse: 'تصفّح المتجر', cats: ['ألعاب أصلية', 'تنزيل مفتوح المصدر', 'كلاسيكيات الويب'] },
+    robot: { speak: 'استمع لترحيب الروبوت', welcome: 'مرحبًا بك في الكون الرقمي لأحمد بكتي.' },
+    sound: { on: 'الصوت مفعّل', off: 'الصوت متوقف', toggle: 'تبديل الصوت' },
+    stats: { projects: 'المشاريع', games: 'الألعاب', platforms: 'المنصات' },
+  },
+  fr: {
+    kicker: 'Universe numérique',
+    title: 'Un universe · trois piliers',
+    intro: 'Un universe numérique unique unissant le profil, le centre logiciel et la boutique de jeux.',
+    profile: { title: 'Profil personnel', tagline: 'Identité & savoir-faire', name: 'Nom', role: 'Rôle', bio: 'Profil', stats: 'En chiffres', explore: 'Profil complet' },
+    apps: { title: 'Applications', tagline: 'Centre logiciel', core: 'Applications clés', viewAll: 'Voir tous les projets', explore: 'Découvrir' },
+    game: { title: 'GAMEVERSE', tagline: 'Universe du jeu', store: 'Boutique de jeux', featured: 'À la une', playNow: 'JOUER', browse: 'Parcourir la boutique', cats: ['Titres originaux', 'Téléchargements libres', 'Classiques web'] },
+    robot: { speak: 'Écouter le robot', welcome: "Bienvenue dans l'universe numérique d'Ahmed Becetti." },
+    sound: { on: 'Son activé', off: 'Son coupé', toggle: 'Basculer le son' },
+    stats: { projects: 'Projets', games: 'Jeux', platforms: 'Plateformes' },
+  },
+};
+
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const escapeJsonForHtml = (value) => JSON.stringify(value, null, 2).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 const escRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -316,6 +355,94 @@ function renderSkills(lang, text) {
 </section>`;
 }
 
+// Three-pillar "DIGITAL UNIVERSE" grid: profile (left), applications
+// (center) and GAMEVERSE gaming store (right). All content is drawn from the
+// real project catalog and the real portrait/robot assets — nothing invented.
+function renderUniverse(projects, lang, u) {
+  const bySlug = (slug) => projects.find((item) => item.slug === slug);
+  const portrait = '/images/ahmed-becetti.jpg';
+  const socials = [
+    { href: 'https://github.com/Ahmedbecett', icon: 'i-github', label: 'GitHub' },
+    { href: 'https://www.linkedin.com/in/ahmed-becetti-90a64b311', icon: 'i-linkedin', label: 'LinkedIn' },
+    { href: 'mailto:ahmedbecetti41@gmail.com', icon: 'i-mail', label: 'Email' },
+    { href: 'tel:+213784302071', icon: 'i-phone', label: 'Phone' },
+  ];
+  const role = { en: 'Independent Software Developer &amp; Technology Entrepreneur', ar: 'مطوّر برمجيات مستقل وصاحب مشاريع تقنية', fr: 'Développeur logiciel indépendant et entrepreneur technologique' }[lang];
+  const bio = { en: 'Independent software developer and technology entrepreneur specializing in software engineering, cybersecurity, AI, Android and interactive digital platforms.', ar: 'مطوّر برمجيات مستقل وصاحب مشاريع تقنية متخصص في هندسة البرمجيات والأمن السيبراني والذكاء الاصطناعي وتطبيقات Android والمنصات الرقمية التفاعلية.', fr: 'Développeur logiciel indépendant et entrepreneur technologique, spécialisé en ingénierie logicielle, cybersécurité, IA, applications Android et plateformes numériques interactives.' }[lang];
+
+  // Pillar 1 — Personal Profile
+  const socialLinks = socials.map((s) =>
+    `<a class="u-social" href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(s.label)}"><svg class="i" aria-hidden="true"><use href="#${s.icon}"/></svg></a>`
+  ).join('');
+  const profile = `<article class="u-pillar u-pillar--profile reveal" aria-labelledby="u-profile-title">
+    <header class="u-pillar-head"><span class="u-tag">${escapeHtml(u.profile.tagline)}</span><h3 id="u-profile-title">${escapeHtml(u.profile.title)}</h3></header>
+    <div class="u-profile-stage">
+      <div class="u-portrait-frame"><span class="u-glow" aria-hidden="true"></span><img src="${portrait}" width="180" height="180" alt="Ahmed Becetti" loading="lazy" decoding="async"></div>
+      <button type="button" class="u-robot" data-robot-speak aria-label="${escapeHtml(u.robot.speak)}">
+        <img src="/assets/robot.gif" width="120" height="120" alt="" aria-hidden="true">
+        <span class="u-robot-typed" data-text="${escapeHtml(u.robot.welcome)}">${escapeHtml(u.robot.welcome)}</span>
+      </button>
+    </div>
+    <h4 class="u-name" lang="en" dir="ltr">AHMED BECETTI</h4>
+    <p class="u-role">${role}</p>
+    <p class="u-bio">${bio}</p>
+    <div class="u-stats">
+      <div class="u-stat"><span class="counter" data-to="${projects.length}">${projects.length}</span><span class="u-stat-label">${escapeHtml(u.stats.projects)}</span></div>
+      <div class="u-stat"><span class="counter" data-to="52">52</span><span class="u-stat-label">${escapeHtml(u.stats.games)}</span></div>
+      <div class="u-stat"><span class="u-stat-static">3</span><span class="u-stat-label">${escapeHtml(u.stats.platforms)}</span></div>
+    </div>
+    <div class="u-socials">${socialLinks}</div>
+    <a class="u-link" href="#about">${escapeHtml(u.profile.explore)} <svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </article>`;
+
+  // Pillar 2 — Applications (Software Center): the four core applications.
+  const coreSlugs = ['becetti-security', 'nexora-ai', 'aurix-ai', 'holocall'];
+  const appCards = coreSlugs.map((slug) => {
+    const p = bySlug(slug);
+    if (!p) throw new Error(`Missing core application: ${slug}`);
+    const tech = (p.technologies || []).slice(0, 3).join(' · ');
+    return `<a class="u-app-card" href="#${escapeHtml(p.slug)}">
+      <span class="u-app-icon" aria-hidden="true"><img src="${escapeHtml(p.icon)}" width="44" height="44" alt="" loading="lazy" decoding="async"></span>
+      <span class="u-app-body"><span class="u-app-name">${escapeHtml(p.name)}</span><span class="u-app-cat">${escapeHtml(p.category[lang])}</span><span class="u-app-tech">${escapeHtml(tech || u.apps.explore)}</span></span>
+      <span class="u-app-arrow" aria-hidden="true"><svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>`;
+  }).join('');
+  const apps = `<article class="u-pillar u-pillar--apps reveal" aria-labelledby="u-apps-title">
+    <header class="u-pillar-head"><span class="u-tag">${escapeHtml(u.apps.tagline)}</span><h3 id="u-apps-title">${escapeHtml(u.apps.title)}</h3></header>
+    <p class="u-pillar-intro">${escapeHtml(u.apps.core)}</p>
+    <div class="u-app-list">${appCards}</div>
+    <a class="u-link" href="#projects">${escapeHtml(u.apps.viewAll)} <svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </article>`;
+
+  // Pillar 3 — GAMEVERSE (Gaming Universe): a store showcase, not just a link.
+  const gv = bySlug('gameverse');
+  if (!gv) throw new Error('Missing GameVerse project for the gaming store');
+  const storeLink = (gv.links || []).find((l) => l.kind === 'store') || (gv.links || []).find((l) => l.kind === 'website');
+  const playHref = storeLink ? storeLink.url : '#gameverse';
+  const cats = u.game.cats.map((c) => `<span class="u-game-cat">${escapeHtml(c)}</span>`).join('');
+  const game = `<article class="u-pillar u-pillar--game reveal" aria-labelledby="u-game-title">
+    <header class="u-pillar-head"><span class="u-tag">${escapeHtml(u.game.tagline)}</span><h3 id="u-game-title">${escapeHtml(u.game.title)}</h3></header>
+    <div class="u-game-cover"><img src="${escapeHtml(gv.cover.src)}" alt="${escapeHtml(gv.cover.alt[lang])}" loading="lazy" decoding="async"></div>
+    <p class="u-pillar-intro">${escapeHtml(u.game.store)} · <span class="counter" data-to="52">52</span> ${escapeHtml(u.stats.games)}</p>
+    <div class="u-game-cats">${cats}</div>
+    <a class="u-play" href="${escapeHtml(playHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.game.playNow)} <svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="u-link" href="#gameverse">${escapeHtml(u.game.browse)} <svg class="i flip" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </article>`;
+
+  return `<section class="universe-section" id="universe" aria-labelledby="u-title">
+    <div class="section-head reveal">
+      <span class="kicker">${escapeHtml(u.kicker)}</span>
+      <h2 id="u-title">${escapeHtml(u.title)}</h2>
+      <p>${escapeHtml(u.intro)}</p>
+    </div>
+    <div class="universe-grid reveal" data-stagger>
+      ${profile}
+      ${apps}
+      ${game}
+    </div>
+  </section>`;
+}
+
 function languagePicker(lang, text) {
   return `<div class="lang-group" role="group" aria-label="${escapeHtml(text.navLanguage)}">${LANGS.map((code) => {
     const native = text.languageNames[code];
@@ -385,6 +512,21 @@ function buildStructuredData(projects, lang, site, text) {
     return app;
   });
   const isoDT = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+01:00` : d;
+  const gameverse = projects.find((item) => item.slug === 'gameverse');
+  const gameverseGame = gameverse ? {
+    '@type': 'VideoGame',
+    '@id': `${pageUrl}#gameverse-videogame`,
+    name: gameverse.name,
+    description: gameverse.description[lang],
+    url: `${pageUrl}#gameverse`,
+    creator: { '@id': personId },
+    isPartOf: { '@id': websiteId },
+    inLanguage: lang,
+    applicationCategory: 'GameApplication',
+    operatingSystem: gameverse.schemaOperatingSystem || undefined,
+    featureList: gameverse.features[lang],
+    sameAs: (gameverse.links || []).filter((l) => ['website', 'mirror', 'store'].includes(l.kind)).map((l) => l.url),
+  } : null;
   const webpage = {
     '@type': 'ProfilePage',
     '@id': pageId,
@@ -413,6 +555,7 @@ function buildStructuredData(projects, lang, site, text) {
       webpage,
       person,
       ...apps,
+      ...(gameverseGame ? [gameverseGame] : []),
     ],
   };
 }
@@ -503,6 +646,12 @@ function updatePage(html, lang, site, projects, acquisitions) {
   const terminalStart = html.indexOf('<figure class="terminal');
   const terminalEnd = terminalStart >= 0 ? html.indexOf('</figure>', terminalStart) : -1;
   if (terminalStart >= 0 && terminalEnd > terminalStart) html = html.slice(0, terminalStart) + renderTerminal(text, projects) + html.slice(terminalEnd + '</figure>'.length);
+  // Inject the three-pillar "DIGITAL UNIVERSE" layer above the about section,
+  // keeping every existing section intact below it.
+  const aboutSec = html.indexOf('<section id="about"');
+  if (aboutSec >= 0) {
+    html = html.slice(0, aboutSec).replace(/\s+$/, '\n\n  ') + renderUniverse(projects, lang, UNIVERSE_TEXT[lang]) + '\n\n  ' + html.slice(aboutSec);
+  }
   html = html.replace(/<li><a href="#opportunities">[^<]*<\/a><\/li>/g, '');
   html = html.replace('<li><a href="#skills">', `<li><a href="#opportunities">${escapeHtml(BUSINESS[lang].title)}</a></li><li><a href="#skills">`);
   const sectionStart = html.indexOf('<section id="projects"');
