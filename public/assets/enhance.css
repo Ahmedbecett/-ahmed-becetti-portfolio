@@ -144,6 +144,15 @@ html[lang="ar"] .robot-typed { letter-spacing: normal; }
   background: rgba(6, 9, 18, 0.86);
   box-shadow: 0 12px 40px -24px rgba(0, 0, 0, 0.8);
 }
+/* Light mode: override the dark scrolled background above so the
+   header stays light when scrolling (enhance.css loads after site.css,
+   so this override must live here to win the cascade). */
+@media (prefers-color-scheme: light) {
+  .site-header.is-scrolled {
+    background: rgba(248, 250, 254, 0.92);
+    box-shadow: 0 12px 40px -24px rgba(15, 23, 42, 0.12);
+  }
+}
 .nav-links a { position: relative; transition: color .25s, background-color .25s; }
 .nav-links a::after {
   content: ""; position: absolute; inset-inline: 12px; bottom: 4px; height: 2px; border-radius: 2px;

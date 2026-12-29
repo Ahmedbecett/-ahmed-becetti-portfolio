@@ -26,6 +26,8 @@ assert.equal((aurix.videos || []).length, 0, 'AURIX AI must not imply a supplied
 
 const css = await readFile(path.join(root, 'public/assets/site.css'), 'utf8');
 assert.match(css, /prefers-color-scheme:\s*light/, 'light mode must follow the OS preference');
+const enhanceCss = await readFile(path.join(root, 'public/assets/enhance.css'), 'utf8');
+assert.match(enhanceCss, /@media\s*\(prefers-color-scheme:\s*light\)\s*\{[^}]*\.site-header\.is-scrolled\s*\{[^}]*rgba\(248,\s*250,\s*254/, 'enhance.css must override the scrolled header to a light background in light mode (it loads after site.css, so the override must live here)');
 assert.match(css, /prefers-reduced-motion:\s*reduce/, 'reduced-motion preference must be respected');
 assert.match(css, /\.project-cover img\s*\{[^}]*object-fit:\s*contain/, 'project covers must not crop images');
 assert.match(css, /\.project-icon img\s*\{[^}]*object-fit:\s*contain/, 'project icons must not crop images');
